@@ -83,7 +83,12 @@
             /* If no src attribute given use data:uri. */
             if ($self.attr("src") === undefined || $self.attr("src") === false) {
                 if ($self.is("img")) {
-                    $self.attr("src", settings.placeholder);
+                    /* Same proportions as the image, so the page does not move when it loads. */
+                    var width = parseInt($self.attr("width"), 10);
+                    var height = parseInt($self.attr("height"), 10);
+                    $self.attr("src", width > 0 && height > 0 ?
+                        "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='" + width + "' height='" + height + "'/%3E" :
+                        settings.placeholder);
                 }
             }
 
