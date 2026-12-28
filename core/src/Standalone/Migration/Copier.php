@@ -77,14 +77,14 @@ final class Copier {
 		return array(
 			'venue'     => array( Ids::tec( 'VENUE' ), Ids::eventful( 'VENUE' ), 'venue' ),
 			'organizer' => array( Ids::tec( 'ORGANIZER' ), Ids::eventful( 'ORGANIZER' ), 'organizer' ),
-			// Copied only by an edition that edits recurring events (D-73).
+			// Copied with recurring events (D-73, D-88); shown by Eventful Pro.
 			'series'    => array( Ids::tec( 'SERIES' ), Ids::eventful( 'SERIES' ), 'series' ),
 			'event'     => array( Ids::tec( 'EVENT' ), Ids::eventful( 'EVENT' ), 'event' ),
 		);
 	}
 
 	/**
-	 * Whether a kind is copied on this site (series: only with Eventful Pro).
+	 * Whether a kind is copied on this site (series: with recurring events).
 	 *
 	 * @param string $kind Kind.
 	 * @return bool

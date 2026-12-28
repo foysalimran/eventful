@@ -15,7 +15,9 @@ import { Input } from "@/components/ui/input";
 import { ProTag } from "@/components/ProGate";
 import { __ } from "@/lib/i18n";
 
-import { registerEventPanel, registerLinkedPanel } from "@core/extensions";
+import { registerBeforeSave, registerEventPanel, registerLinkedPanel } from "@core/extensions";
+import RecurrencePanel from "@core/RecurrencePanel";
+import { askScope } from "@core/recurrenceScope";
 import { Field, NativeSelect, Section, Toggle } from "@core/parts";
 
 const noop = () => {};
@@ -36,20 +38,6 @@ export function LockedSection({ title, children }) {
         {children}
       </div>
     </Section>
-  );
-}
-
-function Recurrence() {
-  return (
-    <LockedSection title={__("Recurrence", "eventful")}>
-      <Toggle
-        id="evf-pro-rr-on"
-        checked={false}
-        onChange={noop}
-        label={__("This event repeats", "eventful")}
-        help={__("Repeat it daily, weekly, monthly or yearly, or add more dates.", "eventful")}
-      />
-    </LockedSection>
   );
 }
 
@@ -120,8 +108,11 @@ function categoriesCard(kind) {
   };
 }
 
-// Same ids, areas and order as Eventful Pro's cards.
-registerEventPanel({ id: "recurrence", area: "main", order: 5, Component: Recurrence });
+// Recurring events (D-88): the real card, with simple rules; saving a date of a series asks which dates change.
+registerEventPanel({ id: "recurrence", area: "main", order: 5, Component: RecurrencePanel });
+registerBeforeSave(askScope);
+
+// Locked: same ids, areas and order as Eventful Pro's cards.
 registerEventPanel({ id: "virtual", area: "main", order: 7, Component: Virtual });
 registerEventPanel({ id: "series", area: "side", order: 10, Component: SeriesCard });
 registerLinkedPanel({ id: "location", kind: "venue", order: 5, Component: Location });

@@ -28,6 +28,7 @@ use ThemeAtelier\EventfulCore\Compat\Content_Scan;
 use ThemeAtelier\EventfulCore\Compat\Scanner;
 use ThemeAtelier\EventfulCore\Compat\Theme_Check;
 use ThemeAtelier\EventfulCore\Mode;
+use ThemeAtelier\EventfulCore\Standalone\Recurring\Recurring;
 use ThemeAtelier\EventfulCore\Standalone\Admin\Migration as Migration_Screen;
 
 if ( ! defined( 'ABSPATH' ) ) {
@@ -86,6 +87,9 @@ final class Preflight {
 					$roots,
 					$dates['rows'] + $dates['children']
 				);
+				if ( ! Recurring::full() ) {
+					$notes[] = __( 'To change yearly rules, several rules for one event or rules with their own times you need Eventful Pro; their dates are kept and stay up to date without it.', 'eventful' );
+				}
 			}
 			if ( $series['copy'] ) {
 				$notes[] = sprintf(
@@ -93,6 +97,9 @@ final class Preflight {
 					_n( '%d event series is copied, with its events.', '%d event series are copied, with their events.', $series['copy'], 'eventful' ),
 					$series['copy']
 				);
+				if ( ! Recurring::full() ) {
+					$notes[] = __( 'Series pages need Eventful Pro. Without it the series are kept, and their old addresses lead to the next event of the series.', 'eventful' );
+				}
 			}
 			if ( $notes ) {
 				$warnings[] = array( 'recurring-info', implode( ' ', $notes ) );
@@ -102,7 +109,7 @@ final class Preflight {
 				'recurring',
 				sprintf(
 					/* translators: 1: events with several dates, 2: series, 3: events with recurrence rules */
-					__( 'Recurring events found (%1$d events with several dates, %2$d series, %3$d events with recurrence rules). The free version of Eventful cannot copy these without losing dates. Eventful Pro copies recurring events with all their dates, and event series: activate it, then check again. Or keep using The Events Calendar, or end the recurrence (turn each date into a single event) first.', 'eventful' ),
+					__( 'Recurring events found (%1$d events with several dates, %2$d series, %3$d events with recurrence rules), and copying them is turned off on this site (filter eventful_migration_recurring_supported).', 'eventful' ),
 					(int) $rc['events_with_multiple_dates'] + (int) $rc['legacy_child_occurrences'],
 					(int) $rc['series'],
 					(int) $rc['events_with_recurrence_rules']

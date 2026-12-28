@@ -44,25 +44,19 @@ $blocked = static function ( $label, $code ) use ( $codes, $confirm_html, $start
 
 // Recurring events (TEC Pro's recurrence meta). Added and removed on a test
 // copy of the meta row only; TEC's own rows stay as they were.
-// Eventful Pro edits recurring events, so there they are copied (D-72,
-// 59-recurring); Free still blocks them.
-$e   = (int) $fx['events']['misc'];
-$pro = 'pro' === getenv( 'EVF_EDITION' );
+// Every edition copies them (D-72, D-88; 59-recurring). A site can turn that
+// off; then they block.
+$e = (int) $fx['events']['misc'];
 add_post_meta( $e, Ids::tec( 'META_RECURRENCE' ), array( 'rules' => array( array( 'type' => 'Every Week' ) ) ) );
-if ( $pro ) {
-	evft_ok( 'Pro: recurring events are not a blocker', ! in_array( 'recurring', $codes(), true ), wp_json_encode( $codes() ) );
-} else {
-	$blocked( 'recurring events', 'recurring' );
-}
+evft_ok( 'recurring events are not a blocker', ! in_array( 'recurring', $codes(), true ), wp_json_encode( $codes() ) );
+add_filter( 'eventful_migration_recurring_supported', '__return_false' );
+$blocked( 'recurring events, copying them turned off', 'recurring' );
+remove_filter( 'eventful_migration_recurring_supported', '__return_false' );
 delete_post_meta( $e, Ids::tec( 'META_RECURRENCE' ) );
 
 // A series (TEC Pro's series post type), created and deleted by the test.
 $series = wp_insert_post( array( 'post_type' => Ids::tec( 'SERIES' ), 'post_title' => 'EVFM series', 'post_status' => 'publish' ) );
-if ( $pro ) {
-	evft_ok( 'Pro: a series is not a blocker', ! in_array( 'recurring', $codes(), true ), wp_json_encode( $codes() ) );
-} else {
-	$blocked( 'event series', 'recurring' );
-}
+evft_ok( 'a series is not a blocker', ! in_array( 'recurring', $codes(), true ), wp_json_encode( $codes() ) );
 wp_delete_post( $series, true );
 
 // Tickets / RSVPs (Event Tickets stores the event ID on the ticket post):

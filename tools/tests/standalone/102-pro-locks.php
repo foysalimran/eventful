@@ -85,8 +85,9 @@ $js = (string) file_get_contents( $pro ? EVENTFUL_PRO_DIR_PATH . 'src/Admin/asse
 if ( $pro ) {
 	evft_ok( 'Pro app: no locked cards', false === strpos( $js, 'evf-pro-locked' ) );
 } else {
+	evft_ok( 'Free app: the Recurrence card is not locked (D-88)', false !== strpos( $js, 'evf-rr-on' ) && false === strpos( $js, 'evf-pro-rr-on' ) );
 	evft_ok( 'Free app: locked cards', false !== strpos( $js, 'evf-pro-locked' ) );
-	foreach ( array( 'recurrence', 'virtual', 'series', 'location', 'categories' ) as $card ) {
+	foreach ( array( 'virtual', 'series', 'location', 'categories' ) as $card ) {
 		evft_ok( "Free app: locked \"$card\" card registered", 1 === preg_match( '~id:"' . $card . '",(area|kind)~', $js ) );
 	}
 }

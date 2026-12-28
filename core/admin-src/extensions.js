@@ -51,8 +51,8 @@ export function eventPanelsFor(area) {
 }
 
 /**
- * A step before the event form saves: it can ask something (Eventful Pro asks
- * which dates of a recurring event a change applies to) and add to the
+ * A step before the event form saves: it can ask something (the Recurrence
+ * card asks which dates of a recurring event a change applies to) and add to the
  * details sent, or cancel the save.
  *
  * @param {Function} fn async ({ form, saved, isNew }) => false (cancel) | object

@@ -291,7 +291,7 @@ export default function EventForm() {
       return null;
     }
     setSaving(true);
-    // Extension steps (Eventful Pro: which dates of a recurring event).
+    // Extension steps (which dates of a recurring event).
     let extra = {};
     for (const step of beforeSaveSteps()) {
       const r = await step({ form, saved: saved ? JSON.parse(saved) : null, isNew });

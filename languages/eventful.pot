@@ -6,7 +6,7 @@ msgstr ""
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2026-12-28 08:00+0000\n"
+"POT-Creation-Date: 2026-12-28 07:16+0000\n"
 "X-Poedit-Basepath: ..\n"
 "X-Poedit-KeywordsList: __;_e;_ex:1,2c;_n:1,2;_n_noop:1,2;_nx:1,2,4c;_nx_noop:1,2,3c;_x:1,2c;esc_attr__;esc_attr_e;esc_attr_x:1,2c;esc_html__;esc_html_e;esc_html_x:1,2c\n"
 "X-Poedit-SearchPath-0: .\n"
@@ -511,7 +511,7 @@ msgstr ""
 msgid "Event not found."
 msgstr ""
 
-#: core/src/Standalone/Rest.php:438, src/Admin/Rest/LayoutsRest.php:282, src/Admin/Rest/LayoutsRest.php:342, src/Admin/Rest/LayoutsRest.php:382, src/Admin/Rest/LayoutsRest.php:409, src/Admin/Rest/LayoutsRest.php:457, src/Admin/Rest/LayoutsRest.php:554, src/Admin/Rest/LayoutsRest.php:605, src/Admin/Views/ViewStore.php:177, src/Admin/Views/ViewStore.php:253, core/src/Standalone/Admin/Rest/Records_Rest.php:829
+#: core/src/Standalone/Rest.php:438, src/Admin/Rest/LayoutsRest.php:282, src/Admin/Rest/LayoutsRest.php:342, src/Admin/Rest/LayoutsRest.php:382, src/Admin/Rest/LayoutsRest.php:409, src/Admin/Rest/LayoutsRest.php:457, src/Admin/Rest/LayoutsRest.php:554, src/Admin/Rest/LayoutsRest.php:605, src/Admin/Views/ViewStore.php:177, src/Admin/Views/ViewStore.php:253, core/src/Standalone/Admin/Rest/Records_Rest.php:818
 msgid "Not found."
 msgstr ""
 
@@ -1293,7 +1293,7 @@ msgstr ""
 msgid "Unknown type."
 msgstr ""
 
-#: src/Admin/Rest/LayoutsRest.php:493, core/src/Standalone/Admin/Rest/Mode_Rest.php:365, core/src/Standalone/Admin/Rest/Records_Rest.php:641
+#: src/Admin/Rest/LayoutsRest.php:493, core/src/Standalone/Admin/Rest/Mode_Rest.php:365, core/src/Standalone/Admin/Rest/Records_Rest.php:630
 msgid "Unknown action."
 msgstr ""
 
@@ -5941,29 +5941,29 @@ msgstr ""
 msgid "Nothing was changed: the confirmation did not match."
 msgstr ""
 
-#: core/src/Standalone/Admin/Rest/Records_Rest.php:459, core/src/Standalone/Admin/Rest/Records_Rest.php:511
+#: core/src/Standalone/Admin/Rest/Records_Rest.php:459, core/src/Standalone/Admin/Rest/Records_Rest.php:500
 #: src/Admin/assets/app/eventful-admin-app.js
 msgid "Enter a title."
 msgstr ""
 
-#: core/src/Standalone/Admin/Rest/Records_Rest.php:628, core/src/Standalone/Admin/Rest/Records_Rest.php:859
+#: core/src/Standalone/Admin/Rest/Records_Rest.php:617, core/src/Standalone/Admin/Rest/Records_Rest.php:848
 msgid "It could not be deleted."
 msgstr ""
 
-#: core/src/Standalone/Admin/Rest/Records_Rest.php:751
+#: core/src/Standalone/Admin/Rest/Records_Rest.php:740
 msgid "Manual offsets"
 msgstr ""
 
-#: core/src/Standalone/Admin/Rest/Records_Rest.php:823
+#: core/src/Standalone/Admin/Rest/Records_Rest.php:812
 msgid "A category cannot be its own parent."
 msgstr ""
 
-#: core/src/Standalone/Admin/Rest/Records_Rest.php:837
+#: core/src/Standalone/Admin/Rest/Records_Rest.php:826
 #: src/Admin/assets/app/eventful-admin-app.js
 msgid "Enter a name."
 msgstr ""
 
-#: core/src/Standalone/Admin/Rest/Records_Rest.php:888
+#: core/src/Standalone/Admin/Rest/Records_Rest.php:877
 msgid "Event details (Eventful)."
 msgstr ""
 

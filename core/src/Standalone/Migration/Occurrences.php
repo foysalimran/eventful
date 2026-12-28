@@ -15,11 +15,10 @@
  * - Older Pro versions (child event posts with a post_parent): the children
  *   were copied as events; they are linked to their parent's copy.
  *
- * The rules come from the edition that edits recurring events (Eventful Pro,
- * filter `eventful_migration_recurrence_rules`): rules that make exactly the
- * copied dates are kept as they are; otherwise the dates are kept as copied
- * (core Recurrence::META_FIXED). Without an edition that supports recurring
- * events the migration does not start while there are any (Preflight).
+ * The rules come from Recurring\Tec_Import (filter
+ * `eventful_migration_recurrence_rules`): rules that make exactly the copied
+ * dates are kept as they are; otherwise the dates are kept as copied (core
+ * Recurrence::META_FIXED). Every edition copies them (D-88).
  *
  * @package ThemeAtelier\EventfulCore
  */
@@ -49,13 +48,13 @@ final class Occurrences {
 	const DATE_KEYS = array( 'META_START', 'META_END', 'META_START_UTC', 'META_END_UTC', 'META_DURATION' );
 
 	/**
-	 * Whether an active edition can edit recurring events (Eventful Pro).
-	 * Without it, recurring events block the migration.
+	 * Whether recurring events are copied (yes in every edition, D-88). A
+	 * site can turn it off; recurring events then block the migration.
 	 *
 	 * @return bool
 	 */
 	public static function supported() {
-		return (bool) apply_filters( 'eventful_migration_recurring_supported', false );
+		return (bool) apply_filters( 'eventful_migration_recurring_supported', true );
 	}
 
 	/**
@@ -387,7 +386,7 @@ final class Occurrences {
 	}
 
 	/**
-	 * The root's rules (from the edition that edits recurring events) and,
+	 * The root's rules (Recurring\Tec_Import) and,
 	 * when they don't make exactly these dates, fixed dates.
 	 *
 	 * @param int     $old_id Source event.
@@ -412,7 +411,7 @@ final class Occurrences {
 		 */
 		$r = apply_filters( 'eventful_migration_recurrence_rules', null, $raw, $root, $dates, $old_id );
 		if ( ! is_array( $r ) || empty( $r['set']['rules'] ) ) {
-			// No edition converts rules: the dates stay as copied.
+			// Rules that can't be converted: the dates stay as copied.
 			$last = substr( $dates[ count( $dates ) - 1 ][0], 0, 10 );
 			$r    = array(
 				'set'   => array( 'rules' => array( array( 'type' => 'daily', 'interval' => 1, 'end' => array( 'type' => 'on', 'date' => $last ), 'time' => array( 'same' => true ) ) ), 'exclusions' => array() ),
