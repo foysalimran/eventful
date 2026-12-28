@@ -493,6 +493,17 @@ final class Records_Rest {
 	 * @return array|\WP_Error
 	 */
 	public static function update( $kind, $id, $r ) {
+		if ( 'event' === $kind ) {
+			/**
+			 * Before an existing event is saved from the event form, with
+			 * nothing written yet (recurring events read here which dates the
+			 * save is for).
+			 *
+			 * @param int   $id      Event ID.
+			 * @param array $details The form's details ([] when it sent none).
+			 */
+			do_action( 'eventful_standalone_before_event_save', (int) $id, (array) $r->get_param( 'details' ) );
+		}
 		$post = array( 'ID' => $id );
 		if ( null !== $r->get_param( 'title' ) ) {
 			$title = sanitize_text_field( (string) $r->get_param( 'title' ) );

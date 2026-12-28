@@ -2,8 +2,9 @@ name: Full suites (not required)
 
 # Not a required check. Runs the full migration and standalone suites
 # (tools/tests/migration.sh free all, tools/tests/standalone.sh free) for the
-# Free edition: PHP 7.4, 8.1, 8.2 and 8.3 with the pinned WordPress and The
-# Events Calendar; PHP 8.2 with the previous TEC minor line (6.17); and PHP 8.2
+# Free edition, then the MCP tool tests (tools/tests/mcp-read.sh and
+# mcp-write.sh, with the MCP Adapter 0.7.4): PHP 7.4, 8.1, 8.2 and 8.3 with
+# the pinned WordPress and The Events Calendar; PHP 8.2 with the previous TEC minor line (6.17); and PHP 8.2
 # with the latest TEC from wordpress.org.
 #
 # When it runs (all six cells take about 25 minutes of Actions time, so not on
@@ -116,6 +117,8 @@ jobs:
         run: |
           mkdir -p "$WP_ROOT/wp-content/plugins/eventful-pro"
           printf '%s\n' '<?php' '/**' ' * Plugin Name: Eventful Pro (CI stand-in, never activated)' ' * Text Domain: eventful-pro' ' * Version: 3.0.0' ' */' > "$WP_ROOT/wp-content/plugins/eventful-pro/eventful-pro.php"
+      - name: MCP Adapter 0.7.4 (wordpress.org)
+        run: php "$RUNNER_TEMP/wp-cli.phar" --path="$WP_ROOT" plugin install mcp-adapter --version=0.7.4
       - name: Migration suite (free, ct1 and legacy)
         env:
           EVF_PHP: php
@@ -127,3 +130,15 @@ jobs:
           EVF_PHP: php
           EVF_DB_SOCKET: /nonexistent
         run: EVF_WP="$RUNNER_TEMP/wp-cli.phar" EVF_WP_PATH="$WP_ROOT" bash "$WP_ROOT/wp-content/plugins/eventful/tools/tests/standalone.sh" free
+      - name: MCP read tools (free, TEC and Standalone)
+        if: always()
+        env:
+          EVF_PHP: php
+          EVF_DB_SOCKET: /nonexistent
+        run: EVF_WP="$RUNNER_TEMP/wp-cli.phar" EVF_WP_PATH="$WP_ROOT" bash "$WP_ROOT/wp-content/plugins/eventful/tools/tests/mcp-read.sh" free all
+      - name: MCP write tools (free, TEC and Standalone)
+        if: always()
+        env:
+          EVF_PHP: php
+          EVF_DB_SOCKET: /nonexistent
+        run: EVF_WP="$RUNNER_TEMP/wp-cli.phar" EVF_WP_PATH="$WP_ROOT" bash "$WP_ROOT/wp-content/plugins/eventful/tools/tests/mcp-write.sh" free all

@@ -63,6 +63,8 @@ final class Bootstrap {
 		Standalone\Frontend\Assets::init();
 		Standalone\Frontend\Ical::init();
 		Standalone\Rest::init();
+		Mcp\Server::init();
+		Mcp\Admin_Rest::init();
 		Standalone\Migration\Redirects::init();
 		Standalone\Migration\Cli::register();
 		Cli::register();

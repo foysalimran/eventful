@@ -1,5 +1,6 @@
 import { useMemo } from "react";
 import { useSearchParams } from "react-router-dom";
+import McpScreen, { MCP_SECTION, withMcpSection } from "@core/McpSettings";
 
 import SettingsScreen from "@/components/SettingsScreen";
 import { buildModel, readSectionParam } from "@/lib/settingsRailModel";
@@ -24,7 +25,7 @@ const REPLACE_LAYOUT = "replace_layout";
  * by `?section=`, and both draw the same rail.
  */
 export default function Settings() {
-  const [searchParams] = useSearchParams();
+  const [searchParams, setSearchParams] = useSearchParams();
 
   // Built from the inlined nav trees (fields stripped), so it is there on the
   // first paint. Replace Layout goes after the settings sections, before License.
@@ -32,8 +33,9 @@ export default function Settings() {
     const settings = buildModel(Array.isArray(ep.settingsNav) ? ep.settingsNav : []).rail;
     const replace = buildModel(Array.isArray(ep.replaceLayoutNav) ? ep.replaceLayoutNav : []).rail;
     const at = settings.findIndex((n) => n.id === "license");
-    if (at === -1) return [...settings, ...replace];
-    return [...settings.slice(0, at), ...replace, ...settings.slice(at)];
+    // AI & MCP (Eventful Core's screen) goes before License too.
+    if (at === -1) return withMcpSection([...settings, ...replace]);
+    return withMcpSection([...settings.slice(0, at), ...replace, ...settings.slice(at)]);
   }, []);
 
   let section = readSectionParam(searchParams);
@@ -43,6 +45,28 @@ export default function Settings() {
     } catch {
       section = null;
     }
+  }
+
+  // AI & MCP: not an option screen (status, a switch and set-up help), so
+  // it draws its own content beside the same rail.
+  if (section === MCP_SECTION && sharedRail.some((n) => n.id === MCP_SECTION)) {
+    return (
+      <McpScreen
+        rail={sharedRail}
+        onSelect={(id) => {
+          try {
+            localStorage.setItem(STORAGE_KEY, id);
+          } catch {
+            /* ignore storage failures (private mode, etc.) */
+          }
+          setSearchParams((prev) => {
+            const next = new URLSearchParams(prev);
+            next.set("section", id);
+            return next;
+          });
+        }}
+      />
+    );
   }
 
   if (section === REPLACE_LAYOUT) {

@@ -16,6 +16,7 @@ namespace ThemeAtelier\Eventful\Admin;
 use ThemeAtelier\Eventful\Admin\Assets;
 use ThemeAtelier\Eventful\Admin\DBUpdates;
 use ThemeAtelier\Eventful\Admin\Rest\LayoutsRest;
+use ThemeAtelier\Eventful\Admin\Views\McpViews;
 use ThemeAtelier\Eventful\Admin\Rest\SettingsRest;
 use ThemeAtelier\Eventful\Admin\Rest\ToolsRest;
 use ThemeAtelier\Eventful\Admin\Rest\SignupRest;
@@ -64,6 +65,8 @@ class Admin
         new Assets();
         new SettingsRest();
         new LayoutsRest();
+        // Views and settings for Eventful Core's MCP tools.
+        McpViews::register();
         new ToolsRest();
         new SignupRest();
         add_action('init', array($this, 'register_eventful_post_type'));
