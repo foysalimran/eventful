@@ -26,7 +26,7 @@ $GLOBALS['wpdb']->insert( $GLOBALS['wpdb']->term_relationships, array( 'object_i
 
 // Everything else Eventful stores, and look-alikes that are not Eventful's (kept).
 $uid = get_current_user_id();
-foreach ( array( 'eventful_replace_layout' => array( 'x' => 1 ), 'eventful_tools' => array( 'x' => 1 ), 'eventful_review_notice_dismiss' => array( 'time' => 1 ), 'ta_eventful_settings' => array( 'x' => 1 ), 'eventful_for_elementor_review_notice_dismiss' => array( 'kept' => 1 ), 'themeatelier_offer_banner_dismissed_evfm' => 1, 'widget_tribe-widget-events-list' => array( 2 => array( 'title' => 'TEC widget' ) ) ) as $k => $v ) {
+foreach ( array( 'eventful_replace_layout' => array( 'x' => 1 ), 'eventful_tools' => array( 'x' => 1 ), 'eventful_mcp_enabled' => 'no', 'eventful_review_notice_dismiss' => array( 'time' => 1 ), 'ta_eventful_settings' => array( 'x' => 1 ), 'eventful_for_elementor_review_notice_dismiss' => array( 'kept' => 1 ), 'themeatelier_offer_banner_dismissed_evfm' => 1, 'widget_tribe-widget-events-list' => array( 2 => array( 'title' => 'TEC widget' ) ) ) as $k => $v ) {
 	update_option( $k, $v );
 }
 update_option( 'eventful_pro_license_key_status', array( 'license' => 'valid' ) ); // Pro's own (Free keeps it while Pro is installed).

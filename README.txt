@@ -5,7 +5,7 @@ Tags: event calendar, events calendar, events, event slider, the events calendar
 Requires at least: 5.7
 Tested up to: 7.2
 Requires PHP: 7.4
-Stable tag: 3.0.5
+Stable tag: 3.1.0
 License: GPLv2 or later
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
 
@@ -230,6 +230,14 @@ You can get support through the [WordPress.org support forum](https://wordpress.
 
 
 == Changelog ==
+= 3.1.0 - 28 December 2026 =
+* Added: Manage your events from AI apps such as Claude and Cursor through MCP (Model Context Protocol). Needs WordPress 6.9 or later and the free MCP Adapter plugin; the app signs in with an Application Password and can only do what that user can do in the admin. Eventful's MCP server is at /wp-json/eventful/mcp.
+* Added: 12 read tools (site overview, events, venues, organizers, categories and tags, views and their fields, settings, diagnostics, and an event audit for missing venues, images, end dates or categories) and 8 write tools (create and edit events, venues, organizers, categories, tags and views, duplicate views, bulk-edit events, move items to the Trash). New events are saved as drafts unless a status is given. Bulk changes and Trash run as a dry run first and take up to 100 items; nothing is deleted permanently.
+* Added: Three ready-made MCP prompts: turn a pasted list into events, build a view and get its shortcode, and a calendar health check.
+* Added: Settings → AI & MCP: an on/off switch, what your site still needs (with a button to activate the MCP Adapter), the server address, copy-paste setup for Claude Code, Claude Desktop, Cursor and other apps, and the list of tools.
+* Fixed: A view restored from the Trash always came back as a draft. It now gets back the status it had before (published, private, pending, draft or scheduled).
+* Fixed: The page jumped while scrolling, because lazy-loaded images kept a square space until they loaded.
+
 = 3.0.5 - 26 December 2026 =
 * Improved: New video tutorials on the Help page (Eventful → Get Help): all 15 videos of the Eventful Events Calendar playlist, from the complete tutorial to fixing events that don't show.
 * Fixed: Event tag links on the event page, in the REST API and in the admin's View link opened the blog's tag archive. They now open the tag's calendar page (/events/tag/your-tag/).

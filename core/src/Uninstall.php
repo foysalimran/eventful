@@ -37,6 +37,7 @@ final class Uninstall {
 		'ta_eventful_settings',
 		'eventful_replace_layout',
 		'eventful_tools',
+		'eventful_mcp_enabled',
 		'eventful_review_notice_dismiss',
 		'eventful_allow_tracking',
 		'eventful_tracking_notice',

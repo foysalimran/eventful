@@ -142,6 +142,51 @@ $next = $old[0];
 evft_ok( '"this event" on the first event: the next date leads the series', ! Recurrence::is_root( $daily ) && Recurrence::is_root( $next ) && array( $old[1] ) === Recurrence::occurrences( $next ) && 'Opening Class' === get_the_title( $daily ) );
 $made[] = $next;
 
+// "This event" on the first event with another status: only that date.
+$days  = static function ( array $ids ) {
+	return array_map( static function ( $o ) {
+		return substr( (string) get_post_meta( $o, Ids::eventful( 'META_START' ), true ), 0, 10 );
+	}, $ids );
+};
+$weeks = static function ( $title, array $more = array() ) use ( $post, $details, &$made ) {
+	$res = $post( '/admin/events', array( 'title' => $title, 'status' => 'publish', 'details' => $details( '2030-09-02', array( 'recurrence' => array( 'rules' => array_merge( array( array( 'type' => 'weekly', 'end' => array( 'type' => 'after', 'count' => 5 ) ) ), $more ) ) ) ) ) );
+	$id  = (int) $res->get_data()['id'];
+	$ids = array_merge( array( $id ), Recurrence::occurrences( $id ) );
+	$made = array_merge( $made, $ids );
+	return $ids;
+};
+foreach ( array( 'draft', 'private' ) as $want ) {
+	$w = $weeks( "First to $want" );
+	$post( "/admin/events/{$w[0]}", array( 'title' => 'Not this time', 'status' => $want, 'details' => array( 'recurrence_scope' => 'this' ) ) );
+	evft_ok( "\"this event\" on the first event, $want: the other dates stay published", array( $want, 'publish', 'publish', 'publish', 'publish' ) === array_map( 'get_post_status', $w ) && array( $w[2], $w[3], $w[4] ) === Recurrence::occurrences( $w[1] ), implode( ' ', array_map( 'get_post_status', $w ) ) );
+}
+$w = $weeks( 'All to draft' );
+$post( "/admin/events/{$w[0]}", array( 'title' => 'All to draft', 'status' => 'draft', 'details' => array( 'recurrence_scope' => 'all' ) ) );
+evft_ok( '"all events" on the first event, draft: every date', array( 'draft' ) === array_values( array_unique( array_map( 'get_post_status', $w ) ) ) );
+$post( "/admin/events/{$w[0]}", array( 'title' => 'All to draft', 'status' => 'publish', 'details' => array( 'cost' => '5' ) ) );
+evft_ok( 'the first event published without a scope: every date', array( 'publish' ) === array_values( array_unique( array_map( 'get_post_status', $w ) ) ) );
+$w = $weeks( 'Bad save' );
+$res = $post( "/admin/events/{$w[0]}", array( 'title' => 'Bad save', 'status' => 'draft', 'details' => array( 'start_date' => 'nope', 'recurrence_scope' => 'this' ) ) );
+evft_ok( '"this event" that is refused (bad date): the other dates stay published and in the series', 400 === $res->get_status() && 'publish' === get_post_status( $w[1] ) && 4 === count( Recurrence::occurrences( $w[0] ) ) );
+
+// "After 5" with a date changed on its own: that date is one of the 5.
+$w = $weeks( 'Split later' );
+$post( "/admin/events/{$w[2]}", array( 'title' => 'Alone', 'details' => array( 'recurrence_scope' => 'this' ) ) );
+$post( "/admin/events/{$w[3]}", array( 'title' => 'Second half', 'details' => array( 'recurrence_scope' => 'upcoming' ) ) );
+evft_ok( '"this and following" after a date changed on its own: no extra date', array( '2030-09-30' ) === $days( Recurrence::occurrences( $w[3] ) ) && array( $w[4] ) === Recurrence::occurrences( $w[3] ) && array( $w[1] ) === Recurrence::occurrences( $w[0] ), wp_json_encode( $days( Recurrence::occurrences( $w[3] ) ) ) );
+Series_Sync::sync( $w[3] );
+evft_ok( 'a later sync makes no extra date either', array( $w[4] ) === Recurrence::occurrences( $w[3] ) );
+$w = $weeks( 'First leaves later' );
+$post( "/admin/events/{$w[1]}", array( 'title' => 'Alone', 'details' => array( 'recurrence_scope' => 'this' ) ) );
+$post( "/admin/events/{$w[0]}", array( 'title' => 'Moved', 'details' => $details( '2030-12-02', array( 'recurrence_scope' => 'this' ) ) ) );
+evft_ok( '"this event" on the first event (moved to December) after another date left: no extra date', array( '2030-09-23', '2030-09-30' ) === $days( Recurrence::occurrences( $w[2] ) ) && array( $w[3], $w[4] ) === Recurrence::occurrences( $w[2] ) && '2030-12-02' === $days( array( $w[0] ) )[0], wp_json_encode( $days( Recurrence::occurrences( $w[2] ) ) ) );
+// Two rules, each with its own N: five Mondays, three Thursdays with the first.
+$w = $weeks( 'Two rules', array( array( 'type' => 'weekly', 'days' => array( 4 ), 'end' => array( 'type' => 'after', 'count' => 3 ) ) ) );
+$was = $days( $w );
+evft_ok( 'two rules: Mondays and two Thursdays', array( '2030-09-02', '2030-09-05', '2030-09-09', '2030-09-12', '2030-09-16', '2030-09-23', '2030-09-30' ) === $was, wp_json_encode( $was ) );
+$post( "/admin/events/{$w[2]}", array( 'title' => 'Two rules, new room', 'details' => array( 'recurrence_scope' => 'upcoming' ) ) );
+evft_ok( 'two rules: a split keeps the same dates', $was === $days( array_merge( array( $w[0] ), Recurrence::occurrences( $w[0] ), array( $w[2] ), Recurrence::occurrences( $w[2] ) ) ), wp_json_encode( $days( Recurrence::occurrences( $w[2] ) ) ) );
+
 // Trash, restore, delete.
 wp_trash_post( $d4 );
 evft_ok( 'trashing the first event trashes its dates', 'trash' === get_post_status( $dd[3] ) );
