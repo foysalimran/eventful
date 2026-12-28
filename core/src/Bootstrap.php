@@ -45,6 +45,7 @@ final class Bootstrap {
 
 		Saved_Config::init();
 		Standalone\Registrar::init();
+		Standalone\Recurring\Recurring::init();
 		if ( is_admin() ) {
 			Standalone\Admin\Editor::init();
 			Standalone\Admin\Mode_Page::init();

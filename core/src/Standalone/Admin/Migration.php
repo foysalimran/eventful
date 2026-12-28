@@ -254,7 +254,7 @@ final class Migration {
 		<ul class="ul-disc">
 			<li><?php esc_html_e( 'You edit events in Eventful → Events. Changes made there are not copied back to The Events Calendar.', 'eventful' ); ?></li>
 			<li><?php esc_html_e( 'Once The Events Calendar is deactivated, Eventful shows the calendar pages (list, month, day, single events) with its own templates and styles.', 'eventful' ); ?></li>
-			<li><?php esc_html_e( 'Not available in Standalone: recurring events, tickets/RSVP, Filter Bar, week/photo/map views, venue and organizer pages, and other add-ons for The Events Calendar.', 'eventful' ); ?></li>
+			<li><?php esc_html_e( 'Not available in Standalone: tickets/RSVP, Filter Bar, week/photo/map views, venue and organizer pages, and other add-ons for The Events Calendar.', 'eventful' ); ?></li>
 		</ul>
 		<?php self::render_settings_plan( $plan ); ?>
 		<?php self::render_slug_conflicts( $pre['slugs'] ); ?>

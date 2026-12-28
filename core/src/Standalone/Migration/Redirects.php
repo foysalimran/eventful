@@ -20,12 +20,16 @@ namespace ThemeAtelier\EventfulCore\Standalone\Migration;
 use ThemeAtelier\EventfulCore\Events;
 use ThemeAtelier\EventfulCore\Ids;
 use ThemeAtelier\EventfulCore\Standalone\Frontend\Router;
+use ThemeAtelier\EventfulCore\Standalone\Series;
 
 if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
 final class Redirects {
+
+	/** @var bool The last target() changes with time (a series' next event): a temporary redirect. */
+	private static $temporary = false;
 
 	/**
 	 * Hooks.
@@ -44,6 +48,7 @@ final class Redirects {
 	 * @return string|null
 	 */
 	public static function target( array $vars, $not_found = true ) {
+		self::$temporary = false;
 		if ( ! Map::exists() ) {
 			return null;
 		}
@@ -63,7 +68,7 @@ final class Redirects {
 			// A series (D-73).
 			$row = Map::get( 'series', $id );
 			if ( $row && 'done' === $row['status'] && Map::is_copy( 'series', (int) $row['new_id'], $id ) ) {
-				return self::post_link( (int) $row['new_id'] );
+				return self::series_link( (int) $row['new_id'] );
 			}
 			// A date of a recurring event (The Events Calendar Pro's provisional ID, D-72).
 			$copy = Occurrences::by_provisional_id( $id );
@@ -89,7 +94,7 @@ final class Redirects {
 		$slug = self::var( $vars, Ids::tec( 'SERIES' ) );
 		if ( '' !== $slug ) {
 			$row = Map::by_old_slug( 'series', $slug );
-			return $row && Map::is_copy( 'series', (int) $row['new_id'], (int) $row['old_id'] ) ? self::post_link( (int) $row['new_id'] ) : null;
+			return $row && Map::is_copy( 'series', (int) $row['new_id'], (int) $row['old_id'] ) ? self::series_link( (int) $row['new_id'] ) : null;
 		}
 		$slug = self::var( $vars, Ids::tec( 'CATEGORY' ) );
 		if ( '' !== $slug ) {
@@ -154,7 +159,7 @@ final class Redirects {
 			$vars['eventful_request'] = (string) $wp->request; // Dated addresses of recurring events.
 		}
 		$to   = self::target( $vars, is_404() );
-		if ( $to && wp_safe_redirect( $to, 301, 'Eventful' ) ) {
+		if ( $to && wp_safe_redirect( $to, self::$temporary ? 302 : 301, 'Eventful' ) ) {
 			exit;
 		}
 	}
@@ -197,6 +202,31 @@ final class Redirects {
 		}
 		$link = get_permalink( $post );
 		return $link ? $link : null;
+	}
+
+	/**
+	 * Link of a series copy: its page, or without Eventful Pro (no series
+	 * pages) the next event of the series, or its last one.
+	 *
+	 * @param int $id Series.
+	 * @return string|null
+	 */
+	private static function series_link( $id ) {
+		if ( post_type_exists( Ids::eventful( 'SERIES' ) ) ) {
+			return self::post_link( $id );
+		}
+		if ( 'publish' !== get_post_status( $id ) ) {
+			return null;
+		}
+		self::$temporary = true;
+		$now             = current_time( 'mysql' );
+		$events          = Series::events( $id, array( 'publish' ) );
+		foreach ( $events as $e ) {
+			if ( (string) get_post_meta( $e, Ids::eventful( 'META_END' ), true ) >= $now ) {
+				return self::post_link( $e );
+			}
+		}
+		return $events ? self::post_link( (int) end( $events ) ) : null;
 	}
 
 	/**

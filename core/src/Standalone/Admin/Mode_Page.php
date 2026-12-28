@@ -496,7 +496,7 @@ final class Mode_Page {
 				<input type="hidden" name="action" value="eventful_mode_choose">
 				<input type="hidden" name="provider" value="<?php echo esc_attr( Mode::TEC ); ?>">
 				<h3><?php esc_html_e( 'With The Events Calendar', 'eventful' ); ?></h3>
-				<p><?php esc_html_e( 'The Events Calendar manages events and its calendar pages; Eventful adds its layouts on top. Choose this if you rely on The Events Calendar or its add-ons (tickets, recurring events, Filter Bar).', 'eventful' ); ?></p>
+				<p><?php esc_html_e( 'The Events Calendar manages events and its calendar pages; Eventful adds its layouts on top. Choose this if you rely on The Events Calendar or its add-ons (tickets, Filter Bar).', 'eventful' ); ?></p>
 				<?php if ( ! $tec['active'] ) : ?>
 					<p class="description"><?php esc_html_e( 'You will need to install and activate The Events Calendar.', 'eventful' ); ?></p>
 				<?php endif; ?>

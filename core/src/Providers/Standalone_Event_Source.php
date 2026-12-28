@@ -559,7 +559,8 @@ final class Standalone_Event_Source implements Event_Source {
 	 * @return \WP_Post|null
 	 */
 	public function series( ...$args ) {
-		$series = isset( $args[0] ) ? Series::of( (int) $args[0] ) : 0;
+		// Without Eventful Pro a copied series is kept, but it has no page.
+		$series = isset( $args[0] ) && $this->supports( 'series' ) ? Series::of( (int) $args[0] ) : 0;
 		return $series && 'publish' === get_post_status( $series ) ? get_post( $series ) : null;
 	}
 

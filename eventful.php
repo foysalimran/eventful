@@ -268,3 +268,17 @@ function eventful_remove_appsero_data() // phpcs:ignore WordPress.NamingConventi
 	}
 }
 add_action('plugins_loaded', 'eventful_remove_appsero_data');
+
+/**
+ * On deactivation, stop the recurring events runs; the daily one is scheduled
+ * again when Eventful or Eventful Pro is active. (The names are from when the
+ * feature was in Eventful Pro.)
+ *
+ * @return void
+ */
+function eventful_deactivate_recurrence() // phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedFunctionFound -- Uses the plugin's established prefix.
+{
+	wp_unschedule_hook('eventful_pro_recurrence_extend');
+	wp_unschedule_hook('eventful_pro_recurrence_sync');
+}
+register_deactivation_hook(__FILE__, 'eventful_deactivate_recurrence');

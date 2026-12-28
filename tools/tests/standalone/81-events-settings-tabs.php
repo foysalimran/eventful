@@ -23,10 +23,10 @@ $subs = $events ? wp_list_pluck( $events['subs'], 'title', 'id' ) : array();
 $want_subs = array( 'events_general' => 'General', 'events_display' => 'Display', 'events_date_time' => 'Date and Time', 'events_currency' => 'Currency', 'events_maps' => 'Maps' );
 if ( 'pro' === getenv( 'EVF_EDITION' ) ) {
 	$want_subs['events_defaults'] = 'Default Content'; // Eventful Pro (D-69).
-	$want_subs['events_recurring'] = 'Recurring Events'; // Eventful Pro (D-71).
 }
+$want_subs['events_recurring'] = 'Recurring Events'; // Both (D-71, D-88).
 evft_ok(
-	'sub-tabs in order: General, Display, Date and Time, Currency, Maps' . ( isset( $want_subs['events_defaults'] ) ? ', Default Content, Recurring Events' : '' ),
+	'sub-tabs in order: General, Display, Date and Time, Currency, Maps' . ( isset( $want_subs['events_defaults'] ) ? ', Default Content' : '' ) . ', Recurring Events',
 	$want_subs === $subs,
 	wp_json_encode( $subs )
 );

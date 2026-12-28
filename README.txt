@@ -19,7 +19,7 @@ Eventful is an event calendar plugin for WordPress. Add your events, venues and 
 * **Keep it.** Eventful shows its events in modern, responsive layouts with a filter bar.
 * **Move to Eventful.** A guided move checks your site first, copies your events, venues, organizers, categories, tags and comments, verifies every copy, and only then switches. Your calendar addresses stay the same, The Events Calendar's data is never changed, and you can go back at any time.
 
-**Good to know before you start:** Eventful's own calendar (Standalone mode) and the move are new in 3.0 and still in beta, so make a full backup before you move. Eventful has no tickets or RSVPs. Recurring events, and moving them, need [Eventful Pro](https://wpeventful.com/free-vs-pro/).
+**Good to know before you start:** Eventful's own calendar (Standalone mode) and the move are new in 3.0 and still in beta, so make a full backup before you move. Eventful has no tickets or RSVPs. Daily, weekly and monthly events are free; yearly rules, several rules for one event and event series need [Eventful Pro](https://wpeventful.com/free-vs-pro/).
 
 **Key Highlights:**
 
@@ -162,10 +162,10 @@ No. Since version 3.0, Eventful can manage events and show the calendar on its o
 Yes. Go to **Eventful > Migration**. Eventful checks your site, copies your events, venues, organizers, categories, tags and comments, verifies every copy, and then switches. The Events Calendar's data is not changed, so you can go back. The move is in beta: make a full backup first. [Read the guide](https://wpeventful.com/docs/move-from-the-events-calendar/).
 
 = Can every site move? =
-Not yet. A site that uses Event Tickets cannot move, because Eventful has no tickets or RSVPs. Recurring events and event series can be moved with Eventful Pro. The check on the Migration page tells you before anything is copied.
+Not yet. A site that uses Event Tickets cannot move, because Eventful has no tickets or RSVPs. Recurring events are copied with all their dates. Event series are copied too, but their pages need Eventful Pro. The check on the Migration page tells you before anything is copied.
 
 = Does Eventful support recurring events? =
-Yes, with [Eventful Pro](https://wpeventful.com/free-vs-pro/), which also adds virtual events and more calendar views.
+Yes. An event can repeat daily, weekly or monthly, for example every Monday and Wednesday, every two weeks, or on the second Tuesday of the month, until a date or for a number of events. You can leave out single dates, and when you change one date you choose whether the others change too. This works in Standalone mode. [Eventful Pro](https://wpeventful.com/free-vs-pro/) adds yearly rules, several rules for one event, extra dates, a different time per rule, and event series.
 
 = Can I display events in a grid layout? =  
 Yes. Eventful allows you to display events in **grid layouts**, making it easy to create modern event showcases for conferences, meetups, webinars, and other events.
@@ -230,6 +230,11 @@ You can get support through the [WordPress.org support forum](https://wordpress.
 
 
 == Changelog ==
+= Unreleased =
+* Added: Recurring events in the free version (Standalone mode). An event can repeat daily, weekly or monthly, with an end date or a number of events, and single dates left out. When you edit one date, choose this event, this and following events, or all events. The event page shows the rule and the next dates.
+* Added: Settings → Events → Recurring Events: how many months ahead the dates of events without an end are made.
+* Improved: The move from The Events Calendar now copies The Events Calendar Pro's recurring events, with all their dates, in the free version too. Rules that need Eventful Pro to change (yearly, several rules, own times) are kept, and their dates stay up to date.
+
 = 3.1.0 - 27 December 2026 =
 * Added: Manage your events from AI apps such as Claude and Cursor through MCP (Model Context Protocol). Needs WordPress 6.9 or later and the free MCP Adapter plugin; the app signs in with an Application Password and can only do what that user can do in the admin. Eventful's MCP server is at /wp-json/eventful/mcp.
 * Added: 12 read tools (site overview, events, venues, organizers, categories and tags, views and their fields, settings, diagnostics, and an event audit for missing venues, images, end dates or categories) and 8 write tools (create and edit events, venues, organizers, categories, tags and views, duplicate views, bulk-edit events, move items to the Trash). New events are saved as drafts unless a status is given. Bulk changes and Trash run as a dry run first and take up to 100 items; nothing is deleted permanently.
