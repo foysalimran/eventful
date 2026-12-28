@@ -230,7 +230,7 @@ You can get support through the [WordPress.org support forum](https://wordpress.
 
 
 == Changelog ==
-= 3.1.0 - 27 December 2026 =
+= 3.1.0 - 28 December 2026 =
 * Added: Manage your events from AI apps such as Claude and Cursor through MCP (Model Context Protocol). Needs WordPress 6.9 or later and the free MCP Adapter plugin; the app signs in with an Application Password and can only do what that user can do in the admin. Eventful's MCP server is at /wp-json/eventful/mcp.
 * Added: 12 read tools (site overview, events, venues, organizers, categories and tags, views and their fields, settings, diagnostics, and an event audit for missing venues, images, end dates or categories) and 8 write tools (create and edit events, venues, organizers, categories, tags and views, duplicate views, bulk-edit events, move items to the Trash). New events are saved as drafts unless a status is given. Bulk changes and Trash run as a dry run first and take up to 100 items; nothing is deleted permanently.
 * Added: Three ready-made MCP prompts: turn a pasted list into events, build a view and get its shortcode, and a calendar health check.
