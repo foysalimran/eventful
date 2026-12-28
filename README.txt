@@ -236,6 +236,7 @@ You can get support through the [WordPress.org support forum](https://wordpress.
 * Added: Three ready-made MCP prompts: turn a pasted list into events, build a view and get its shortcode, and a calendar health check.
 * Added: Settings → AI & MCP: an on/off switch, what your site still needs (with a button to activate the MCP Adapter), the server address, copy-paste setup for Claude Code, Claude Desktop, Cursor and other apps, and the list of tools.
 * Fixed: A view restored from the Trash always came back as a draft. It now gets back the status it had before (published, private, pending, draft or scheduled).
+* Fixed: The page jumped while scrolling, because lazy-loaded images kept a square space until they loaded.
 
 = 3.0.5 - 26 December 2026 =
 * Improved: New video tutorials on the Help page (Eventful → Get Help): all 15 videos of the Eventful Events Calendar playlist, from the complete tutorial to fixing events that don't show.
