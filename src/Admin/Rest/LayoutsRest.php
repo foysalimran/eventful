@@ -13,6 +13,10 @@
  * blobs; a view saved before the rewrite opens with its settings intact, and a
  * view saved after it renders identically on the front end.
  *
+ * Saving, sanitizing, copying and reading a view is done by ViewStore, which
+ * other callers share; this class handles the routes, permission and the
+ * response shapes.
+ *
  * @package eventful
  * @subpackage eventful/src/Admin/Rest
  * @author     ThemeAtelier<themeatelierbd@gmail.com>
@@ -23,6 +27,7 @@ namespace ThemeAtelier\Eventful\Admin\Rest;
 use WP_REST_Server;
 use WP_REST_Request;
 use WP_REST_Response;
+use ThemeAtelier\Eventful\Admin\Views\ViewStore;
 
 if (! defined('ABSPATH')) {
     die;
@@ -202,7 +207,7 @@ class LayoutsRest extends AbstractRestController
     {
         $layouts = \get_post_meta($post->ID, $cfg['layouts'], true);
         $layouts = \is_array($layouts) ? $layouts : [];
-        $layouts = $this->normalize_legacy_layouts($layouts);
+        $layouts = ViewStore::instance()->normalize_layouts($layouts);
 
         $preset = isset($layouts['eventful_layout_preset'])
             ? (string) $layouts['eventful_layout_preset']
@@ -231,7 +236,7 @@ class LayoutsRest extends AbstractRestController
             // end reads.
             'preset'    => $preset,
             'style'     => $style,
-            'shortcode' => $this->shortcode_for((int) $post->ID),
+            'shortcode' => ViewStore::instance()->shortcode((int) $post->ID),
             // Where the row's eye icon goes: the same preview screen the editor
             // frames and "open in a new tab" opens. Omitted for a trashed
             // layout — there is nothing to look at until it is restored, and an
@@ -259,19 +264,6 @@ class LayoutsRest extends AbstractRestController
         return $out;
     }
 
-    /**
-     * The shortcode that embeds a view.
-     *
-     * Unchanged from what the framework's side metabox displayed, because it is
-     * what is already pasted into thousands of posts and pages.
-     *
-     * @param int $id Post id.
-     * @return string
-     */
-    protected function shortcode_for(int $id): string
-    {
-        return \sprintf('[eventful id="%d"]', $id);
-    }
 
     /**
      * GET /posts/{type}/{id} — post fields, meta values merged with defaults,
@@ -290,13 +282,8 @@ class LayoutsRest extends AbstractRestController
             return new WP_REST_Response(['message' => \__('Not found.', 'eventful')], 404);
         }
 
-        $schema  = $this->full_schema($cfg);
-        $layouts = \get_post_meta($id, $cfg['layouts'], true);
-        $options = \get_post_meta($id, $cfg['options'], true);
-        $layouts = \is_array($layouts) ? $layouts : [];
-        $options = \is_array($options) ? $options : [];
-
-        $layouts = $this->normalize_legacy_layouts($layouts);
+        $schema = $this->full_schema($cfg);
+        $stored = ViewStore::instance()->read($id);
 
         return \rest_ensure_response([
             'post'      => [
@@ -306,48 +293,13 @@ class LayoutsRest extends AbstractRestController
                 'slug'   => $post->post_name,
             ],
             'values'    => [
-                'layouts' => \array_merge($schema['layouts']['defaults'], $layouts),
-                'options' => \array_merge($schema['options']['defaults'], $options),
+                'layouts' => \array_merge($schema['layouts']['defaults'], $stored['layouts']),
+                'options' => \array_merge($schema['options']['defaults'], $stored['options']),
             ],
             'schema'      => $schema,
-            'shortcode'   => $this->shortcode_for((int) $post->ID),
+            'shortcode'   => ViewStore::instance()->shortcode((int) $post->ID),
             'preview_url' => \ThemeAtelier\Eventful\Admin\Preview\Preview::preview_url((int) $post->ID),
         ]);
-    }
-
-    /**
-     * Collapse the legacy single-value carousel presets into the
-     * (carousel_layout, carousel_style) pair the current schema expects.
-     *
-     * The same normalization the admin already performed through a
-     * `get_post_metadata` filter, applied here so the React editor sees the
-     * shape its dependency rules are written against. Read-side only: the
-     * stored meta is left exactly as it is until the view is next saved, and
-     * `carousel_style` is only filled when the view does not already state one.
-     *
-     * @param array $layouts The stored layouts blob.
-     * @return array
-     */
-    protected function normalize_legacy_layouts(array $layouts): array
-    {
-        $legacy_map = [
-            'ticker'     => 'ticker',
-            'center'     => 'center',
-            'multi-rows' => 'multi_row',
-        ];
-
-        $preset = isset($layouts['eventful_layout_preset']) ? $layouts['eventful_layout_preset'] : '';
-
-        if (! \is_string($preset) || ! isset($legacy_map[$preset])) {
-            return $layouts;
-        }
-
-        $layouts['eventful_layout_preset'] = 'carousel_layout';
-        if (empty($layouts['carousel_style'])) {
-            $layouts['carousel_style'] = $legacy_map[$preset];
-        }
-
-        return $layouts;
     }
 
     // ─── Writes ─────────────────────────────────────────────────────────────
@@ -365,25 +317,11 @@ class LayoutsRest extends AbstractRestController
             return new WP_REST_Response(['message' => \__('Unknown type.', 'eventful')], 404);
         }
 
-        $title = \sanitize_text_field((string) $request->get_param('title'));
-        if ('' === $title) {
-            $title = \__('Untitled view', 'eventful');
-        }
-
-        $status = \sanitize_key((string) $request->get_param('status'));
-        $status = \in_array($status, ['publish', 'draft'], true) ? $status : 'publish';
-
-        $id = \wp_insert_post([
-            'post_type'   => $cfg['post_type'],
-            'post_title'  => $title,
-            'post_status' => $status,
-        ], true);
+        $id = ViewStore::instance()->create($this->view_args($request));
 
         if (\is_wp_error($id)) {
             return new WP_REST_Response(['message' => $id->get_error_message()], 500);
         }
-
-        $this->write_meta((int) $id, $cfg, $request);
 
         return \rest_ensure_response(['id' => (int) $id]);
     }
@@ -404,92 +342,28 @@ class LayoutsRest extends AbstractRestController
             return new WP_REST_Response(['message' => \__('Not found.', 'eventful')], 404);
         }
 
-        $update = ['ID' => $id];
-
-        $title = $request->get_param('title');
-        if (null !== $title) {
-            $update['post_title'] = \sanitize_text_field((string) $title);
-        }
-
-        $status = $request->get_param('status');
-        if (null !== $status) {
-            $status = \sanitize_key((string) $status);
-            if (\in_array($status, ['publish', 'draft', 'pending', 'private'], true)) {
-                $update['post_status'] = $status;
-            }
-        }
-
-        if (\count($update) > 1) {
-            \wp_update_post($update);
-        }
-
-        $this->write_meta($id, $cfg, $request);
+        ViewStore::instance()->update($id, $this->view_args($request));
 
         return \rest_ensure_response(['saved' => true, 'id' => $id]);
     }
 
     /**
-     * Sanitize and store whichever meta blobs the request carried.
+     * The view fields a create or update request carried, for ViewStore.
      *
-     * A blob the request did not send is left completely alone, so a partial
-     * save (the editor sending only the tab it changed) cannot wipe the other
-     * half of a view's configuration.
+     * A parameter the request did not send is null, which ViewStore reads as
+     * "leave it alone".
      *
-     * @param int             $id      Post id.
-     * @param array           $cfg     Type config.
      * @param WP_REST_Request $request The request.
-     * @return void
-     */
-    protected function write_meta(int $id, array $cfg, WP_REST_Request $request): void
-    {
-        foreach (['layouts', 'options'] as $slot) {
-            $incoming = $request->get_param($slot);
-            if (! \is_array($incoming)) {
-                continue;
-            }
-
-            $meta_key = $cfg[$slot];
-            $types    = $this->collect_field_types($this->get_registered_sections($meta_key));
-            $clean    = $this->sanitize_values($incoming, $types);
-            $clean    = $this->preserve_retired_keys($id, $meta_key, $clean, $types);
-
-            \update_post_meta($id, $meta_key, $clean);
-        }
-    }
-
-    /**
-     * Re-attach stored keys the current schema no longer declares.
-     *
-     * Retiring a field from a schema should stop it being *edited*, not delete
-     * what it already holds. Without this, the first save of a view created
-     * under an older release would quietly drop every setting whose field has
-     * since been removed or renamed — the exact data an install upgrading into
-     * the React admin is relying on us to keep.
-     *
-     * Only keys absent from both the schema and the incoming payload are
-     * carried over, so a field the editor did send — including one deliberately
-     * cleared — still wins.
-     *
-     * @param int    $id       Post id.
-     * @param string $meta_key The meta key being written.
-     * @param array  $clean    The sanitized incoming blob.
-     * @param array  $types    id => field type for every field in the schema.
      * @return array
      */
-    protected function preserve_retired_keys(int $id, string $meta_key, array $clean, array $types): array
+    protected function view_args(WP_REST_Request $request): array
     {
-        $stored = \get_post_meta($id, $meta_key, true);
-        if (! \is_array($stored)) {
-            return $clean;
-        }
-
-        foreach ($stored as $key => $value) {
-            if (! \array_key_exists($key, $types) && ! \array_key_exists($key, $clean)) {
-                $clean[$key] = $value;
-            }
-        }
-
-        return $clean;
+        return [
+            'title'   => $request->get_param('title'),
+            'status'  => $request->get_param('status'),
+            'layouts' => $request->get_param('layouts'),
+            'options' => $request->get_param('options'),
+        ];
     }
 
     /**
@@ -535,16 +409,36 @@ class LayoutsRest extends AbstractRestController
             return new WP_REST_Response(['message' => \__('Not found.', 'eventful')], 404);
         }
 
-        \wp_untrash_post($id);
-
-        // WordPress restores to 'draft' on modern versions; publish it back
-        // only when that is where it came from.
-        $previous = \get_post_meta($id, '_wp_trash_meta_status', true);
-        if ($previous) {
-            \wp_update_post(['ID' => $id, 'post_status' => \sanitize_key($previous)]);
-        }
+        $this->untrash($id);
 
         return \rest_ensure_response(['restored' => true, 'id' => $id]);
+    }
+
+    /**
+     * Bring a trashed view back with the status it had before the trash.
+     *
+     * Since WordPress 5.6, wp_untrash_post() restores to "draft", and it
+     * deletes `_wp_trash_meta_status` before it returns, so the old status
+     * cannot be read afterwards. The `wp_untrash_post_status` filter gets it
+     * as an argument; this applies it to this one post only.
+     *
+     * @param int $id View id.
+     * @return \WP_Post|false|null The result of wp_untrash_post().
+     */
+    private function untrash(int $id)
+    {
+        $keep = static function ($new_status, $post_id, $previous_status) use ($id) {
+            if ((int) $post_id !== $id || ! \is_string($previous_status) || '' === $previous_status) {
+                return $new_status;
+            }
+            return $previous_status;
+        };
+
+        \add_filter('wp_untrash_post_status', $keep, 10, 3);
+        $result = \wp_untrash_post($id);
+        \remove_filter('wp_untrash_post_status', $keep, 10);
+
+        return $result;
     }
 
     /**
@@ -563,52 +457,13 @@ class LayoutsRest extends AbstractRestController
             return new WP_REST_Response(['message' => \__('Not found.', 'eventful')], 404);
         }
 
-        $new_id = $this->copy_post($post, $cfg);
+        $new_id = ViewStore::instance()->copy($post);
 
         if (\is_wp_error($new_id)) {
             return new WP_REST_Response(['message' => $new_id->get_error_message()], 500);
         }
 
         return \rest_ensure_response(['id' => $new_id]);
-    }
-
-    /**
-     * Copy one view, meta and all, and return the new id.
-     *
-     * Shared by the duplicate route and the bulk action so the two cannot
-     * produce different copies of the same layout.
-     *
-     * @param \WP_Post $post The view to copy.
-     * @param array    $cfg  Type config.
-     * @return int|\WP_Error The new id, or the insert's error.
-     */
-    protected function copy_post(\WP_Post $post, array $cfg)
-    {
-        $new_id = \wp_insert_post([
-            'post_type'   => $post->post_type,
-            /* translators: %s: the title of the view being copied. */
-            'post_title'  => \sprintf(\__('%s (copy)', 'eventful'), $post->post_title),
-            'post_status' => 'draft',
-            'post_author' => \get_current_user_id(),
-        ], true);
-
-        if (\is_wp_error($new_id)) {
-            return $new_id;
-        }
-
-        // Every meta key, not just the two the editor knows about: a view may
-        // carry keys written by an add-on, and a copy that silently lost them
-        // would not be a copy.
-        foreach (\get_post_meta((int) $post->ID) as $key => $values) {
-            if ('_' === \substr($key, 0, 1)) {
-                continue;
-            }
-            foreach ($values as $value) {
-                \update_post_meta((int) $new_id, $key, \maybe_unserialize($value));
-            }
-        }
-
-        return (int) $new_id;
     }
 
     /**
@@ -650,7 +505,7 @@ class LayoutsRest extends AbstractRestController
                     \wp_trash_post($id);
                     break;
                 case 'restore':
-                    \wp_untrash_post($id);
+                    $this->untrash($id);
                     break;
                 case 'delete':
                     \wp_delete_post($id, true);
@@ -666,7 +521,7 @@ class LayoutsRest extends AbstractRestController
                     \wp_update_post(['ID' => $id, 'post_status' => $action]);
                     break;
                 case 'duplicate':
-                    if (\is_wp_error($this->copy_post($post, $cfg))) {
+                    if (\is_wp_error(ViewStore::instance()->copy($post))) {
                         continue 2;
                     }
                     break;
@@ -702,12 +557,10 @@ class LayoutsRest extends AbstractRestController
         $layouts = $request->get_param('layouts');
         $options = $request->get_param('options');
 
-        $layout_types = $this->collect_field_types($this->get_registered_sections($cfg['layouts']));
-        $option_types = $this->collect_field_types($this->get_registered_sections($cfg['options']));
-
-        $layouts = \is_array($layouts) ? $this->sanitize_values($layouts, $layout_types) : [];
-        $options = \is_array($options) ? $this->sanitize_values($options, $option_types) : [];
-        $layouts = $this->normalize_legacy_layouts($layouts);
+        $store   = ViewStore::instance();
+        $layouts = \is_array($layouts) ? $store->sanitize('layouts', $layouts) : [];
+        $options = \is_array($options) ? $store->sanitize('options', $options) : [];
+        $layouts = $store->normalize_layouts($layouts);
 
         $title = \sanitize_text_field((string) $request->get_param('title'));
 
@@ -755,13 +608,11 @@ class LayoutsRest extends AbstractRestController
         $layouts = $request->get_param('layouts');
         $options = $request->get_param('options');
 
-        $layout_types = $this->collect_field_types($this->get_registered_sections($cfg['layouts']));
-        $option_types = $this->collect_field_types($this->get_registered_sections($cfg['options']));
+        $store   = ViewStore::instance();
+        $layouts = \is_array($layouts) ? $store->sanitize('layouts', $layouts) : [];
+        $options = \is_array($options) ? $store->sanitize('options', $options) : [];
 
-        $layouts = \is_array($layouts) ? $this->sanitize_values($layouts, $layout_types) : [];
-        $options = \is_array($options) ? $this->sanitize_values($options, $option_types) : [];
-
-        $layouts = $this->normalize_legacy_layouts($layouts);
+        $layouts = $store->normalize_layouts($layouts);
 
         // Parked for the preview screen, so both the pane and "open in a new
         // tab" show what the editor is showing rather than what was last saved.

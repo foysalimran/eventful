@@ -1,5 +1,6 @@
 import {
   Accessibility,
+  Bot,
   ArrowLeftRight,
   Banknote,
   CalendarDays,
@@ -130,6 +131,8 @@ const ICONS = {
   "clock-time": Clock,
   money: Banknote,
   "location-pin": MapPin,
+  // AI & MCP (Eventful Core, core/admin-src/McpSettings.jsx).
+  robot: Bot,
 };
 
 /**

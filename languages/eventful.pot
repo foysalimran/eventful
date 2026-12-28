@@ -6,7 +6,7 @@ msgstr ""
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2026-12-23 05:19+0000\n"
+"POT-Creation-Date: 2026-12-28 08:00+0000\n"
 "X-Poedit-Basepath: ..\n"
 "X-Poedit-KeywordsList: __;_e;_ex:1,2c;_n:1,2;_n_noop:1,2;_nx:1,2,4c;_nx_noop:1,2,3c;_x:1,2c;esc_attr__;esc_attr_e;esc_attr_x:1,2c;esc_html__;esc_html_e;esc_html_x:1,2c\n"
 "X-Poedit-SearchPath-0: .\n"
@@ -14,155 +14,155 @@ msgstr ""
 "X-Poedit-SourceCharset: UTF-8\n"
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
 
-#: eventful.php:180
+#: eventful.php:179
 msgid "Eventful plugin requires installing The Events Calendar plugin"
 msgstr ""
 
-#: eventful.php:181
+#: eventful.php:180
 msgid "Install and activate The Events Calendar plugin to start using all of Eventful plugin’s features."
 msgstr ""
 
-#: eventful.php:184, src/Admin/HelpPage/Help.php:537
+#: eventful.php:183, src/Admin/HelpPage/Help.php:537
 #: src/Admin/assets/app/eventful-admin-app.js
 msgid "Install Now"
 msgstr ""
 
-#: eventful.php:176
+#: eventful.php:175
 msgid "Eventful plugin requires activate The Events Calendar plugin"
 msgstr ""
 
-#: eventful.php:177
+#: eventful.php:176
 msgid "Activate The Events Calendar plugin to start using all of Eventful plugin’s features."
 msgstr ""
 
-#: eventful.php:178
+#: eventful.php:177
 msgid "Activate Now"
 msgstr ""
 
-#: eventful.php:170
+#: eventful.php:169
 msgid "Eventful plugin requires The Events Calendar plugin to finish loading"
 msgstr ""
 
-#: eventful.php:171
+#: eventful.php:170
 msgid "The Events Calendar is active but did not load. Update The Events Calendar and check its notices for the WordPress, PHP or Event Tickets version it needs."
 msgstr ""
 
-#: eventful.php:172
+#: eventful.php:171
 msgid "Go to Plugins"
 msgstr ""
 
-#: eventful.php:205
+#: eventful.php:204
 msgid "Eventful: this layout is hidden because The Events Calendar is not active or did not load. Only administrators see this message."
 msgstr ""
 
-#: eventful.php:215, eventful.php:225
+#: eventful.php:214, eventful.php:224
 msgid "Eventful requires The Events Calendar, which is not active or did not load."
 msgstr ""
 
-#: src/Admin/Admin.php:120, src/Admin/Admin.php:121, src/Admin/Admin.php:330, src/Admin/Views/EventfulSettings.php:42, src/Admin/Views/EventfulTools.php:115
+#: src/Admin/Admin.php:123, src/Admin/Admin.php:124, src/Admin/Admin.php:333, src/Admin/Views/EventfulSettings.php:42, src/Admin/Views/EventfulTools.php:115
 #: src/Admin/assets/app/eventful-admin-app.js
 msgid "Settings"
 msgstr ""
 
-#: src/Admin/Admin.php:128, src/Admin/Admin.php:129, src/Admin/Views/EventfulReplaceLayout.php:48, src/Admin/Views/EventfulReplaceLayout.php:58, src/Admin/Views/EventfulReplaceLayout.php:69
+#: src/Admin/Admin.php:131, src/Admin/Admin.php:132, src/Admin/Views/EventfulReplaceLayout.php:48, src/Admin/Views/EventfulReplaceLayout.php:58, src/Admin/Views/EventfulReplaceLayout.php:69
 #: src/Admin/assets/app/eventful-admin-app.js
 msgid "Replace Layout"
 msgstr ""
 
-#: src/Admin/Admin.php:136, src/Admin/Admin.php:137, src/Admin/Admin.php:331, src/Admin/Views/EventfulTools.php:33, src/Admin/Views/EventfulTools.php:42
+#: src/Admin/Admin.php:139, src/Admin/Admin.php:140, src/Admin/Admin.php:334, src/Admin/Views/EventfulTools.php:33, src/Admin/Views/EventfulTools.php:42
 #: src/Admin/assets/app/eventful-admin-app.js
 msgid "Tools"
 msgstr ""
 
-#: src/Admin/Admin.php:179, src/Admin/GutenbergBlock/Gutenberg_Block_Init.php:156
+#: src/Admin/Admin.php:182, src/Admin/GutenbergBlock/Gutenberg_Block_Init.php:156
 msgid "Eventful Layout"
 msgstr ""
 
-#: src/Admin/Admin.php:180, src/Includes/Eventful.php:181, src/Admin/HelpPage/Help.php:1349
+#: src/Admin/Admin.php:183, src/Includes/Eventful.php:181, src/Admin/HelpPage/Help.php:1423
 #: src/Admin/assets/app/eventful-admin-app.js
 msgid "Shortcode"
 msgstr ""
 
-#: src/Admin/Admin.php:181, src/Admin/Admin.php:301, src/Admin/Admin.php:302, src/Admin/ElementBlock/Eventful_Shortcode_Widget.php:49, src/Admin/GutenbergBlock/Gutenberg_Block_Init.php:63, src/Admin/Helpers/ReviewNotice.php:66, src/Admin/Helpers/ReviewNotice.php:69, src/Admin/Helpers/ReviewNotice.php:70, src/Admin/Views/EventfulMetaboxes.php:58, src/Admin/Views/EventfulSettings.php:51
+#: src/Admin/Admin.php:184, src/Admin/Admin.php:304, src/Admin/Admin.php:305, src/Admin/ElementBlock/Eventful_Shortcode_Widget.php:49, src/Admin/GutenbergBlock/Gutenberg_Block_Init.php:63, src/Admin/Helpers/ReviewNotice.php:66, src/Admin/Helpers/ReviewNotice.php:69, src/Admin/Helpers/ReviewNotice.php:70, src/Admin/Views/EventfulMetaboxes.php:58, src/Admin/Views/EventfulSettings.php:51
 #: src/Admin/assets/app/eventful-admin-app.js
 msgid "Eventful"
 msgstr ""
 
-#: src/Admin/Admin.php:182
+#: src/Admin/Admin.php:185
 #: src/Admin/assets/app/eventful-admin-app.js
 msgid "All Layouts"
 msgstr ""
 
-#: src/Admin/Admin.php:183
+#: src/Admin/Admin.php:186
 #: src/Admin/assets/app/eventful-admin-app.js
 msgid "Add Layout"
 msgstr ""
 
-#: src/Admin/Admin.php:184, src/Admin/Admin.php:185
+#: src/Admin/Admin.php:187, src/Admin/Admin.php:188
 #: src/Admin/assets/app/eventful-admin-app.js
 msgid "Add New Layout"
 msgstr ""
 
-#: src/Admin/Admin.php:186
+#: src/Admin/Admin.php:189
 msgid "Edit Generated Shortcode"
 msgstr ""
 
-#: src/Admin/Admin.php:187
+#: src/Admin/Admin.php:190
 msgid "View Generated Shortcode"
 msgstr ""
 
-#: src/Admin/Admin.php:188
+#: src/Admin/Admin.php:191
 msgid "Eventful Generator"
 msgstr ""
 
-#: src/Admin/Admin.php:189
+#: src/Admin/Admin.php:192
 msgid "Search Generated Shortcode"
 msgstr ""
 
-#: src/Admin/Admin.php:190
+#: src/Admin/Admin.php:193
 msgid "Parent Generated Shortcode:"
 msgstr ""
 
-#: src/Admin/Admin.php:191
+#: src/Admin/Admin.php:194
 msgid "No Shortcode found."
 msgstr ""
 
-#: src/Admin/Admin.php:192
+#: src/Admin/Admin.php:195
 msgid "No Shortcode found in Trash."
 msgstr ""
 
-#: src/Admin/Admin.php:199, src/Admin/Admin.php:200
+#: src/Admin/Admin.php:202, src/Admin/Admin.php:203
 msgid "Eventful Shortcode"
 msgstr ""
 
-#: src/Admin/Admin.php:244, core/src/Standalone/Registrar.php:211
+#: src/Admin/Admin.php:247, core/src/Standalone/Registrar.php:211
 #: src/Admin/assets/app/eventful-admin-app.js
 msgid "Add New"
 msgstr ""
 
-#: src/Admin/Admin.php:245, core/src/Standalone/Admin/Mode_Page.php:451
+#: src/Admin/Admin.php:248, core/src/Standalone/Admin/Mode_Page.php:451
 msgid "Support"
 msgstr ""
 
-#: src/Admin/Admin.php:248
+#: src/Admin/Admin.php:251
 msgid "Go Pro!"
 msgstr ""
 
-#: src/Admin/Admin.php:265, src/Admin/HelpPage/Help.php:844
+#: src/Admin/Admin.php:268, src/Admin/HelpPage/Help.php:918
 msgid "Live Demo"
 msgstr ""
 
 #. translators: 1: start strong tag, 2: close strong tag. 3: start link 4: close link
-#: src/Admin/Admin.php:285
+#: src/Admin/Admin.php:288
 msgid "Enjoying %1$sEventful?%2$s Please rate us %3$sWordPress.org%4$s. Your positive feedback will help us grow more. Thank you! 😊"
 msgstr ""
 
-#: src/Admin/Admin.php:314, src/Admin/Admin.php:315
+#: src/Admin/Admin.php:317, src/Admin/Admin.php:318
 #: src/Admin/assets/app/eventful-admin-app.js
 msgid "Events Layout"
 msgstr ""
 
-#: src/Admin/Admin.php:348, src/Admin/Admin.php:349, src/Admin/HelpPage/Help.php:410, src/Admin/HelpPage/Help.php:411
+#: src/Admin/Admin.php:351, src/Admin/Admin.php:352, src/Admin/HelpPage/Help.php:410, src/Admin/HelpPage/Help.php:411
 #: src/Admin/assets/app/eventful-admin-app.js
 msgid "Get Help"
 msgstr ""
@@ -214,7 +214,7 @@ msgid "Layout not found."
 msgstr ""
 
 #. translators: %s: the id attribute given to the shortcode.
-#: src/Frontend/Frontend.php:384
+#: src/Frontend/Frontend.php:388
 msgid "Eventful: no published layout with ID %s."
 msgstr ""
 
@@ -332,6 +332,10 @@ msgstr ""
 
 #: core/src/Compat/Theme_Check.php:73
 msgid "Ask the theme author for a version that checks for The Events Calendar first, test on a staging copy, or keep The Events Calendar."
+msgstr ""
+
+#: core/src/Mcp/Admin_Rest.php:155
+msgid "The MCP Adapter plugin is not installed."
 msgstr ""
 
 #: core/src/Providers/Standalone_Event_Source.php:241
@@ -482,32 +486,32 @@ msgstr ""
 msgid "No %s found in Trash."
 msgstr ""
 
-#: core/src/Standalone/Rest.php:105
+#: core/src/Standalone/Rest.php:106
 msgid "Events ending on or after this date/time (default: now)."
 msgstr ""
 
-#: core/src/Standalone/Rest.php:106
+#: core/src/Standalone/Rest.php:107
 msgid "Events starting on or before this date/time."
 msgstr ""
 
-#: core/src/Standalone/Rest.php:107
+#: core/src/Standalone/Rest.php:108
 msgid "Category IDs or slugs, comma-separated."
 msgstr ""
 
-#: core/src/Standalone/Rest.php:108
+#: core/src/Standalone/Rest.php:109
 msgid "Tag IDs or slugs, comma-separated."
 msgstr ""
 
 #. translators: %s: parameter name
-#: core/src/Standalone/Rest.php:170
+#: core/src/Standalone/Rest.php:171
 msgid "Invalid %s."
 msgstr ""
 
-#: core/src/Standalone/Rest.php:233
+#: core/src/Standalone/Rest.php:234
 msgid "Event not found."
 msgstr ""
 
-#: core/src/Standalone/Rest.php:437, src/Admin/Rest/LayoutsRest.php:290, src/Admin/Rest/LayoutsRest.php:404, src/Admin/Rest/LayoutsRest.php:508, src/Admin/Rest/LayoutsRest.php:535, src/Admin/Rest/LayoutsRest.php:563, src/Admin/Rest/LayoutsRest.php:699, src/Admin/Rest/LayoutsRest.php:752, core/src/Standalone/Admin/Rest/Records_Rest.php:817
+#: core/src/Standalone/Rest.php:438, src/Admin/Rest/LayoutsRest.php:282, src/Admin/Rest/LayoutsRest.php:342, src/Admin/Rest/LayoutsRest.php:382, src/Admin/Rest/LayoutsRest.php:409, src/Admin/Rest/LayoutsRest.php:457, src/Admin/Rest/LayoutsRest.php:554, src/Admin/Rest/LayoutsRest.php:605, src/Admin/Views/ViewStore.php:177, src/Admin/Views/ViewStore.php:253, core/src/Standalone/Admin/Rest/Records_Rest.php:829
 msgid "Not found."
 msgstr ""
 
@@ -638,31 +642,31 @@ msgstr ""
 msgid "All Day"
 msgstr ""
 
-#: core/templates/standalone/details.php:25
+#: core/templates/standalone/details.php:35
 msgid "Details"
 msgstr ""
 
-#: core/templates/standalone/details.php:27
+#: core/templates/standalone/details.php:37
 msgid "Start:"
 msgstr ""
 
-#: core/templates/standalone/details.php:30
+#: core/templates/standalone/details.php:40
 msgid "End:"
 msgstr ""
 
-#: core/templates/standalone/details.php:34
+#: core/templates/standalone/details.php:44
 msgid "Cost:"
 msgstr ""
 
-#: core/templates/standalone/details.php:38
+#: core/templates/standalone/details.php:48
 msgid "Event Categories:"
 msgstr ""
 
-#: core/templates/standalone/details.php:42
+#: core/templates/standalone/details.php:52
 msgid "Event Tags:"
 msgstr ""
 
-#: core/templates/standalone/details.php:46, core/templates/standalone/single.php:90, core/templates/standalone/single.php:115
+#: core/templates/standalone/details.php:56, core/templates/standalone/single.php:90, core/templates/standalone/single.php:115
 msgid "Website:"
 msgstr ""
 
@@ -876,397 +880,397 @@ msgid ""
 "                                    plugin. Enjoy!"
 msgstr ""
 
-#: src/Admin/HelpPage/Help.php:840
+#: src/Admin/HelpPage/Help.php:914
 msgid "Create Layout"
 msgstr ""
 
-#: src/Admin/HelpPage/Help.php:848
+#: src/Admin/HelpPage/Help.php:922
 msgid "Upgrade To Pro"
 msgstr ""
 
-#: src/Admin/HelpPage/Help.php:859
+#: src/Admin/HelpPage/Help.php:933
 #: src/Admin/assets/app/eventful-admin-app.js
 msgid "Documentation"
 msgstr ""
 
-#: src/Admin/HelpPage/Help.php:861
+#: src/Admin/HelpPage/Help.php:935
 msgid "Explore Eventful plugin capabilities in our enriched documentation."
 msgstr ""
 
-#: src/Admin/HelpPage/Help.php:868
+#: src/Admin/HelpPage/Help.php:942
 #: src/Admin/assets/app/eventful-admin-app.js
 msgid "Technical Support"
 msgstr ""
 
-#: src/Admin/HelpPage/Help.php:870
+#: src/Admin/HelpPage/Help.php:944
 #: src/Admin/assets/app/eventful-admin-app.js
 msgid "For personalized assistance, reach out to our skilled support team for prompt help."
 msgstr ""
 
-#: src/Admin/HelpPage/Help.php:877
+#: src/Admin/HelpPage/Help.php:951
 msgid "Hire Us!"
 msgstr ""
 
-#: src/Admin/HelpPage/Help.php:879
+#: src/Admin/HelpPage/Help.php:953
 msgid "We are available for freelance work for any WordPress, React, NextJS projects. Click to contact us."
 msgstr ""
 
-#: src/Admin/HelpPage/Help.php:888, src/Admin/HelpPage/Help.php:1421
+#: src/Admin/HelpPage/Help.php:962, src/Admin/HelpPage/Help.php:1495
 #: src/Admin/assets/app/eventful-admin-app.js
 msgid "Our Users Love Eventful!"
 msgstr ""
 
-#: src/Admin/HelpPage/Help.php:895, src/Admin/HelpPage/Help.php:1428
+#: src/Admin/HelpPage/Help.php:969, src/Admin/HelpPage/Help.php:1502
 msgid "I am loving the layout options for The Events Calendar. I’m using this plugin for clients who want more control over their layouts but don’t want to always come through a developer to get small changes. It’s doing the job wonderfully. I am also impressed with the fast and responsive support.<br>Thanks guys, keep it up!"
 msgstr ""
 
-#: src/Admin/HelpPage/Help.php:900, src/Admin/HelpPage/Help.php:903, src/Admin/HelpPage/Help.php:1433, src/Admin/HelpPage/Help.php:1436
+#: src/Admin/HelpPage/Help.php:974, src/Admin/HelpPage/Help.php:977, src/Admin/HelpPage/Help.php:1507, src/Admin/HelpPage/Help.php:1510
 msgid "Bird House Digital"
 msgstr ""
 
-#: src/Admin/HelpPage/Help.php:914, src/Admin/HelpPage/Help.php:1447
+#: src/Admin/HelpPage/Help.php:988, src/Admin/HelpPage/Help.php:1521
 msgid "After experiencing issues with the module that I couldn’t resolve, the team offered to help and take direct action on my site, and they took the time to do so. Everything is back to normal now, and I’m very happy about that.<br>Thanks again to the Themeatelier team for their follow-up!"
 msgstr ""
 
-#: src/Admin/HelpPage/Help.php:919, src/Admin/HelpPage/Help.php:922, src/Admin/HelpPage/Help.php:1452, src/Admin/HelpPage/Help.php:1455
+#: src/Admin/HelpPage/Help.php:993, src/Admin/HelpPage/Help.php:996, src/Admin/HelpPage/Help.php:1526, src/Admin/HelpPage/Help.php:1529
 msgid "Robin"
 msgstr ""
 
-#: src/Admin/HelpPage/Help.php:933, src/Admin/HelpPage/Help.php:1466
+#: src/Admin/HelpPage/Help.php:1007, src/Admin/HelpPage/Help.php:1540
 #: src/Admin/assets/app/eventful-admin-app.js
 msgid "I recently started using this plugin and ran into a few minor issues. I contacted the support team and they quickly provided a solution. Many thanks for the assistance and for the nice work with this plugin, very easy to set up!"
 msgstr ""
 
-#: src/Admin/HelpPage/Help.php:938, src/Admin/HelpPage/Help.php:941, src/Admin/HelpPage/Help.php:1471, src/Admin/HelpPage/Help.php:1474
+#: src/Admin/HelpPage/Help.php:1012, src/Admin/HelpPage/Help.php:1015, src/Admin/HelpPage/Help.php:1545, src/Admin/HelpPage/Help.php:1548
 msgid "Whitelily85"
 msgstr ""
 
-#: src/Admin/HelpPage/Help.php:984
+#: src/Admin/HelpPage/Help.php:1058
 msgid "FEATURES"
 msgstr ""
 
-#: src/Admin/HelpPage/Help.php:985
+#: src/Admin/HelpPage/Help.php:1059
 #: src/Admin/assets/app/eventful-admin-app.js
 msgid "Lite"
 msgstr ""
 
-#: src/Admin/HelpPage/Help.php:986
+#: src/Admin/HelpPage/Help.php:1060
 #: src/Admin/assets/app/eventful-admin-app.js
 msgid "PRO"
 msgstr ""
 
-#: src/Admin/HelpPage/Help.php:991
+#: src/Admin/HelpPage/Help.php:1065
 msgid "All Free Version Features"
 msgstr ""
 
-#: src/Admin/HelpPage/Help.php:997
+#: src/Admin/HelpPage/Help.php:1071
 msgid "Layout Presets (Carousel, Slider, Grid, Minimal List, Timeline, Ticker Carousel, Center Carousel, Multi-row Carousel, Masonry, List, Timeline, Table style variants)"
 msgstr ""
 
-#: src/Admin/HelpPage/Help.php:998, src/Admin/HelpPage/Help.php:1006, src/Admin/HelpPage/Help.php:1015, src/Admin/HelpPage/Help.php:1023, src/Admin/HelpPage/Help.php:1057, src/Admin/HelpPage/Help.php:1065, src/Admin/HelpPage/Help.php:1099
+#: src/Admin/HelpPage/Help.php:1072, src/Admin/HelpPage/Help.php:1080, src/Admin/HelpPage/Help.php:1089, src/Admin/HelpPage/Help.php:1097, src/Admin/HelpPage/Help.php:1131, src/Admin/HelpPage/Help.php:1139, src/Admin/HelpPage/Help.php:1173
 #: src/Admin/assets/app/eventful-admin-app.js
 msgid "New"
 msgstr ""
 
-#: src/Admin/HelpPage/Help.php:1005
+#: src/Admin/HelpPage/Help.php:1079
 msgid "Timeline Layout Styles"
 msgstr ""
 
-#: src/Admin/HelpPage/Help.php:1007, src/Admin/HelpPage/Help.php:1033, src/Admin/HelpPage/Help.php:1041, src/Admin/HelpPage/Help.php:1049, src/Admin/HelpPage/Help.php:1083, src/Admin/HelpPage/Help.php:1091, src/Admin/HelpPage/Help.php:1100, src/Admin/HelpPage/Help.php:1224
+#: src/Admin/HelpPage/Help.php:1081, src/Admin/HelpPage/Help.php:1107, src/Admin/HelpPage/Help.php:1115, src/Admin/HelpPage/Help.php:1123, src/Admin/HelpPage/Help.php:1157, src/Admin/HelpPage/Help.php:1165, src/Admin/HelpPage/Help.php:1174, src/Admin/HelpPage/Help.php:1298
 msgid "Hot"
 msgstr ""
 
-#: src/Admin/HelpPage/Help.php:1014
+#: src/Admin/HelpPage/Help.php:1088
 msgid "Timeline Customization (Date Badge Color, Line Thickness & Color, Event Dot Color, Month/Year Separator)"
 msgstr ""
 
-#: src/Admin/HelpPage/Help.php:1022
+#: src/Admin/HelpPage/Help.php:1096
 msgid "Pre-made Templates for Quick Setup"
 msgstr ""
 
-#: src/Admin/HelpPage/Help.php:1032
+#: src/Admin/HelpPage/Help.php:1106
 msgid "Filter By Event Types (Latest, Featured, Specific)"
 msgstr ""
 
-#: src/Admin/HelpPage/Help.php:1040
+#: src/Admin/HelpPage/Help.php:1114
 msgid "Events View By (Upcoming, Past, All)"
 msgstr ""
 
-#: src/Admin/HelpPage/Help.php:1043
+#: src/Admin/HelpPage/Help.php:1117
 msgid "Upcoming Only"
 msgstr ""
 
-#: src/Admin/HelpPage/Help.php:1044
+#: src/Admin/HelpPage/Help.php:1118
 msgid "All options"
 msgstr ""
 
-#: src/Admin/HelpPage/Help.php:1048
+#: src/Admin/HelpPage/Help.php:1122
 msgid "Filter Order By (ID, Title, Event Start Date, Slug, Random, ASC, DESC, etc.)"
 msgstr ""
 
-#: src/Admin/HelpPage/Help.php:1056, src/Admin/Views/Generator/EventfulFilterPost.php:141
+#: src/Admin/HelpPage/Help.php:1130, src/Admin/Views/Generator/EventfulFilterPost.php:141
 msgid "Hide Free Events"
 msgstr ""
 
-#: src/Admin/HelpPage/Help.php:1064, src/Admin/Views/Generator/EventfulFilterPost.php:147
+#: src/Admin/HelpPage/Help.php:1138, src/Admin/Views/Generator/EventfulFilterPost.php:147
 msgid "Hide Events Without Featured Images"
 msgstr ""
 
-#: src/Admin/HelpPage/Help.php:1071
+#: src/Admin/HelpPage/Help.php:1145
 msgid "Advanced Live Search & Sort By Keyword"
 msgstr ""
 
-#: src/Admin/HelpPage/Help.php:1076
+#: src/Admin/HelpPage/Help.php:1150
 msgid "Advanced Live Filter By Category & Tags"
 msgstr ""
 
-#: src/Admin/HelpPage/Help.php:1082
+#: src/Admin/HelpPage/Help.php:1156
 msgid "Advanced Live Filter By Venue, Organizer & Event Type (Time Based)"
 msgstr ""
 
-#: src/Admin/HelpPage/Help.php:1090
+#: src/Admin/HelpPage/Help.php:1164
 msgid "Filter By Timeframe & Month"
 msgstr ""
 
-#: src/Admin/HelpPage/Help.php:1098
+#: src/Admin/HelpPage/Help.php:1172
 msgid "Ajax Live Filter Type (Button, Dropdown, Radio, Checkbox)"
 msgstr ""
 
-#: src/Admin/HelpPage/Help.php:1106
+#: src/Admin/HelpPage/Help.php:1180
 msgid "Filter by Event Date & Time Range"
 msgstr ""
 
-#: src/Admin/HelpPage/Help.php:1114
+#: src/Admin/HelpPage/Help.php:1188
 msgid "Event Item Same Height"
 msgstr ""
 
-#: src/Admin/HelpPage/Help.php:1121
+#: src/Admin/HelpPage/Help.php:1195
 msgid "Event Item Border, Radius, Box Shadow, Background, Inner Padding, etc."
 msgstr ""
 
-#: src/Admin/HelpPage/Help.php:1128
+#: src/Admin/HelpPage/Help.php:1202
 msgid "Event Content Position (Default, Right, Left, Overlay)"
 msgstr ""
 
-#: src/Admin/HelpPage/Help.php:1135
+#: src/Admin/HelpPage/Help.php:1209
 msgid "List Layout Image Position (Left, Right)"
 msgstr ""
 
-#: src/Admin/HelpPage/Help.php:1142
+#: src/Admin/HelpPage/Help.php:1216
 msgid "Event Image Custom Dimensions and Retina Ready Supported"
 msgstr ""
 
-#: src/Admin/HelpPage/Help.php:1149
+#: src/Admin/HelpPage/Help.php:1223
 msgid "Replace Default/Featured Event Image with First Resource (Image, Video, Audio)"
 msgstr ""
 
-#: src/Admin/HelpPage/Help.php:1156
+#: src/Admin/HelpPage/Help.php:1230
 msgid "Enable Event Image Lazy Load"
 msgstr ""
 
-#: src/Admin/HelpPage/Help.php:1163
+#: src/Admin/HelpPage/Help.php:1237
 msgid "Zoom In, Zoom Out, and Grayscale Modes for Event Images"
 msgstr ""
 
-#: src/Admin/HelpPage/Help.php:1172
+#: src/Admin/HelpPage/Help.php:1246
 msgid "Event Title (HTML Tag, Character Limit, Margin)"
 msgstr ""
 
-#: src/Admin/HelpPage/Help.php:1179
+#: src/Admin/HelpPage/Help.php:1253
 msgid "Event Meta (Venue, Price, Event Time, Organizer, Taxonomy, Series Archive)"
 msgstr ""
 
-#: src/Admin/HelpPage/Help.php:1186
+#: src/Admin/HelpPage/Help.php:1260
 msgid "Event Meta Icon"
 msgstr ""
 
-#: src/Admin/HelpPage/Help.php:1193
+#: src/Admin/HelpPage/Help.php:1267
 msgid "Event Meta Styles (Separator, Margin, Meta Between Margin)"
 msgstr ""
 
-#: src/Admin/HelpPage/Help.php:1200
+#: src/Admin/HelpPage/Help.php:1274
 msgid "Event Content (Display Type, Margin, HTML Tags)"
 msgstr ""
 
-#: src/Admin/HelpPage/Help.php:1207
+#: src/Admin/HelpPage/Help.php:1281
 msgid "Event Read More Button (Type, Label, Color, Border, Padding)"
 msgstr ""
 
-#: src/Admin/HelpPage/Help.php:1214
+#: src/Admin/HelpPage/Help.php:1288
 msgid "Custom Fields as Event Content Fields"
 msgstr ""
 
-#: src/Admin/HelpPage/Help.php:1223
+#: src/Admin/HelpPage/Help.php:1297
 msgid "Social Share (Facebook, Twitter, LinkedIn, Pinterest, WhatsApp, Email, etc.)"
 msgstr ""
 
-#: src/Admin/HelpPage/Help.php:1231
+#: src/Admin/HelpPage/Help.php:1305
 msgid "Social Share (Icon Shape, Alignment, Margin)"
 msgstr ""
 
-#: src/Admin/HelpPage/Help.php:1238
+#: src/Admin/HelpPage/Help.php:1312
 msgid "Social Share Custom Icon Color"
 msgstr ""
 
-#: src/Admin/HelpPage/Help.php:1247
+#: src/Admin/HelpPage/Help.php:1321
 msgid "Pagination Type (Load More, Ajax Number, Infinite Scroll, No Ajax)"
 msgstr ""
 
-#: src/Admin/HelpPage/Help.php:1254
+#: src/Admin/HelpPage/Help.php:1328
 msgid "Separate Mobile Pagination Type"
 msgstr ""
 
-#: src/Admin/HelpPage/Help.php:1261
+#: src/Admin/HelpPage/Help.php:1335
 msgid "Number Type Pagination (Ajax)"
 msgstr ""
 
-#: src/Admin/HelpPage/Help.php:1268
+#: src/Admin/HelpPage/Help.php:1342
 msgid "Pagination Settings (Color, Alignment, Items Per Page, etc.)"
 msgstr ""
 
-#: src/Admin/HelpPage/Help.php:1277
+#: src/Admin/HelpPage/Help.php:1351
 msgid "Carousel Mode (Standard, Center, Ticker, Multi-row)"
 msgstr ""
 
-#: src/Admin/HelpPage/Help.php:1284
+#: src/Admin/HelpPage/Help.php:1358
 msgid "Powerful Carousel Settings (AutoPlay, AutoPlay Speed, Carousel Speed, Pause on Hover, Infinite Loop, Carousel Direction, etc.)"
 msgstr ""
 
-#: src/Admin/HelpPage/Help.php:1291
+#: src/Admin/HelpPage/Help.php:1365
 msgid "Carousel Transition Effect (Slide, Fade, Coverflow, Cube, Flip)"
 msgstr ""
 
-#: src/Admin/HelpPage/Help.php:1298
+#: src/Admin/HelpPage/Help.php:1372
 msgid "Navigation Arrows Positions"
 msgstr ""
 
-#: src/Admin/HelpPage/Help.php:1305
+#: src/Admin/HelpPage/Help.php:1379
 msgid "Navigation Arrows Icon Variants"
 msgstr ""
 
-#: src/Admin/HelpPage/Help.php:1312
+#: src/Admin/HelpPage/Help.php:1386
 msgid "Adaptive Carousel Height, Tab & Key Navigation, Touch Swipe, Mouse Drag, Mouse Wheel"
 msgstr ""
 
-#: src/Admin/HelpPage/Help.php:1320
+#: src/Admin/HelpPage/Help.php:1394
 msgid "Detail Page Link Type (Popup, Single Page, None)"
 msgstr ""
 
-#: src/Admin/HelpPage/Help.php:1321
+#: src/Admin/HelpPage/Help.php:1395
 msgid "Single Page, None"
 msgstr ""
 
-#: src/Admin/HelpPage/Help.php:1322, src/Admin/Views/Generator/EventfulFilterPost.php:504
+#: src/Admin/HelpPage/Help.php:1396, src/Admin/Views/Generator/EventfulFilterPost.php:504
 #: src/Admin/assets/app/eventful-admin-app.js
 msgid "All"
 msgstr ""
 
-#: src/Admin/HelpPage/Help.php:1325
+#: src/Admin/HelpPage/Help.php:1399
 msgid "Customize Popup Type, Max Width, Max Height, Color, Background, Close Button, etc."
 msgstr ""
 
-#: src/Admin/HelpPage/Help.php:1330
+#: src/Admin/HelpPage/Help.php:1404
 msgid "Content Field Drag and Drop Sorting for the Detail Page"
 msgstr ""
 
-#: src/Admin/HelpPage/Help.php:1337
+#: src/Admin/HelpPage/Help.php:1411
 msgid "Advanced Typography for All Elements (800+ Google Fonts)"
 msgstr ""
 
-#: src/Admin/HelpPage/Help.php:1342
+#: src/Admin/HelpPage/Help.php:1416
 msgid "Global Color Scheme"
 msgstr ""
 
-#: src/Admin/HelpPage/Help.php:1354
+#: src/Admin/HelpPage/Help.php:1428
 msgid "Gutenberg Block"
 msgstr ""
 
-#: src/Admin/HelpPage/Help.php:1359
+#: src/Admin/HelpPage/Help.php:1433
 msgid "Compatible With Elementor"
 msgstr ""
 
-#: src/Admin/HelpPage/Help.php:1364
+#: src/Admin/HelpPage/Help.php:1438
 msgid "Multilingual Support (WPML & Polylang)"
 msgstr ""
 
-#: src/Admin/HelpPage/Help.php:1369
+#: src/Admin/HelpPage/Help.php:1443
 msgid "RTL Language Support"
 msgstr ""
 
-#: src/Admin/HelpPage/Help.php:1374
+#: src/Admin/HelpPage/Help.php:1448
 msgid "Multisite Compatible"
 msgstr ""
 
-#: src/Admin/HelpPage/Help.php:1381
+#: src/Admin/HelpPage/Help.php:1455
 msgid "Events Schema SEO Support"
 msgstr ""
 
-#: src/Admin/HelpPage/Help.php:1386
+#: src/Admin/HelpPage/Help.php:1460
 msgid "Tools (Export / Import)"
 msgstr ""
 
-#: src/Admin/HelpPage/Help.php:1395
+#: src/Admin/HelpPage/Help.php:1469
 #: src/Admin/assets/app/eventful-admin-app.js
 msgid "Upgrade To PRO & Enjoy Advanced Features!"
 msgstr ""
 
 #. translators: %s: Number of people using Eventful (e.g., 1300+).
-#: src/Admin/HelpPage/Help.php:1399
+#: src/Admin/HelpPage/Help.php:1473
 msgid "Already, %s people are using Eventful on their websites to create beautiful event showcases, why won’t you!"
 msgstr ""
 
-#: src/Admin/HelpPage/Help.php:1404
+#: src/Admin/HelpPage/Help.php:1478
 #: src/Admin/assets/app/eventful-admin-app.js
 msgid "Upgrade to Pro Now!"
 msgstr ""
 
 #. translators: %s: Refund Policy link.
-#: src/Admin/HelpPage/Help.php:1409
+#: src/Admin/HelpPage/Help.php:1483
 msgid "14-Day No-Questions-Asked %s"
 msgstr ""
 
-#: src/Admin/HelpPage/Help.php:1409
+#: src/Admin/HelpPage/Help.php:1483
 #: src/Admin/assets/app/eventful-admin-app.js
 msgid "Refund Policy"
 msgstr ""
 
-#: src/Admin/HelpPage/Help.php:1412
+#: src/Admin/HelpPage/Help.php:1486
 #: src/Admin/assets/app/eventful-admin-app.js
 msgid "See All Features"
 msgstr ""
 
-#: src/Admin/HelpPage/Help.php:1413
+#: src/Admin/HelpPage/Help.php:1487
 #: src/Admin/assets/app/eventful-admin-app.js
 msgid "Pro Live Demo"
 msgstr ""
 
-#: src/Admin/HelpPage/Help.php:1420
+#: src/Admin/HelpPage/Help.php:1494
 msgid "NO NEED TO TAKE OUR WORD FOR IT"
 msgstr ""
 
-#: src/Admin/Preview/Preview.php:497
+#: src/Admin/Preview/Preview.php:501
 msgid "You are not allowed to preview Eventful layouts."
 msgstr ""
 
-#: src/Admin/Preview/Preview.php:506
+#: src/Admin/Preview/Preview.php:510
 msgid "This preview link has expired. Reopen it from the layout editor."
 msgstr ""
 
-#: src/Admin/Preview/Preview.php:522
+#: src/Admin/Preview/Preview.php:526
 msgid "That layout no longer exists."
 msgstr ""
 
-#: src/Admin/Preview/Preview.php:516
+#: src/Admin/Preview/Preview.php:520
 msgid "This preview has expired. Reopen it from the layout editor."
 msgstr ""
 
-#: src/Admin/Preview/Preview.php:518
+#: src/Admin/Preview/Preview.php:522
 #: src/Admin/assets/app/eventful-admin-app.js
 msgid "Untitled layout"
 msgstr ""
 
 #. translators: %s: the layout's title.
-#: src/Admin/Preview/Preview.php:603
+#: src/Admin/Preview/Preview.php:607
 msgid "Preview: %s"
 msgstr ""
 
@@ -1285,21 +1289,11 @@ msgstr ""
 msgid "Set custom size"
 msgstr ""
 
-#: src/Admin/Rest/LayoutsRest.php:130, src/Admin/Rest/LayoutsRest.php:146, src/Admin/Rest/LayoutsRest.php:365, src/Admin/Rest/LayoutsRest.php:629
+#: src/Admin/Rest/LayoutsRest.php:135, src/Admin/Rest/LayoutsRest.php:151, src/Admin/Rest/LayoutsRest.php:317, src/Admin/Rest/LayoutsRest.php:484
 msgid "Unknown type."
 msgstr ""
 
-#: src/Admin/Rest/LayoutsRest.php:370
-msgid "Untitled view"
-msgstr ""
-
-#. translators: %s: the title of the view being copied.
-#. translators: %s: event title
-#: src/Admin/Rest/LayoutsRest.php:590, core/src/Standalone/Admin/Editor.php:684
-msgid "%s (copy)"
-msgstr ""
-
-#: src/Admin/Rest/LayoutsRest.php:638, core/src/Standalone/Admin/Rest/Mode_Rest.php:365, core/src/Standalone/Admin/Rest/Records_Rest.php:629
+#: src/Admin/Rest/LayoutsRest.php:493, core/src/Standalone/Admin/Rest/Mode_Rest.php:365, core/src/Standalone/Admin/Rest/Records_Rest.php:641
 msgid "Unknown action."
 msgstr ""
 
@@ -1363,7 +1357,7 @@ msgstr ""
 msgid "%d layout(s) imported successfully."
 msgstr ""
 
-#: src/Admin/Rest/ToolsRest.php:515, src/Admin/Rest/ToolsRest.php:821
+#: src/Admin/Rest/ToolsRest.php:515, src/Admin/Rest/ToolsRest.php:820
 msgid "No Eventful settings were found in the file."
 msgstr ""
 
@@ -1371,28 +1365,28 @@ msgstr ""
 msgid "Settings imported successfully."
 msgstr ""
 
-#: src/Admin/Rest/ToolsRest.php:734
+#: src/Admin/Rest/ToolsRest.php:733
 msgid "Choose what to export."
 msgstr ""
 
-#: src/Admin/Rest/ToolsRest.php:738
+#: src/Admin/Rest/ToolsRest.php:737
 msgid "There is nothing to export."
 msgstr ""
 
-#: src/Admin/Rest/ToolsRest.php:827
+#: src/Admin/Rest/ToolsRest.php:826
 msgid "Nothing in that file matched what you chose to import."
 msgstr ""
 
-#: src/Admin/Rest/ToolsRest.php:841
+#: src/Admin/Rest/ToolsRest.php:840
 msgid "Import finished, but some items could not be imported. See the details below."
 msgstr ""
 
-#: src/Admin/Rest/ToolsRest.php:842
+#: src/Admin/Rest/ToolsRest.php:841
 msgid "Import complete."
 msgstr ""
 
 #. translators: 1: layout title, 2: setting name.
-#: src/Admin/Rest/ToolsRest.php:891
+#: src/Admin/Rest/ToolsRest.php:890
 msgid "%1$s: the setting \"%2$s\" was left out (it is not plain data)."
 msgstr ""
 
@@ -1521,6 +1515,16 @@ msgstr ""
 msgid "Back up everything configured on the Eventful Settings page, or restore it from a previously exported JSON file."
 msgstr ""
 
+#: src/Admin/Views/ViewStore.php:143
+msgid "Untitled view"
+msgstr ""
+
+#. translators: %s: the title of the view being copied.
+#. translators: %s: event title
+#: src/Admin/Views/ViewStore.php:274, core/src/Standalone/Admin/Editor.php:684
+msgid "%s (copy)"
+msgstr ""
+
 #: src/Frontend/Helpers/EventfulFunctions.php:601, src/Frontend/templates/theme/grid/theme-one.php:194, src/Frontend/templates/theme/grid/theme-three.php:156, src/Frontend/templates/theme/grid/theme-two.php:165, src/Frontend/templates/theme/minimal-list/theme-three.php:89, src/Frontend/templates/theme/minimal-list/theme-two.php:166
 msgid " + Google Map"
 msgstr ""
@@ -1609,7 +1613,7 @@ msgstr ""
 msgid "Upcoming"
 msgstr ""
 
-#: src/Frontend/Helpers/EventfulLoopHtml.php:733
+#: src/Frontend/Helpers/EventfulLoopHtml.php:345
 msgid "No events found based on your criteria."
 msgstr ""
 
@@ -2171,6 +2175,7 @@ msgid "Working on: %s. This page continues by itself."
 msgstr ""
 
 #: core/src/Standalone/Admin/Migration.php:518
+#: src/Admin/assets/app/eventful-admin-app.js
 msgid "Copied"
 msgstr ""
 
@@ -2879,27 +2884,27 @@ msgstr ""
 msgid "Featured Events"
 msgstr ""
 
-#: core/src/Standalone/Frontend/View.php:690
+#: core/src/Standalone/Frontend/View.php:714
 msgid "Previous Day"
 msgstr ""
 
-#: core/src/Standalone/Frontend/View.php:691
+#: core/src/Standalone/Frontend/View.php:715
 msgid "Next Day"
 msgstr ""
 
-#: core/src/Standalone/Frontend/View.php:695
+#: core/src/Standalone/Frontend/View.php:719
 msgid "Previous Week"
 msgstr ""
 
-#: core/src/Standalone/Frontend/View.php:696
+#: core/src/Standalone/Frontend/View.php:720
 msgid "Next Week"
 msgstr ""
 
-#: core/src/Standalone/Frontend/View.php:709, core/src/Standalone/Frontend/View.php:707, core/src/Standalone/Frontend/View.php:702
+#: core/src/Standalone/Frontend/View.php:733, core/src/Standalone/Frontend/View.php:731, core/src/Standalone/Frontend/View.php:726
 msgid "Previous Events"
 msgstr ""
 
-#: core/src/Standalone/Frontend/View.php:712, core/src/Standalone/Frontend/View.php:704
+#: core/src/Standalone/Frontend/View.php:736, core/src/Standalone/Frontend/View.php:728
 msgid "Next Events"
 msgstr ""
 
@@ -3043,63 +3048,63 @@ msgstr ""
 msgid "Venue and organizer links point to the copied venues and organizers"
 msgstr ""
 
-#: core/src/Standalone/Migration/Verifier.php:324
+#: core/src/Standalone/Migration/Verifier.php:325
 msgid "categories"
 msgstr ""
 
-#: core/src/Standalone/Migration/Verifier.php:327
+#: core/src/Standalone/Migration/Verifier.php:328
 msgid "tags"
 msgstr ""
 
-#: core/src/Standalone/Migration/Verifier.php:330
+#: core/src/Standalone/Migration/Verifier.php:331
 msgid "featured images"
 msgstr ""
 
-#: core/src/Standalone/Migration/Verifier.php:332
+#: core/src/Standalone/Migration/Verifier.php:333
 msgid "Categories, tags and featured images match"
 msgstr ""
 
 #. translators: %s: IDs
-#: core/src/Standalone/Migration/Verifier.php:351
+#: core/src/Standalone/Migration/Verifier.php:352
 msgid "Comments copied"
 msgstr ""
 
-#: core/src/Standalone/Migration/Verifier.php:351
+#: core/src/Standalone/Migration/Verifier.php:352
 msgid "Different comment counts on source IDs: %s"
 msgstr ""
 
 #. translators: 1: addresses kept, 2: addresses redirected
-#: core/src/Standalone/Migration/Verifier.php:392
+#: core/src/Standalone/Migration/Verifier.php:393
 msgid "%1$d addresses kept their slug; %2$d changed slug and redirect (301) to the copy. Old ?p= links redirect too."
 msgstr ""
 
 #. translators: %s: IDs
-#: core/src/Standalone/Migration/Verifier.php:398
+#: core/src/Standalone/Migration/Verifier.php:399
 msgid "No address for source IDs: %s"
 msgstr ""
 
-#: core/src/Standalone/Migration/Verifier.php:400
+#: core/src/Standalone/Migration/Verifier.php:401
 msgid "Old addresses keep working"
 msgstr ""
 
-#: core/src/Standalone/Migration/Verifier.php:415
+#: core/src/Standalone/Migration/Verifier.php:416
 msgid "Sample event pages render"
 msgstr ""
 
-#: core/src/Standalone/Migration/Verifier.php:415
+#: core/src/Standalone/Migration/Verifier.php:416
 msgid "No published events to render."
 msgstr ""
 
 #. translators: %s: IDs
-#: core/src/Standalone/Migration/Verifier.php:464
+#: core/src/Standalone/Migration/Verifier.php:465
 msgid "Rendered from the copies of source IDs %s."
 msgstr ""
 
-#: core/src/Standalone/Migration/Verifier.php:468
+#: core/src/Standalone/Migration/Verifier.php:469
 msgid "Missing on the page:"
 msgstr ""
 
-#: core/src/Standalone/Migration/Verifier.php:470
+#: core/src/Standalone/Migration/Verifier.php:471
 msgid "Sample event pages show the same content, date, venue and category"
 msgstr ""
 
@@ -5936,29 +5941,29 @@ msgstr ""
 msgid "Nothing was changed: the confirmation did not match."
 msgstr ""
 
-#: core/src/Standalone/Admin/Rest/Records_Rest.php:458, core/src/Standalone/Admin/Rest/Records_Rest.php:499
+#: core/src/Standalone/Admin/Rest/Records_Rest.php:459, core/src/Standalone/Admin/Rest/Records_Rest.php:511
 #: src/Admin/assets/app/eventful-admin-app.js
 msgid "Enter a title."
 msgstr ""
 
-#: core/src/Standalone/Admin/Rest/Records_Rest.php:616, core/src/Standalone/Admin/Rest/Records_Rest.php:847
+#: core/src/Standalone/Admin/Rest/Records_Rest.php:628, core/src/Standalone/Admin/Rest/Records_Rest.php:859
 msgid "It could not be deleted."
 msgstr ""
 
-#: core/src/Standalone/Admin/Rest/Records_Rest.php:739
+#: core/src/Standalone/Admin/Rest/Records_Rest.php:751
 msgid "Manual offsets"
 msgstr ""
 
-#: core/src/Standalone/Admin/Rest/Records_Rest.php:811
+#: core/src/Standalone/Admin/Rest/Records_Rest.php:823
 msgid "A category cannot be its own parent."
 msgstr ""
 
-#: core/src/Standalone/Admin/Rest/Records_Rest.php:825
+#: core/src/Standalone/Admin/Rest/Records_Rest.php:837
 #: src/Admin/assets/app/eventful-admin-app.js
 msgid "Enter a name."
 msgstr ""
 
-#: core/src/Standalone/Admin/Rest/Records_Rest.php:876
+#: core/src/Standalone/Admin/Rest/Records_Rest.php:888
 msgid "Event details (Eventful)."
 msgstr ""
 
@@ -6805,27 +6810,63 @@ msgid "Easily display events from The Events Calendar plugin with Elementor widg
 msgstr ""
 
 #: src/Admin/assets/app/eventful-admin-app.js
-msgid "Eventful Timeline Layout Tutorial for WordPress | Create Beautiful Event Timelines"
+msgid "Eventful Events Calendar - Complete Tutorial | The Events Calendar | Best Events Calendar Plugin"
 msgstr ""
 
 #: src/Admin/assets/app/eventful-admin-app.js
-msgid "Eventful Global Settings Tutorial – Color Scheme, Custom CSS & Advanced Options"
+msgid "How to Install and Set Up a Free Events Calendar in WordPress"
 msgstr ""
 
 #: src/Admin/assets/app/eventful-admin-app.js
-msgid "How to Create an Event Minimal List Layout in WordPress"
+msgid "How to Add an Event - Eventful Events Calendar | The Events Calendar"
 msgstr ""
 
 #: src/Admin/assets/app/eventful-admin-app.js
-msgid "How to Create a WordPress Event Grid Layout"
+msgid "How to Add Venues, Organizers, Categories and Tags to Your Events"
 msgstr ""
 
 #: src/Admin/assets/app/eventful-admin-app.js
-msgid "How to Create an Events Carousel in WordPress"
+msgid "How to Manage Events: Featured, Sticky, Postponed or Canceled"
 msgstr ""
 
 #: src/Admin/assets/app/eventful-admin-app.js
-msgid "How to Display Events in WordPress"
+msgid "How to Set Up Your Events Calendar Pages, Views and Settings"
+msgstr ""
+
+#: src/Admin/assets/app/eventful-admin-app.js
+msgid "How to Show Upcoming Events in a Grid on Your WordPress Site"
+msgstr ""
+
+#: src/Admin/assets/app/eventful-admin-app.js
+msgid "How to Create an Event Carousel or Slider in WordPress"
+msgstr ""
+
+#: src/Admin/assets/app/eventful-admin-app.js
+msgid "How to Show Events as a List or Timeline in WordPress"
+msgstr ""
+
+#: src/Admin/assets/app/eventful-admin-app.js
+msgid "How to Let Visitors Search and Filter Your Events in WordPress"
+msgstr ""
+
+#: src/Admin/assets/app/eventful-admin-app.js
+msgid "How to Style Your Event Layout to Match Your WordPress Site"
+msgstr ""
+
+#: src/Admin/assets/app/eventful-admin-app.js
+msgid "How to Add Events to Any WordPress Page: Shortcode, Block or Elementor"
+msgstr ""
+
+#: src/Admin/assets/app/eventful-admin-app.js
+msgid "Move from The Events Calendar to Eventful 3.0 (Step by Step)"
+msgstr ""
+
+#: src/Admin/assets/app/eventful-admin-app.js
+msgid "How to Back Up, Restore and Move Your WordPress Events"
+msgstr ""
+
+#: src/Admin/assets/app/eventful-admin-app.js
+msgid "How to Fix Events Not Showing in WordPress: 5 Quick Checks"
 msgstr ""
 
 #: src/Admin/assets/app/eventful-admin-app.js
@@ -8274,6 +8315,258 @@ msgstr ""
 #. translators: %s: typed name.
 #: src/Admin/assets/app/eventful-admin-app.js
 msgid "Add “%s”"
+msgstr ""
+
+#: src/Admin/assets/app/eventful-admin-app.js
+msgid "AI & MCP"
+msgstr ""
+
+#: src/Admin/assets/app/eventful-admin-app.js
+msgid "Could not copy. Select the text and copy it yourself."
+msgstr ""
+
+#: src/Admin/assets/app/eventful-admin-app.js
+msgid "Copy"
+msgstr ""
+
+#: src/Admin/assets/app/eventful-admin-app.js
+msgid "(done)"
+msgstr ""
+
+#: src/Admin/assets/app/eventful-admin-app.js
+msgid "(needs attention)"
+msgstr ""
+
+#: src/Admin/assets/app/eventful-admin-app.js
+msgid "Add this to Claude Desktop's settings file (Settings → Developer → Edit Config), then restart Claude Desktop. It needs Node.js, which runs the WordPress MCP proxy (@automattic/mcp-wordpress-remote)."
+msgstr ""
+
+#: src/Admin/assets/app/eventful-admin-app.js
+msgid "Add this to Cursor's MCP settings (Settings → MCP → Add new MCP server, or .cursor/mcp.json), then restart Cursor."
+msgstr ""
+
+#: src/Admin/assets/app/eventful-admin-app.js
+msgid "Any AI app that supports MCP over HTTP (Streamable HTTP) can connect with this address and header. The curl command checks the connection: it should answer with the server's name."
+msgstr ""
+
+#: src/Admin/assets/app/eventful-admin-app.js
+msgid "Run this in a terminal. Then start Claude Code and type /mcp: the Eventful tools are listed under this server."
+msgstr ""
+
+#: src/Admin/assets/app/eventful-admin-app.js
+msgid "Other apps"
+msgstr ""
+
+#: src/Admin/assets/app/eventful-admin-app.js
+msgid "Could not load the MCP status. Please refresh."
+msgstr ""
+
+#: src/Admin/assets/app/eventful-admin-app.js
+msgid "AI apps can connect to Eventful again."
+msgstr ""
+
+#: src/Admin/assets/app/eventful-admin-app.js
+msgid "MCP is off: AI apps can no longer use Eventful's tools."
+msgstr ""
+
+#: src/Admin/assets/app/eventful-admin-app.js
+msgid "MCP Adapter activated."
+msgstr ""
+
+#: src/Admin/assets/app/eventful-admin-app.js
+msgid "Off"
+msgstr ""
+
+#: src/Admin/assets/app/eventful-admin-app.js
+msgid "Ready"
+msgstr ""
+
+#: src/Admin/assets/app/eventful-admin-app.js
+msgid "Needs setup"
+msgstr ""
+
+#: src/Admin/assets/app/eventful-admin-app.js
+msgid "Connect AI apps to Eventful"
+msgstr ""
+
+#: src/Admin/assets/app/eventful-admin-app.js
+msgid "AI apps such as Claude, ChatGPT and Cursor can read and manage your events, venues, organizers and views through MCP (Model Context Protocol). They sign in as a WordPress user and can do only what that user may do."
+msgstr ""
+
+#: src/Admin/assets/app/eventful-admin-app.js
+msgid "Allow AI apps to use Eventful (MCP)"
+msgstr ""
+
+#: src/Admin/assets/app/eventful-admin-app.js
+msgid "When off, Eventful's MCP tools and server are not loaded at all."
+msgstr ""
+
+#: src/Admin/assets/app/eventful-admin-app.js
+msgid "Code on this site (the eventful_mcp_enabled filter) keeps MCP off, whatever this switch says."
+msgstr ""
+
+#: src/Admin/assets/app/eventful-admin-app.js
+msgid "Code on this site (the eventful_mcp_enabled filter) keeps MCP on, whatever this switch says."
+msgstr ""
+
+#: src/Admin/assets/app/eventful-admin-app.js
+msgid "What MCP needs"
+msgstr ""
+
+#: src/Admin/assets/app/eventful-admin-app.js
+msgid "WordPress %s or later"
+msgstr ""
+
+#: src/Admin/assets/app/eventful-admin-app.js
+msgid "Update WordPress"
+msgstr ""
+
+#: src/Admin/assets/app/eventful-admin-app.js
+msgid "WordPress %s has the Abilities API that MCP tools are built on."
+msgstr ""
+
+#: src/Admin/assets/app/eventful-admin-app.js
+msgid "This site runs WordPress %1$s. MCP tools need the Abilities API, added in WordPress %2$s."
+msgstr ""
+
+#: src/Admin/assets/app/eventful-admin-app.js
+msgid "MCP Adapter plugin"
+msgstr ""
+
+#: src/Admin/assets/app/eventful-admin-app.js
+msgid "Activating…"
+msgstr ""
+
+#: src/Admin/assets/app/eventful-admin-app.js
+msgid "Install"
+msgstr ""
+
+#: src/Admin/assets/app/eventful-admin-app.js
+msgid "Active (loaded by another plugin)."
+msgstr ""
+
+#: src/Admin/assets/app/eventful-admin-app.js
+msgid "Version %s is active. It runs the MCP server that AI apps connect to."
+msgstr ""
+
+#: src/Admin/assets/app/eventful-admin-app.js
+msgid "Installed, but not active. Activate it to turn on the MCP server."
+msgstr ""
+
+#: src/Admin/assets/app/eventful-admin-app.js
+msgid "Installed, but not active. Ask an administrator who can activate plugins."
+msgstr ""
+
+#: src/Admin/assets/app/eventful-admin-app.js
+msgid "Not installed. It is the WordPress team's free plugin on wordpress.org; Install opens WordPress's own install screen."
+msgstr ""
+
+#: src/Admin/assets/app/eventful-admin-app.js
+msgid "Not installed. Ask an administrator who can install plugins to add it from wordpress.org."
+msgstr ""
+
+#: src/Admin/assets/app/eventful-admin-app.js
+msgid "About the MCP Adapter"
+msgstr ""
+
+#: src/Admin/assets/app/eventful-admin-app.js
+msgid "Application Passwords"
+msgstr ""
+
+#: src/Admin/assets/app/eventful-admin-app.js
+msgid "AI apps sign in with an Application Password: a separate password for each app, which you can revoke at any time without changing your own."
+msgstr ""
+
+#: src/Admin/assets/app/eventful-admin-app.js
+msgid "Application Passwords need HTTPS on a live site. Turn on HTTPS for this site first."
+msgstr ""
+
+#: src/Admin/assets/app/eventful-admin-app.js
+msgid "Application Passwords are turned off on this site or for your account (often by a security plugin). AI apps cannot sign in until they are allowed."
+msgstr ""
+
+#: src/Admin/assets/app/eventful-admin-app.js
+msgid "Connect an AI app"
+msgstr ""
+
+#: src/Admin/assets/app/eventful-admin-app.js
+msgid "MCP is off, so an AI app cannot connect yet. Turn it on above."
+msgstr ""
+
+#: src/Admin/assets/app/eventful-admin-app.js
+msgid "Finish the steps under “What MCP needs” first; until then an AI app cannot connect."
+msgstr ""
+
+#: src/Admin/assets/app/eventful-admin-app.js
+msgid "Server address"
+msgstr ""
+
+#: src/Admin/assets/app/eventful-admin-app.js
+msgid "Copy the server address"
+msgstr ""
+
+#: src/Admin/assets/app/eventful-admin-app.js
+msgid "1. Create an Application Password"
+msgstr ""
+
+#: src/Admin/assets/app/eventful-admin-app.js
+msgid "In your profile, under Application Passwords, type a name (for example “Claude”), click Add, and copy the password WordPress shows once."
+msgstr ""
+
+#: src/Admin/assets/app/eventful-admin-app.js
+msgid "Open my profile"
+msgstr ""
+
+#: src/Admin/assets/app/eventful-admin-app.js
+msgid "2. Fill in the settings for your AI app"
+msgstr ""
+
+#: src/Admin/assets/app/eventful-admin-app.js
+msgid "Username"
+msgstr ""
+
+#: src/Admin/assets/app/eventful-admin-app.js
+msgid "Application Password"
+msgstr ""
+
+#: src/Admin/assets/app/eventful-admin-app.js
+msgid "Only used on this page to fill in the settings below. It is not sent anywhere or saved."
+msgstr ""
+
+#: src/Admin/assets/app/eventful-admin-app.js
+msgid "3. Copy the settings into your AI app"
+msgstr ""
+
+#: src/Admin/assets/app/eventful-admin-app.js
+msgid "AI app"
+msgstr ""
+
+#: src/Admin/assets/app/eventful-admin-app.js
+msgid "Copy the settings"
+msgstr ""
+
+#: src/Admin/assets/app/eventful-admin-app.js
+msgid "These settings contain your Application Password. Keep them private; if they leak, revoke the password in your profile."
+msgstr ""
+
+#: src/Admin/assets/app/eventful-admin-app.js
+msgid "Eventful's tools (%d)"
+msgstr ""
+
+#: src/Admin/assets/app/eventful-admin-app.js
+msgid "New events are saved as drafts unless you ask for another status. Nothing is deleted: removing moves items to the trash. Bulk changes and trashing show what would change first and wait for your yes."
+msgstr ""
+
+#: src/Admin/assets/app/eventful-admin-app.js
+msgid "Read"
+msgstr ""
+
+#: src/Admin/assets/app/eventful-admin-app.js
+msgid "Create and change"
+msgstr ""
+
+#: src/Admin/assets/app/eventful-admin-app.js
+msgid "Check again"
 msgstr ""
 
 #: src/Admin/assets/app/eventful-admin-app.js
