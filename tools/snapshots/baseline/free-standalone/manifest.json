@@ -1,0 +1,1381 @@
+{
+    "accordion__default": {
+        "layouts": {
+            "eventful_layout_preset": "accordion"
+        },
+        "options": [],
+        "get": []
+    },
+    "ajax__grid-keyword": {
+        "type": "ajax",
+        "action": "event_grid_ajax",
+        "path": ""
+    },
+    "ajax__grid-page-2": {
+        "type": "ajax",
+        "action": "event_grid_ajax",
+        "path": ""
+    },
+    "ajax__grid-term-category": {
+        "type": "ajax",
+        "action": "event_grid_ajax",
+        "path": ""
+    },
+    "ajax__live-filter-category": {
+        "type": "ajax",
+        "action": "eventful_live_filter_reset",
+        "path": ""
+    },
+    "ajax__live-filter-keyword": {
+        "type": "ajax",
+        "action": "eventful_live_filter_reset",
+        "path": ""
+    },
+    "ajax__order-keyword": {
+        "type": "ajax",
+        "action": "event_order",
+        "path": ""
+    },
+    "ajax__order-term-tag": {
+        "type": "ajax",
+        "action": "event_order",
+        "path": ""
+    },
+    "ajax__pagination-bar-mobile": {
+        "type": "ajax",
+        "action": "event_pagination_bar_mobile",
+        "path": ""
+    },
+    "ajax__pagination-bar-page-1": {
+        "type": "ajax",
+        "action": "event_pagination_bar",
+        "path": ""
+    },
+    "ajax__pagination-bar-page-2": {
+        "type": "ajax",
+        "action": "event_pagination_bar",
+        "path": ""
+    },
+    "ajax__pagination-bar-tag-series": {
+        "type": "ajax",
+        "action": "event_pagination_bar",
+        "path": ""
+    },
+    "calendar__default": {
+        "layouts": {
+            "eventful_layout_preset": "calendar"
+        },
+        "options": [],
+        "get": []
+    },
+    "carousel_layout__carousel_style-center": {
+        "layouts": {
+            "eventful_layout_preset": "carousel_layout",
+            "carousel_style": "center"
+        },
+        "options": [],
+        "get": []
+    },
+    "carousel_layout__carousel_style-multi_row": {
+        "layouts": {
+            "eventful_layout_preset": "carousel_layout",
+            "carousel_style": "multi_row"
+        },
+        "options": [],
+        "get": []
+    },
+    "carousel_layout__carousel_style-standard": {
+        "layouts": {
+            "eventful_layout_preset": "carousel_layout",
+            "carousel_style": "standard"
+        },
+        "options": [],
+        "get": []
+    },
+    "carousel_layout__carousel_style-ticker": {
+        "layouts": {
+            "eventful_layout_preset": "carousel_layout",
+            "carousel_style": "ticker"
+        },
+        "options": [],
+        "get": []
+    },
+    "carousel_layout__content_template_style-default": {
+        "layouts": {
+            "eventful_layout_preset": "carousel_layout"
+        },
+        "options": {
+            "template_style": "custom",
+            "content_template_style": "default"
+        },
+        "get": []
+    },
+    "carousel_layout__content_template_style-on_left": {
+        "layouts": {
+            "eventful_layout_preset": "carousel_layout"
+        },
+        "options": {
+            "template_style": "custom",
+            "content_template_style": "on_left"
+        },
+        "get": []
+    },
+    "carousel_layout__content_template_style-on_right": {
+        "layouts": {
+            "eventful_layout_preset": "carousel_layout"
+        },
+        "options": {
+            "template_style": "custom",
+            "content_template_style": "on_right"
+        },
+        "get": []
+    },
+    "carousel_layout__content_template_style-overlay": {
+        "layouts": {
+            "eventful_layout_preset": "carousel_layout"
+        },
+        "options": {
+            "template_style": "custom",
+            "content_template_style": "overlay"
+        },
+        "get": []
+    },
+    "carousel_layout__default": {
+        "layouts": {
+            "eventful_layout_preset": "carousel_layout"
+        },
+        "options": [],
+        "get": []
+    },
+    "carousel_layout__pre-theme_style-theme-four": {
+        "layouts": {
+            "eventful_layout_preset": "carousel_layout"
+        },
+        "options": {
+            "template_style": "pre-made",
+            "theme_style": "theme-four"
+        },
+        "get": []
+    },
+    "carousel_layout__pre-theme_style-theme-one": {
+        "layouts": {
+            "eventful_layout_preset": "carousel_layout"
+        },
+        "options": {
+            "template_style": "pre-made",
+            "theme_style": "theme-one"
+        },
+        "get": []
+    },
+    "carousel_layout__pre-theme_style-theme-three": {
+        "layouts": {
+            "eventful_layout_preset": "carousel_layout"
+        },
+        "options": {
+            "template_style": "pre-made",
+            "theme_style": "theme-three"
+        },
+        "get": []
+    },
+    "carousel_layout__pre-theme_style-theme-two": {
+        "layouts": {
+            "eventful_layout_preset": "carousel_layout"
+        },
+        "options": {
+            "template_style": "pre-made",
+            "theme_style": "theme-two"
+        },
+        "get": []
+    },
+    "filterbar__category-fl_btn": {
+        "layouts": {
+            "eventful_layout_preset": "grid_layout"
+        },
+        "options": {
+            "eventful_advanced_filter": [
+                "filter_option"
+            ],
+            "eventful_filter_options": {
+                "filter_options_group": [
+                    {
+                        "filter_option": "category",
+                        "filter_option_operator": "IN",
+                        "add_filter_option_event": "1",
+                        "ajax_filter_options": {
+                            "ajax_filter_style": "fl_btn",
+                            "ajax_filter_label": "Category",
+                            "ajax_rename_all_text": "All"
+                        }
+                    }
+                ]
+            }
+        },
+        "get": []
+    },
+    "filterbar__category-fl_checkbox": {
+        "layouts": {
+            "eventful_layout_preset": "grid_layout"
+        },
+        "options": {
+            "eventful_advanced_filter": [
+                "filter_option"
+            ],
+            "eventful_filter_options": {
+                "filter_options_group": [
+                    {
+                        "filter_option": "category",
+                        "filter_option_operator": "IN",
+                        "add_filter_option_event": "1",
+                        "ajax_filter_options": {
+                            "ajax_filter_style": "fl_checkbox",
+                            "ajax_filter_label": "Category",
+                            "ajax_rename_all_text": "All"
+                        }
+                    }
+                ]
+            }
+        },
+        "get": []
+    },
+    "filterbar__category-fl_dropdown": {
+        "layouts": {
+            "eventful_layout_preset": "grid_layout"
+        },
+        "options": {
+            "eventful_advanced_filter": [
+                "filter_option"
+            ],
+            "eventful_filter_options": {
+                "filter_options_group": [
+                    {
+                        "filter_option": "category",
+                        "filter_option_operator": "IN",
+                        "add_filter_option_event": "1",
+                        "ajax_filter_options": {
+                            "ajax_filter_style": "fl_dropdown",
+                            "ajax_filter_label": "Category",
+                            "ajax_rename_all_text": "All"
+                        }
+                    }
+                ]
+            }
+        },
+        "get": []
+    },
+    "filterbar__category-fl_radio": {
+        "layouts": {
+            "eventful_layout_preset": "grid_layout"
+        },
+        "options": {
+            "eventful_advanced_filter": [
+                "filter_option"
+            ],
+            "eventful_filter_options": {
+                "filter_options_group": [
+                    {
+                        "filter_option": "category",
+                        "filter_option_operator": "IN",
+                        "add_filter_option_event": "1",
+                        "ajax_filter_options": {
+                            "ajax_filter_style": "fl_radio",
+                            "ajax_filter_label": "Category",
+                            "ajax_rename_all_text": "All"
+                        }
+                    }
+                ]
+            }
+        },
+        "get": []
+    },
+    "filterbar__combo": {
+        "layouts": {
+            "eventful_layout_preset": "grid_layout"
+        },
+        "options": {
+            "eventful_advanced_filter": [
+                "keyword",
+                "filter_option"
+            ],
+            "eventful_filter_options": {
+                "filter_options_group": [
+                    {
+                        "filter_option": "category",
+                        "filter_option_operator": "IN",
+                        "add_filter_option_event": "1",
+                        "ajax_filter_options": {
+                            "ajax_filter_style": "fl_dropdown",
+                            "ajax_filter_label": "Category",
+                            "ajax_rename_all_text": "All"
+                        }
+                    },
+                    {
+                        "filter_option": "event_tag",
+                        "filter_option_operator": "IN",
+                        "add_filter_option_event": "1",
+                        "ajax_filter_options": {
+                            "ajax_filter_style": "fl_checkbox",
+                            "ajax_filter_label": "Event tag",
+                            "ajax_rename_all_text": "All"
+                        }
+                    }
+                ]
+            },
+            "eventful_filter_by_keyword": {
+                "eventful_set_event_keyword": "",
+                "add_search_filter_post": "1"
+            }
+        },
+        "get": []
+    },
+    "filterbar__event_month": {
+        "layouts": {
+            "eventful_layout_preset": "grid_layout"
+        },
+        "options": {
+            "eventful_advanced_filter": [
+                "filter_option"
+            ],
+            "eventful_filter_options": {
+                "filter_options_group": [
+                    {
+                        "filter_option": "event_month",
+                        "filter_option_operator": "IN",
+                        "add_filter_option_event": "1",
+                        "ajax_filter_options": {
+                            "ajax_filter_style": "fl_btn",
+                            "ajax_filter_label": "Event month",
+                            "ajax_rename_all_text": "All"
+                        }
+                    }
+                ]
+            }
+        },
+        "get": []
+    },
+    "filterbar__event_timeframe": {
+        "layouts": {
+            "eventful_layout_preset": "grid_layout"
+        },
+        "options": {
+            "eventful_advanced_filter": [
+                "filter_option"
+            ],
+            "eventful_filter_options": {
+                "filter_options_group": [
+                    {
+                        "filter_option": "event_timeframe",
+                        "filter_option_operator": "IN",
+                        "add_filter_option_event": "1",
+                        "ajax_filter_options": {
+                            "ajax_filter_style": "fl_btn",
+                            "ajax_filter_label": "Event timeframe",
+                            "ajax_rename_all_text": "All"
+                        }
+                    }
+                ]
+            }
+        },
+        "get": []
+    },
+    "filterbar__event_type_time": {
+        "layouts": {
+            "eventful_layout_preset": "grid_layout"
+        },
+        "options": {
+            "eventful_advanced_filter": [
+                "filter_option"
+            ],
+            "eventful_filter_options": {
+                "filter_options_group": [
+                    {
+                        "filter_option": "event_type_time",
+                        "filter_option_operator": "IN",
+                        "add_filter_option_event": "1",
+                        "ajax_filter_options": {
+                            "ajax_filter_style": "fl_btn",
+                            "ajax_filter_label": "Event type time",
+                            "ajax_rename_all_text": "All"
+                        }
+                    }
+                ]
+            }
+        },
+        "get": []
+    },
+    "filterbar__event_year": {
+        "layouts": {
+            "eventful_layout_preset": "grid_layout"
+        },
+        "options": {
+            "eventful_advanced_filter": [
+                "filter_option"
+            ],
+            "eventful_filter_options": {
+                "filter_options_group": [
+                    {
+                        "filter_option": "event_year",
+                        "filter_option_operator": "IN",
+                        "add_filter_option_event": "1",
+                        "ajax_filter_options": {
+                            "ajax_filter_style": "fl_btn",
+                            "ajax_filter_label": "Event year",
+                            "ajax_rename_all_text": "All"
+                        }
+                    }
+                ]
+            }
+        },
+        "get": []
+    },
+    "filterbar__keyword-search": {
+        "layouts": {
+            "eventful_layout_preset": "grid_layout"
+        },
+        "options": {
+            "eventful_advanced_filter": [
+                "keyword"
+            ],
+            "eventful_filter_by_keyword": {
+                "eventful_set_event_keyword": "",
+                "add_search_filter_post": "1"
+            }
+        },
+        "get": []
+    },
+    "filterbar__organizer": {
+        "layouts": {
+            "eventful_layout_preset": "grid_layout"
+        },
+        "options": {
+            "eventful_advanced_filter": [
+                "filter_option"
+            ],
+            "eventful_filter_options": {
+                "filter_options_group": [
+                    {
+                        "filter_option": "organizer",
+                        "filter_option_operator": "IN",
+                        "add_filter_option_event": "1",
+                        "ajax_filter_options": {
+                            "ajax_filter_style": "fl_btn",
+                            "ajax_filter_label": "Organizer",
+                            "ajax_rename_all_text": "All"
+                        }
+                    }
+                ]
+            }
+        },
+        "get": []
+    },
+    "filterbar__preselected-category": {
+        "layouts": {
+            "eventful_layout_preset": "grid_layout"
+        },
+        "options": {
+            "eventful_advanced_filter": [
+                "filter_option"
+            ],
+            "eventful_filter_options": {
+                "filter_options_group": [
+                    {
+                        "filter_option": "category",
+                        "filter_option_operator": "IN",
+                        "add_filter_option_event": "1",
+                        "ajax_filter_options": {
+                            "ajax_filter_style": "fl_btn",
+                            "ajax_filter_label": "Category",
+                            "ajax_rename_all_text": "All"
+                        },
+                        "eventful_select_categories": [
+                            "800000",
+                            "800001"
+                        ]
+                    }
+                ]
+            }
+        },
+        "get": []
+    },
+    "filterbar__tag": {
+        "layouts": {
+            "eventful_layout_preset": "grid_layout"
+        },
+        "options": {
+            "eventful_advanced_filter": [
+                "filter_option"
+            ],
+            "eventful_filter_options": {
+                "filter_options_group": [
+                    {
+                        "filter_option": "event_tag",
+                        "filter_option_operator": "IN",
+                        "add_filter_option_event": "1",
+                        "ajax_filter_options": {
+                            "ajax_filter_style": "fl_btn",
+                            "ajax_filter_label": "Event tag",
+                            "ajax_rename_all_text": "All"
+                        }
+                    }
+                ]
+            }
+        },
+        "get": []
+    },
+    "filterbar__venue": {
+        "layouts": {
+            "eventful_layout_preset": "grid_layout"
+        },
+        "options": {
+            "eventful_advanced_filter": [
+                "filter_option"
+            ],
+            "eventful_filter_options": {
+                "filter_options_group": [
+                    {
+                        "filter_option": "venue",
+                        "filter_option_operator": "IN",
+                        "add_filter_option_event": "1",
+                        "ajax_filter_options": {
+                            "ajax_filter_style": "fl_btn",
+                            "ajax_filter_label": "Venue",
+                            "ajax_rename_all_text": "All"
+                        }
+                    }
+                ]
+            }
+        },
+        "get": []
+    },
+    "grid__link-popup": {
+        "layouts": {
+            "eventful_layout_preset": "grid_layout"
+        },
+        "options": {
+            "eventful_page_link_type": "popup"
+        },
+        "get": []
+    },
+    "grid_layout__content_template_style-default": {
+        "layouts": {
+            "eventful_layout_preset": "grid_layout"
+        },
+        "options": {
+            "template_style": "custom",
+            "content_template_style": "default"
+        },
+        "get": []
+    },
+    "grid_layout__content_template_style-on_left": {
+        "layouts": {
+            "eventful_layout_preset": "grid_layout"
+        },
+        "options": {
+            "template_style": "custom",
+            "content_template_style": "on_left"
+        },
+        "get": []
+    },
+    "grid_layout__content_template_style-on_right": {
+        "layouts": {
+            "eventful_layout_preset": "grid_layout"
+        },
+        "options": {
+            "template_style": "custom",
+            "content_template_style": "on_right"
+        },
+        "get": []
+    },
+    "grid_layout__content_template_style-overlay": {
+        "layouts": {
+            "eventful_layout_preset": "grid_layout"
+        },
+        "options": {
+            "template_style": "custom",
+            "content_template_style": "overlay"
+        },
+        "get": []
+    },
+    "grid_layout__default": {
+        "layouts": {
+            "eventful_layout_preset": "grid_layout"
+        },
+        "options": [],
+        "get": []
+    },
+    "grid_layout__pre-theme_style-theme-four": {
+        "layouts": {
+            "eventful_layout_preset": "grid_layout"
+        },
+        "options": {
+            "template_style": "pre-made",
+            "theme_style": "theme-four"
+        },
+        "get": []
+    },
+    "grid_layout__pre-theme_style-theme-one": {
+        "layouts": {
+            "eventful_layout_preset": "grid_layout"
+        },
+        "options": {
+            "template_style": "pre-made",
+            "theme_style": "theme-one"
+        },
+        "get": []
+    },
+    "grid_layout__pre-theme_style-theme-three": {
+        "layouts": {
+            "eventful_layout_preset": "grid_layout"
+        },
+        "options": {
+            "template_style": "pre-made",
+            "theme_style": "theme-three"
+        },
+        "get": []
+    },
+    "grid_layout__pre-theme_style-theme-two": {
+        "layouts": {
+            "eventful_layout_preset": "grid_layout"
+        },
+        "options": {
+            "template_style": "pre-made",
+            "theme_style": "theme-two"
+        },
+        "get": []
+    },
+    "list_layout__default": {
+        "layouts": {
+            "eventful_layout_preset": "list_layout"
+        },
+        "options": [],
+        "get": []
+    },
+    "list_layout__list_template-left_thumb": {
+        "layouts": {
+            "eventful_layout_preset": "list_layout"
+        },
+        "options": {
+            "template_style": "custom",
+            "list_template": "left_thumb"
+        },
+        "get": []
+    },
+    "list_layout__list_template-right_thumb": {
+        "layouts": {
+            "eventful_layout_preset": "list_layout"
+        },
+        "options": {
+            "template_style": "custom",
+            "list_template": "right_thumb"
+        },
+        "get": []
+    },
+    "masonry_layout__content_template_style-default": {
+        "layouts": {
+            "eventful_layout_preset": "masonry_layout"
+        },
+        "options": {
+            "template_style": "custom",
+            "content_template_style": "default"
+        },
+        "get": []
+    },
+    "masonry_layout__content_template_style-on_left": {
+        "layouts": {
+            "eventful_layout_preset": "masonry_layout"
+        },
+        "options": {
+            "template_style": "custom",
+            "content_template_style": "on_left"
+        },
+        "get": []
+    },
+    "masonry_layout__content_template_style-on_right": {
+        "layouts": {
+            "eventful_layout_preset": "masonry_layout"
+        },
+        "options": {
+            "template_style": "custom",
+            "content_template_style": "on_right"
+        },
+        "get": []
+    },
+    "masonry_layout__content_template_style-overlay": {
+        "layouts": {
+            "eventful_layout_preset": "masonry_layout"
+        },
+        "options": {
+            "template_style": "custom",
+            "content_template_style": "overlay"
+        },
+        "get": []
+    },
+    "masonry_layout__default": {
+        "layouts": {
+            "eventful_layout_preset": "masonry_layout"
+        },
+        "options": [],
+        "get": []
+    },
+    "masonry_layout__pre-theme_style-theme-four": {
+        "layouts": {
+            "eventful_layout_preset": "masonry_layout"
+        },
+        "options": {
+            "template_style": "pre-made",
+            "theme_style": "theme-four"
+        },
+        "get": []
+    },
+    "masonry_layout__pre-theme_style-theme-one": {
+        "layouts": {
+            "eventful_layout_preset": "masonry_layout"
+        },
+        "options": {
+            "template_style": "pre-made",
+            "theme_style": "theme-one"
+        },
+        "get": []
+    },
+    "masonry_layout__pre-theme_style-theme-three": {
+        "layouts": {
+            "eventful_layout_preset": "masonry_layout"
+        },
+        "options": {
+            "template_style": "pre-made",
+            "theme_style": "theme-three"
+        },
+        "get": []
+    },
+    "masonry_layout__pre-theme_style-theme-two": {
+        "layouts": {
+            "eventful_layout_preset": "masonry_layout"
+        },
+        "options": {
+            "template_style": "pre-made",
+            "theme_style": "theme-two"
+        },
+        "get": []
+    },
+    "meta__series-first-tec-pro-inactive": {
+        "layouts": {
+            "eventful_layout_preset": "grid_layout"
+        },
+        "options": {
+            "template_style": "custom",
+            "event_content_sorter": {
+                "eventful_event_meta": {
+                    "show_event_fildes": "1",
+                    "event_meta_separator": " | ",
+                    "eventful_event_fildes_group": [
+                        {
+                            "select_event_fildes": "series_archive",
+                            "series_title": "1",
+                            "select_event_fildes_icon": "icofont-listing-box"
+                        },
+                        {
+                            "select_event_fildes": "venue",
+                            "select_event_fildes_icon": "icofont-google-map",
+                            "meta_venue_settings": [
+                                "venue_name",
+                                "address"
+                            ]
+                        },
+                        {
+                            "select_event_fildes": "price",
+                            "select_event_fildes_icon": "icofont-ticket"
+                        },
+                        {
+                            "select_event_fildes": "event_time",
+                            "select_event_fildes_icon": "icofont-clock-time",
+                            "event_meta_fildes_date_type": "start_date_time_with_end_date_time",
+                            "event_meta_fildes_date_format": "j F, Y g:i A"
+                        }
+                    ]
+                }
+            }
+        },
+        "get": []
+    },
+    "minimal_list__default": {
+        "layouts": {
+            "eventful_layout_preset": "minimal_list"
+        },
+        "options": [],
+        "get": []
+    },
+    "minimal_list__list_template-left_thumb": {
+        "layouts": {
+            "eventful_layout_preset": "minimal_list"
+        },
+        "options": {
+            "template_style": "custom",
+            "list_template": "left_thumb"
+        },
+        "get": []
+    },
+    "minimal_list__list_template-right_thumb": {
+        "layouts": {
+            "eventful_layout_preset": "minimal_list"
+        },
+        "options": {
+            "template_style": "custom",
+            "list_template": "right_thumb"
+        },
+        "get": []
+    },
+    "minimal_list__pre-theme_style_minimal_list-theme-five": {
+        "layouts": {
+            "eventful_layout_preset": "minimal_list"
+        },
+        "options": {
+            "template_style": "pre-made",
+            "theme_style_minimal_list": "theme-five"
+        },
+        "get": []
+    },
+    "minimal_list__pre-theme_style_minimal_list-theme-four": {
+        "layouts": {
+            "eventful_layout_preset": "minimal_list"
+        },
+        "options": {
+            "template_style": "pre-made",
+            "theme_style_minimal_list": "theme-four"
+        },
+        "get": []
+    },
+    "minimal_list__pre-theme_style_minimal_list-theme-one": {
+        "layouts": {
+            "eventful_layout_preset": "minimal_list"
+        },
+        "options": {
+            "template_style": "pre-made",
+            "theme_style_minimal_list": "theme-one"
+        },
+        "get": []
+    },
+    "minimal_list__pre-theme_style_minimal_list-theme-three": {
+        "layouts": {
+            "eventful_layout_preset": "minimal_list"
+        },
+        "options": {
+            "template_style": "pre-made",
+            "theme_style_minimal_list": "theme-three"
+        },
+        "get": []
+    },
+    "minimal_list__pre-theme_style_minimal_list-theme-two": {
+        "layouts": {
+            "eventful_layout_preset": "minimal_list"
+        },
+        "options": {
+            "template_style": "pre-made",
+            "theme_style_minimal_list": "theme-two"
+        },
+        "get": []
+    },
+    "query__featured": {
+        "layouts": {
+            "eventful_layout_preset": "grid_layout"
+        },
+        "options": {
+            "event_filter": "feature"
+        },
+        "get": []
+    },
+    "query__fixed-category-no-bar": {
+        "layouts": {
+            "eventful_layout_preset": "grid_layout"
+        },
+        "options": {
+            "eventful_advanced_filter": [
+                "filter_option"
+            ],
+            "eventful_filter_options": {
+                "filter_options_group": [
+                    {
+                        "filter_option": "category",
+                        "filter_option_operator": "IN",
+                        "add_filter_option_event": "",
+                        "ajax_filter_options": {
+                            "ajax_filter_style": "fl_btn",
+                            "ajax_filter_label": "Category",
+                            "ajax_rename_all_text": "All"
+                        },
+                        "eventful_select_categories": [
+                            "800003"
+                        ]
+                    }
+                ]
+            }
+        },
+        "get": []
+    },
+    "query__fixed-keyword": {
+        "layouts": {
+            "eventful_layout_preset": "grid_layout"
+        },
+        "options": {
+            "eventful_advanced_filter": [
+                "keyword"
+            ],
+            "eventful_filter_by_keyword": {
+                "eventful_set_event_keyword": "Summit",
+                "add_search_filter_post": ""
+            }
+        },
+        "get": []
+    },
+    "query__fixed-tag-not-in": {
+        "layouts": {
+            "eventful_layout_preset": "grid_layout"
+        },
+        "options": {
+            "eventful_advanced_filter": [
+                "filter_option"
+            ],
+            "eventful_filter_options": {
+                "filter_options_group": [
+                    {
+                        "filter_option": "event_tag",
+                        "filter_option_operator": "NOT IN",
+                        "add_filter_option_event": "",
+                        "ajax_filter_options": {
+                            "ajax_filter_style": "fl_btn",
+                            "ajax_filter_label": "Event tag",
+                            "ajax_rename_all_text": "All"
+                        },
+                        "eventful_select_tags": [
+                            "800007"
+                        ]
+                    }
+                ]
+            }
+        },
+        "get": []
+    },
+    "query__hide-free": {
+        "layouts": {
+            "eventful_layout_preset": "grid_layout"
+        },
+        "options": {
+            "hide_free_events": "1"
+        },
+        "get": []
+    },
+    "query__hide-no-thumb": {
+        "layouts": {
+            "eventful_layout_preset": "grid_layout"
+        },
+        "options": {
+            "hide_event_without_thumbnail": "1"
+        },
+        "get": []
+    },
+    "query__limit-3": {
+        "layouts": {
+            "eventful_layout_preset": "grid_layout"
+        },
+        "options": {
+            "eventful_event_limit": "3"
+        },
+        "get": []
+    },
+    "query__order-title-desc": {
+        "layouts": {
+            "eventful_layout_preset": "grid_layout"
+        },
+        "options": {
+            "filter_order_by": "title",
+            "filter_order": "DESC"
+        },
+        "get": []
+    },
+    "query__pagination-ajax_load_more": {
+        "layouts": {
+            "eventful_layout_preset": "grid_layout"
+        },
+        "options": {
+            "show_post_pagination": "1",
+            "post_per_page": "4",
+            "event_pagination_type": "ajax_load_more"
+        },
+        "get": []
+    },
+    "query__pagination-ajax_pagination": {
+        "layouts": {
+            "eventful_layout_preset": "grid_layout"
+        },
+        "options": {
+            "show_post_pagination": "1",
+            "post_per_page": "4",
+            "event_pagination_type": "ajax_pagination"
+        },
+        "get": []
+    },
+    "query__pagination-infinite_scroll": {
+        "layouts": {
+            "eventful_layout_preset": "grid_layout"
+        },
+        "options": {
+            "show_post_pagination": "1",
+            "post_per_page": "4",
+            "event_pagination_type": "infinite_scroll"
+        },
+        "get": []
+    },
+    "query__pagination-no_ajax": {
+        "layouts": {
+            "eventful_layout_preset": "grid_layout"
+        },
+        "options": {
+            "show_post_pagination": "1",
+            "post_per_page": "4",
+            "event_pagination_type": "no_ajax"
+        },
+        "get": []
+    },
+    "query__specific": {
+        "layouts": {
+            "eventful_layout_preset": "grid_layout"
+        },
+        "options": {
+            "event_filter": "specific",
+            "eventful_include_only_posts": [
+                "900009",
+                "900007",
+                "900011"
+            ]
+        },
+        "get": []
+    },
+    "query__upcoming-by-start": {
+        "layouts": {
+            "eventful_layout_preset": "grid_layout"
+        },
+        "options": {
+            "upcoming_by_start_date": "1"
+        },
+        "get": []
+    },
+    "query__view-all": {
+        "layouts": {
+            "eventful_layout_preset": "grid_layout"
+        },
+        "options": {
+            "eventful_event_type": "all"
+        },
+        "get": []
+    },
+    "query__view-past": {
+        "layouts": {
+            "eventful_layout_preset": "grid_layout"
+        },
+        "options": {
+            "eventful_event_type": "past"
+        },
+        "get": []
+    },
+    "sa__archive": {
+        "type": "standalone_page",
+        "action": "",
+        "path": "/events/"
+    },
+    "sa__category": {
+        "type": "standalone_page",
+        "action": "",
+        "path": "/events/category/snap-music/"
+    },
+    "sa__category-month": {
+        "type": "standalone_page",
+        "action": "",
+        "path": "/events/category/snap-music/month/2035-03/"
+    },
+    "sa__day": {
+        "type": "standalone_page",
+        "action": "",
+        "path": "/events/2035-04-02/"
+    },
+    "sa__event-tag": {
+        "type": "standalone_page",
+        "action": "",
+        "path": "/events/tag/snap-live/"
+    },
+    "sa__featured": {
+        "type": "standalone_page",
+        "action": "",
+        "path": "/events/featured/"
+    },
+    "sa__from-date": {
+        "type": "standalone_page",
+        "action": "",
+        "path": "/events/list/?tribe-bar-date=2035-06-01"
+    },
+    "sa__list-page-2": {
+        "type": "standalone_page",
+        "action": "",
+        "path": "/events/list/page/2/"
+    },
+    "sa__month": {
+        "type": "standalone_page",
+        "action": "",
+        "path": "/events/2035-04/"
+    },
+    "sa__past": {
+        "type": "standalone_page",
+        "action": "",
+        "path": "/events/list/?eventDisplay=past"
+    },
+    "sa__search": {
+        "type": "standalone_page",
+        "action": "",
+        "path": "/events/?tribe-bar-search=Jazz"
+    },
+    "sa__single": {
+        "type": "standalone_single",
+        "action": "",
+        "path": "/event/snapshot-jazz-night/"
+    },
+    "sa__single-related": {
+        "type": "standalone_related",
+        "action": "",
+        "path": "/event/snapshot-jazz-night/"
+    },
+    "slider__content_template_style-default": {
+        "layouts": {
+            "eventful_layout_preset": "slider"
+        },
+        "options": {
+            "template_style": "custom",
+            "content_template_style": "default"
+        },
+        "get": []
+    },
+    "slider__content_template_style-on_left": {
+        "layouts": {
+            "eventful_layout_preset": "slider"
+        },
+        "options": {
+            "template_style": "custom",
+            "content_template_style": "on_left"
+        },
+        "get": []
+    },
+    "slider__content_template_style-on_right": {
+        "layouts": {
+            "eventful_layout_preset": "slider"
+        },
+        "options": {
+            "template_style": "custom",
+            "content_template_style": "on_right"
+        },
+        "get": []
+    },
+    "slider__content_template_style-overlay": {
+        "layouts": {
+            "eventful_layout_preset": "slider"
+        },
+        "options": {
+            "template_style": "custom",
+            "content_template_style": "overlay"
+        },
+        "get": []
+    },
+    "slider__default": {
+        "layouts": {
+            "eventful_layout_preset": "slider"
+        },
+        "options": [],
+        "get": []
+    },
+    "slider__pre-theme_style-theme-four": {
+        "layouts": {
+            "eventful_layout_preset": "slider"
+        },
+        "options": {
+            "template_style": "pre-made",
+            "theme_style": "theme-four"
+        },
+        "get": []
+    },
+    "slider__pre-theme_style-theme-one": {
+        "layouts": {
+            "eventful_layout_preset": "slider"
+        },
+        "options": {
+            "template_style": "pre-made",
+            "theme_style": "theme-one"
+        },
+        "get": []
+    },
+    "slider__pre-theme_style-theme-three": {
+        "layouts": {
+            "eventful_layout_preset": "slider"
+        },
+        "options": {
+            "template_style": "pre-made",
+            "theme_style": "theme-three"
+        },
+        "get": []
+    },
+    "slider__pre-theme_style-theme-two": {
+        "layouts": {
+            "eventful_layout_preset": "slider"
+        },
+        "options": {
+            "template_style": "pre-made",
+            "theme_style": "theme-two"
+        },
+        "get": []
+    },
+    "slider__slider_style-coverflow": {
+        "layouts": {
+            "eventful_layout_preset": "slider"
+        },
+        "options": {
+            "template_style": "custom",
+            "slider_style": "coverflow"
+        },
+        "get": []
+    },
+    "slider__slider_style-cube": {
+        "layouts": {
+            "eventful_layout_preset": "slider"
+        },
+        "options": {
+            "template_style": "custom",
+            "slider_style": "cube"
+        },
+        "get": []
+    },
+    "slider__slider_style-fade": {
+        "layouts": {
+            "eventful_layout_preset": "slider"
+        },
+        "options": {
+            "template_style": "custom",
+            "slider_style": "fade"
+        },
+        "get": []
+    },
+    "slider__slider_style-flip": {
+        "layouts": {
+            "eventful_layout_preset": "slider"
+        },
+        "options": {
+            "template_style": "custom",
+            "slider_style": "flip"
+        },
+        "get": []
+    },
+    "slider__slider_style-slide": {
+        "layouts": {
+            "eventful_layout_preset": "slider"
+        },
+        "options": {
+            "template_style": "custom",
+            "slider_style": "slide"
+        },
+        "get": []
+    },
+    "table_layout__default": {
+        "layouts": {
+            "eventful_layout_preset": "table_layout"
+        },
+        "options": [],
+        "get": []
+    },
+    "timeline__vertical-style_01": {
+        "layouts": {
+            "eventful_layout_preset": "timeline",
+            "timeline_style": "vertical"
+        },
+        "options": {
+            "vertical_timeline_style": "style_01"
+        },
+        "get": []
+    },
+    "timeline__vertical-style_02": {
+        "layouts": {
+            "eventful_layout_preset": "timeline",
+            "timeline_style": "vertical"
+        },
+        "options": {
+            "vertical_timeline_style": "style_02"
+        },
+        "get": []
+    },
+    "timeline__vertical-style_03": {
+        "layouts": {
+            "eventful_layout_preset": "timeline",
+            "timeline_style": "vertical"
+        },
+        "options": {
+            "vertical_timeline_style": "style_03"
+        },
+        "get": []
+    },
+    "timeline__vertical-style_04": {
+        "layouts": {
+            "eventful_layout_preset": "timeline",
+            "timeline_style": "vertical"
+        },
+        "options": {
+            "vertical_timeline_style": "style_04"
+        },
+        "get": []
+    },
+    "timeline__vertical-style_05": {
+        "layouts": {
+            "eventful_layout_preset": "timeline",
+            "timeline_style": "vertical"
+        },
+        "options": {
+            "vertical_timeline_style": "style_05"
+        },
+        "get": []
+    },
+    "url__category-music": {
+        "layouts": {
+            "eventful_layout_preset": "grid_layout"
+        },
+        "options": [],
+        "get": {
+            "efp": "{ID}",
+            "tx_tribe_events_cat": "{term:music}"
+        }
+    },
+    "url__keyword-jazz": {
+        "layouts": {
+            "eventful_layout_preset": "grid_layout"
+        },
+        "options": [],
+        "get": {
+            "efp": "{ID}",
+            "eventful_keyword": "Jazz"
+        }
+    },
+    "url__page-2": {
+        "layouts": {
+            "eventful_layout_preset": "grid_layout"
+        },
+        "options": {
+            "show_post_pagination": "1",
+            "post_per_page": "4",
+            "event_pagination_type": "no_ajax"
+        },
+        "get": {
+            "efp": "{ID}",
+            "eventful_page": "2"
+        }
+    },
+    "url__tag-live": {
+        "layouts": {
+            "eventful_layout_preset": "grid_layout"
+        },
+        "options": [],
+        "get": {
+            "efp": "{ID}",
+            "tx_post_tag": "{term:tag_live}"
+        }
+    }
+}

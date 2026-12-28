@@ -1,0 +1,187 @@
+.pt_60 {
+  padding-top: 60px;
+}
+.pb_60 {
+  padding-bottom: 60px;
+}
+.pt_md_60 {
+  padding-top: 60px;
+}
+
+.ta-eventful-swiper {
+  position: var(--nav-position);
+  overflow: hidden;
+}
+
+.eventful__carousel_wrapper {
+  &.eventful_same_height {
+    .swiper-slide,
+    .item {
+      height: auto !important;
+      .eventful__item {
+        height: 100%;
+      }
+    }
+  }
+}
+
+@media (max-width: 768px) {
+  .eventful-button-prev,
+  .eventful-button-next {
+    display: var(--nav_hide_on_mobile);
+  }
+  .pt_md_60 {
+    margin-top: 0px;
+  }
+  .navigation_hide_on_mobile.vertically_center_outer {
+    margin: 0 -50px;
+  }
+  .pb_60.pagination_hide_on_mobile {
+    padding-bottom: 0;
+  }
+}
+
+.eventful {
+  &__carousel_wrapper {
+    .eventful {
+      position: relative;
+      overflow: hidden;
+      &.vertically_center_outer {
+        padding: 0 50px;
+      }
+    }
+    .bottom_center {
+      &.ta-eventful-carousel {
+        padding-bottom: 72px;
+      }
+    }
+    .eventful-button-next,
+    .eventful-button-prev {
+      background-image: none;
+      background-size: auto;
+      background-color: var(--nav_color_bg);
+      font-size: var(--nav_icon_size);
+      height: 33px;
+      width: 33px;
+      margin-top: 8px;
+      border: 1px solid var(--nav_color_border);
+      text-align: center;
+      line-height: 30px;
+      -webkit-transition: 0.3s;
+      border-radius: var(--nav_icon_radius);
+      i {
+        color: var(--nav_color);
+      }
+      &:focus {
+        outline: none;
+      }
+      &:hover {
+        background-color: var(--nav_color_bg_hover);
+        border-color: var(--nav_color_hover_border);
+        i {
+          color: var(--nav_color_hover);
+        }
+      }
+      &.top_right {
+        top: 0;
+        right: 0;
+        left: auto;
+      }
+      &.top_center {
+        top: 0;
+        left: calc(50% + 5px);
+        text-align: center;
+      }
+      &.top_left {
+        top: 0;
+        left: 40px;
+        text-align: center;
+      }
+      &.swiper-button-prev i {
+        line-height: 31px;
+      }
+      &.vertical_center_inner {
+        left: auto;
+        right: 10px;
+      }
+    }
+    .eventful-button-prev {
+      &.top_right {
+        right: 42px;
+        left: auto;
+      }
+      &.top_center {
+        right: auto;
+        left: calc(50% - 40px);
+      }
+      &.top_left {
+        right: auto;
+        left: 0px;
+      }
+    }
+    &.center {
+      .swiper-slide {
+        .eventful__item {
+          transform: scale(0.9);
+          opacity: 0.8;
+          transition: 0.22s all;
+        }
+        &.swiper-slide-active .eventful__item {
+          transform: scale(1);
+          opacity: 1;
+        }
+      }
+    }
+    .swiper-pagination-bullets.dots {
+      .swiper-pagination-bullet {
+        width: 11px;
+        height: 11px;
+        opacity: 1;
+        width: 10px;
+        height: 10px;
+        margin: 0 4px;
+        background: var(--pagination_color);
+        &:focus {
+          outline: none;
+        }
+      }
+      .swiper-pagination-bullet-active {
+        background: var(--pagination_color_active);
+      }
+    }
+    .swiper-pagination-bullets.number.swiper-pagination-bullets-dynamic
+      .swiper-pagination-bullet {
+      width: 34px;
+    }
+  }
+}
+.swiper-lazy-preloader-black {
+  --swiper-preloader-color: #888;
+}
+
+@media screen and (max-width: 768px) {
+  .navigation_hide_on_mobile .swiper-button-next,
+  .navigation_hide_on_mobile .swiper-button-prev,
+  .pagination_hide_on_mobile .eventful-pagination {
+    display: none;
+  }
+}
+
+// Slider Custom CSS
+.eventful__carousel_wrapper .swiper-cube .swiper-slide,
+.eventful__carousel_wrapper .swiper-fade .swiper-slide,
+.eventful__carousel_wrapper .swiper-flip .swiper-slide {
+  display: flex;
+}
+.swiper-fade:not(.swiper-rtl)
+  .swiper-slide
+  .eventful__carousel_item:not(:last-child),
+.swiper-cube:not(.swiper-rtl) .swiper-slide [class~="eventful__carousel_item"],
+.swiper-flip:not(.swiper-rtl) .swiper-slide [class~="eventful__carousel_item"] {
+  margin-right: var(--margin_between_event);
+}
+.swiper-fade.swiper-rtl .swiper-slide .eventful__carousel_item:not(:last-child),
+.swiper-cube.swiper-rtl .swiper-slide [class~="eventful__carousel_item"],
+.swiper-flip.swiper-rtl .swiper-slide [class~="eventful__carousel_item"] {
+  margin-left: var(--margin_between_event);
+}

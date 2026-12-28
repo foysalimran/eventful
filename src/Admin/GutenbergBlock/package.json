@@ -1,0 +1,44 @@
+{
+  "name": "eventful-layout",
+  "version": "1.0.0",
+  "description": "Showcase events from The Events Calendar in stunning sliders, grids, carousels, and lists — fully customizable and builder-friendly.",
+  "author": "The WordPress Contributors",
+  "license": "GPL-2.0-or-later",
+  "main": "build/index.js",
+  "scripts": {
+    "build": "wp-scripts build",
+    "format": "wp-scripts format && stylelint \"**/*.scss\" --fix",
+    "lint:css": "wp-scripts lint-style",
+    "lint:js": "wp-scripts lint-js",
+    "start": "wp-scripts start",
+    "packages-update": "wp-scripts packages-update"
+  },
+  "prettier": "@wordpress/prettier-config",
+  "stylelint": {
+    "extends": "@wordpress/stylelint-config/scss"
+  },
+  "lint-staged": {
+    "*.js": [
+      "wp-scripts lint-js",
+      "wp-scripts format"
+    ],
+    "*.scss": "npx stylelint --fix"
+  },
+  "dependencies": {
+    "@wordpress/block-editor": "^14.0.0",
+    "@wordpress/blocks": "^13.5.0",
+    "@wordpress/components": "^28.5.0",
+    "@wordpress/compose": "^7.5.0",
+    "@wordpress/eslint-plugin": "^20.2.0",
+    "@wordpress/i18n": "^5.5.0",
+    "@wordpress/prettier-config": "^4.5.0",
+    "@wordpress/scripts": "^28.5.0",
+    "@wordpress/server-side-render": "^5.10.0",
+    "@wordpress/stylelint-config": "^22.5.0",
+    "@wordpress/url": "^4.10.0",
+    "classnames": "^2.5.1",
+    "eslint-config-prettier": "^9.1.0",
+    "husky": "^9.1.4",
+    "lint-staged": "^15.2.9"
+  }
+}

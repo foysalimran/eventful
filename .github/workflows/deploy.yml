@@ -1,0 +1,66 @@
+name: Deploy to WordPress.org
+
+on:
+  push:
+    tags:
+      - '*.*.*'
+
+permissions:
+  contents: read
+
+jobs:
+  # Release gate: the deploy job runs only when admin-bundle,
+  # tec-checksum and php74 passed on the exact commit being tagged.
+  gate:
+    name: Required checks on the tagged commit
+    runs-on: ubuntu-latest
+    permissions:
+      checks: read
+      contents: read
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v5
+
+      - name: admin-bundle, tec-checksum and php74 passed on this commit
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: bash tools/ci/require-checks.sh "$GITHUB_REPOSITORY" "$GITHUB_SHA" admin-bundle tec-checksum php74
+
+  deploy:
+    name: Deploy
+    needs: gate
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v5
+
+      - name: Check versions match the tag
+        run: |
+          TAG="${GITHUB_REF_NAME}"
+          HEADER=$(sed -nE 's/^[[:space:]]*\*[[:space:]]*Version:[[:space:]]*([^[:space:]]+).*/\1/p' eventful.php | head -n 1)
+          CONSTANT=$(sed -nE "s/.*define\('EVENTFUL_VERSION',[[:space:]]*'([^']+)'.*/\1/p" eventful.php | head -n 1)
+          STABLE=$(sed -nE 's/^Stable tag:[[:space:]]*([^[:space:]]+).*/\1/p' README.txt | head -n 1)
+          echo "tag=$TAG header=$HEADER constant=$CONSTANT stable=$STABLE"
+          if [ "$TAG" != "$HEADER" ] || [ "$TAG" != "$CONSTANT" ] || [ "$TAG" != "$STABLE" ]; then
+            echo "::error::Version mismatch. The tag, the Version header, EVENTFUL_VERSION and Stable tag must all match."
+            exit 1
+          fi
+
+      - name: Deploy to WordPress.org
+        id: deploy
+        uses: 10up/action-wordpress-plugin-deploy@stable
+        with:
+          generate-zip: true
+        env:
+          SVN_USERNAME: ${{ secrets.SVN_USERNAME }}
+          SVN_PASSWORD: ${{ secrets.SVN_PASSWORD }}
+          SLUG: eventful
+
+      - name: Create draft GitHub release
+        uses: softprops/action-gh-release@v2
+        with:
+          files: ${{ steps.deploy.outputs.zip-path }}
+          draft: true
+          generate_release_notes: true

@@ -1,0 +1,131 @@
+/* Tailwind itself is imported from index.css; reference it so @apply resolves here. */
+@reference "tailwindcss";
+
+.action_cell {
+  background-color: white;
+}
+
+.data_table_row:hover .action_cell {
+  background-color: #eff8ff;
+}
+
+.slide-enter-active {
+  animation: slide 0.2s ease-out !important;
+}
+
+.slide-leave-active {
+  animation: slide-down 0.15s ease-in !important;
+}
+
+.slideup-enter-active {
+  animation: slide-down 0.2s ease-in !important;
+}
+
+@keyframes slide {
+  0% {
+    opacity: 0;
+    transform: translateY(-10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes slide-down {
+  0% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+  to {
+    opacity: 0;
+    transform: translateY(-10px);
+  }
+}
+
+.child\:font-semibold > * {
+  @apply font-semibold;
+}
+
+.child\:py-2 > * {
+  @apply py-2;
+}
+
+.child\:px-4 > * {
+  @apply px-4;
+}
+
+.child\:px-4 > * {
+  @apply px-4;
+}
+
+.child\:ring-0 > * {
+  @apply ring-0;
+}
+
+.child\:items-center > * {
+  @apply items-center;
+}
+
+.child\:h-8 > * {
+  @apply h-8;
+}
+
+.child\:flex > * {
+  @apply flex;
+}
+
+.opacity-30 {
+  opacity: 0.3;
+}
+
+.child\:cursor-pointer > * {
+  @apply cursor-pointer;
+}
+
+.child\:py-2\.5 > * {
+  @apply py-2.5;
+}
+
+.bg-opacity-50 {
+  opacity: 0.5 !important;
+}
+
+.status_badge {
+  @apply relative pl-5;
+}
+
+.status_badge::after {
+  content: "";
+  @apply absolute top-2.5 left-2 w-1.5 h-1.5 rounded-full bg-green-700 dark:bg-green-400;
+}
+
+.status_badge.text-red-700::after {
+  content: "";
+  @apply bg-red-700;
+}
+
+/* Prevent layout shift and flickering during navigation */
+[data-slot="sidebar-wrapper"] {
+  will-change: auto;
+  contain: layout style paint;
+}
+
+[data-slot="sidebar-container"] {
+  will-change: auto;
+  contain: layout style paint;
+}
+
+.ep-app-header {
+  will-change: auto;
+  /* No `paint` containment — it clips the hover submenu that overflows below
+     the header. `layout style` keeps the performance benefit without clipping. */
+  contain: layout style;
+  transition: box-shadow 0.15s ease-out;
+}
+input {
+  min-height: 32px !important;
+}
+input[type="checkbox"], input[type="radio"] {
+  min-height: auto !important;
+}

@@ -1,0 +1,70 @@
+{
+    "read_only": true,
+    "core": "0.1.1",
+    "tec": {
+        "installed": true,
+        "active": false,
+        "loaded": true,
+        "version": "6.18.5"
+    },
+    "addons": {
+        "addons": [],
+        "eventful": [
+            {
+                "file": "eventful/eventful.php",
+                "name": "Eventful",
+                "version": "3.0.0"
+            }
+        ]
+    },
+    "counts": {
+        "tribe_events": {
+            "total": 0,
+            "by_status": []
+        },
+        "tribe_venue": {
+            "total": 0,
+            "by_status": []
+        },
+        "tribe_organizer": {
+            "total": 0,
+            "by_status": []
+        },
+        "tribe_event_series": {
+            "total": 0,
+            "by_status": []
+        },
+        "categories": 0,
+        "tags": 0,
+        "featured": 0,
+        "hidden": 0,
+        "with_tickets": 0
+    },
+    "recurring": {
+        "occurrence_table": false,
+        "events_with_multiple_dates": 0,
+        "series": 0,
+        "events_with_recurrence_rules": 0,
+        "legacy_child_occurrences": 0,
+        "has_recurring": false
+    },
+    "theme": [
+        {
+            "theme": "twentytwentyfive",
+            "role": "active",
+            "files_scanned": 99,
+            "truncated": false,
+            "summary": [],
+            "unguarded": [],
+            "review": [],
+            "tec_templates": 0
+        }
+    ],
+    "overrides": [],
+    "_harness": {
+        "rest_status": 200,
+        "rest_matches_direct": true,
+        "logged_out_status": 401,
+        "database_unchanged": true
+    }
+}

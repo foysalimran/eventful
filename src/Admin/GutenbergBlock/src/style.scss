@@ -1,0 +1,30 @@
+.eventful_editor_template {
+	a.eventful_block_edit_button {
+		text-decoration: none !important;
+		font-size: 18px;
+		margin-bottom: 10px;
+		display: inline-block;
+	}
+	.components-input-control__label.css-12g1mba.css-12g1mba.css-12g1mba {
+		font-size: 16px;
+		padding-top: 10px;
+	}
+	.components-input-control__container
+		select.css-l4hgcf.css-l4hgcf.css-l4hgcf {
+		font-size: 16px;
+	}
+}
+.eventful_placeholder {
+	border: 1px solid #ccc;
+	padding: 15px;
+	&_label {
+		display: flex;
+		align-items: center;
+		gap: 15px;
+		margin-bottom: 15px;
+		h4 {
+			margin: 0;
+			padding: 0;
+		}
+	}
+}

@@ -1,0 +1,21 @@
+name: Admin bundle matches source
+
+# Fails when src/Admin/assets/app/ (the committed, shipped admin bundle) is not
+# exactly what eventful-admin/ and its lock file build. See tools/build-admin.sh.
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  admin-bundle:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v4
+        with:
+          node-version-file: eventful-admin/.nvmrc
+      - name: Rebuild from the lock file and compare
+        run: bash tools/build-admin.sh --check

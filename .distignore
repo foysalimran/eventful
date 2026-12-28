@@ -1,0 +1,45 @@
+# Files that must not reach WordPress.org. Paths starting with / are relative to
+# the plugin root. Keep them anchored: src/Admin/GutenbergBlock/build has to ship,
+# so a bare "build" here would delete it from the plugin.
+
+# Repo and tooling
+/.git
+/.github
+/.wordpress-org
+/.distignore
+.gitignore
+.DS_Store
+*.zip
+*.map
+node_modules
+
+# Docs
+/README.md
+/CLAUDE.md
+/claude.md
+/RELEASING.md
+/docs
+
+# Root build setup
+/build
+/bin
+/tools
+/gulpfile.js
+/package.json
+/package-lock.json
+/yarn.lock
+/composer.lock
+
+# React admin source (the built bundle lives in src/Admin/assets/app)
+/eventful-admin
+# Eventful Core's React screens (built into the bundle above)
+/core/admin-src
+
+# Block source (the built bundle lives in src/Admin/GutenbergBlock/build)
+/src/Admin/GutenbergBlock/src
+/src/Admin/GutenbergBlock/package.json
+/src/Admin/GutenbergBlock/package-lock.json
+/src/Admin/GutenbergBlock/yarn.lock
+
+# Frontend styles source
+/src/Frontend/assets/sass

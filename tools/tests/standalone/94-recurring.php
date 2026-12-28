@@ -1,0 +1,220 @@
+<?php
+/**
+ * TEC Pro parity, step 5.1 (D-71): recurring events in Standalone mode.
+ * Core: the storage contract (Recurrence), the list row filter and the saved
+ * action. Pro: rules (sanitize, dates, words), the dates as event posts made
+ * from the event form, "this / this and following / all events", trash,
+ * restore and delete, the settings window, the preview route, the Events list
+ * badge and the event page. Free: none of it (the dates are plain events).
+ */
+require __DIR__ . '/_lib.php';
+use ThemeAtelier\EventfulCore\Ids;
+use ThemeAtelier\EventfulCore\Standalone\Recurrence;
+use ThemeAtelier\EventfulCore\Standalone\Records;
+use ThemeAtelier\EventfulCore\Standalone\Settings;
+
+$pro = 'pro' === getenv( 'EVF_EDITION' );
+wp_set_current_user( get_user_by( 'login', 'evfsnap' )->ID );
+$orig = get_option( Settings::OPTION, false );
+
+$post = static function ( $path, array $body ) {
+	$req = new WP_REST_Request( 'POST', '/eventful/v1' . $path );
+	$req->set_header( 'content-type', 'application/json' );
+	$req->set_body( wp_json_encode( $body ) );
+	return rest_do_request( $req );
+};
+$details = static function ( $date, $more = array() ) {
+	return array_merge( array( 'start_date' => $date, 'start_time' => '10:00', 'end_date' => $date, 'end_time' => '12:00', 'all_day' => false ), $more );
+};
+$cat  = wp_insert_term( 'Recurring Test', Ids::eventful( 'CATEGORY' ), array( 'slug' => 'evft-recurring' ) );
+$cid  = (int) $cat['term_id'];
+$made = array();
+
+if ( ! $pro ) {
+	$res = $post( '/admin/events', array( 'title' => 'Free Weekly', 'status' => 'publish', 'details' => $details( '2030-01-07', array( 'recurrence' => array( 'rules' => array( array( 'type' => 'weekly' ) ) ) ) ) ) );
+	$id  = (int) $res->get_data()['id'];
+	evft_ok( 'Free: an event saves; rules are ignored, no dates made', $id && ! Recurrence::is_root( $id ) && ! Recurrence::occurrences( $id ) );
+	evft_ok( 'Free: no recurrence in the details, no preview route', ! array_key_exists( 'recurrence', Records::event_details( $id ) ) && ! isset( rest_get_server()->get_routes()['/eventful/v1/admin/recurrence/preview'] ) );
+	$row = new ReflectionMethod( 'ThemeAtelier\EventfulCore\Standalone\Admin\Rest\Records_Rest', 'event_row' );
+	$row->setAccessible( true );
+	evft_ok( 'Free: list rows have no badges', array() === $row->invoke( null, get_post( $id ) )['badges'] );
+	// Data made by Pro is read as plain events.
+	update_post_meta( $id, Recurrence::META_RULES, wp_slash( wp_json_encode( array( 'rules' => array( array( 'type' => 'daily' ) ) ) ) ) );
+	evft_ok( 'core: rules read back without Pro', 'daily' === Recurrence::rules( $id )['rules'][0]['type'] && Recurrence::is_root( $id ) && $id === Recurrence::root_of( $id ) );
+	wp_delete_post( $id, true );
+	wp_delete_term( $cid, Ids::eventful( 'CATEGORY' ) );
+	evft_done( 'recurring events' );
+	return;
+}
+
+use ThemeAtelier\EventfulPro\Calendar\Recurrence\Rules;
+use ThemeAtelier\EventfulPro\Calendar\Recurrence\Series_Sync;
+
+// Rules: pure functions.
+$s = Rules::sanitize( array( 'rules' => array( array( 'type' => 'weekly', 'interval' => '200', 'days' => array( 9, 2, '4', 2 ) ), array( 'type' => 'nope' ), array( 'type' => 'monthly', 'on' => array( 'mode' => 'weekday', 'nth' => -1, 'weekday' => 5 ), 'end' => array( 'type' => 'on', 'date' => '2030-02-30' ) ) ), 'exclusions' => array( array( 'type' => 'date', 'date' => '2030-01-15', 'time' => array( 'same' => false ) ) ) ) );
+evft_ok( 'sanitize: interval capped, days cleaned, unknown types and bad dates dropped, exclusions have no time', 99 === $s['rules'][0]['interval'] && array( 2, 4 ) === $s['rules'][0]['days'] && 2 === count( $s['rules'] ) && 'never' === $s['rules'][1]['end']['type'] && ! isset( $s['exclusions'][0]['time'] ), wp_json_encode( $s ) );
+evft_ok( 'sanitize: no rules → no exclusions', array( 'rules' => array(), 'exclusions' => array() ) === Rules::sanitize( array( 'exclusions' => array( array( 'type' => 'date', 'date' => '2030-01-01' ) ) ) ) );
+$d = Rules::dates( Rules::sanitize( array( 'rules' => array( array( 'type' => 'weekly', 'days' => array( 2, 4 ), 'interval' => 2, 'end' => array( 'type' => 'after', 'count' => 5 ) ) ) ) ), '2030-01-01 10:00:00', '2030-01-01 12:00:00', '2031-12-31' );
+evft_ok( 'dates: every 2 weeks Tue/Thu, 5 times with the first', array( '2030-01-03 10:00:00', '2030-01-15 10:00:00', '2030-01-17 10:00:00', '2030-01-29 10:00:00' ) === array_column( $d, 0 ) && '2030-01-03 12:00:00' === $d[0][1], wp_json_encode( $d ) );
+$d = Rules::dates( Rules::sanitize( array( 'rules' => array( array( 'type' => 'monthly', 'on' => array( 'mode' => 'day', 'day' => 31 ) ) ) ) ), '2030-01-31 09:00:00', '2030-01-31 10:00:00', '2030-08-31' );
+evft_ok( 'dates: monthly on the 31st skips short months', array( '2030-03-31', '2030-05-31', '2030-07-31', '2030-08-31' ) === array_map( static function ( $x ) {
+	return substr( $x[0], 0, 10 );
+}, $d ) );
+$d = Rules::dates( Rules::sanitize( array( 'rules' => array( array( 'type' => 'monthly', 'on' => array( 'mode' => 'weekday', 'nth' => -1, 'weekday' => 5 ) ) ) ) ), '2030-01-25 18:00:00', '2030-01-25 20:00:00', '2030-04-30' );
+evft_ok( 'dates: last Friday of the month', array( '2030-02-22', '2030-03-29', '2030-04-26' ) === array_map( static function ( $x ) {
+	return substr( $x[0], 0, 10 );
+}, $d ) );
+$d = Rules::dates( Rules::sanitize( array( 'rules' => array( array( 'type' => 'yearly', 'months' => array( 3, 9 ), 'on' => array( 'mode' => 'weekday', 'nth' => 2, 'weekday' => 1 ) ) ) ) ), '2030-03-11 09:00:00', '2030-03-11 10:00:00', '2031-12-31' );
+evft_ok( 'dates: yearly, March and September, second Monday', array( '2030-09-09', '2031-03-10', '2031-09-08' ) === array_map( static function ( $x ) {
+	return substr( $x[0], 0, 10 );
+}, $d ) );
+$d = Rules::dates( Rules::sanitize( array( 'rules' => array( array( 'type' => 'daily', 'end' => array( 'type' => 'on', 'date' => '2030-01-05' ), 'time' => array( 'same' => false, 'start' => '19:00', 'end' => '01:00', 'end_day' => 1 ) ), array( 'type' => 'date', 'date' => '2030-02-01' ) ), 'exclusions' => array( array( 'type' => 'date', 'date' => '2030-01-03' ) ) ) ), '2030-01-01 10:00:00', '2030-01-01 11:00:00', '2030-12-31' );
+evft_ok( 'dates: own time past midnight, an extra date, an exclusion; the first day not repeated', array( '2030-01-02 19:00:00', '2030-01-04 19:00:00', '2030-01-05 19:00:00', '2030-02-01 10:00:00' ) === array_column( $d, 0 ) && '2030-01-03 01:00:00' === $d[0][1], wp_json_encode( $d ) );
+evft_ok( 'dates: a daily rule stops at the window and the cap', 99 === count( Rules::dates( Rules::sanitize( array( 'rules' => array( array( 'type' => 'daily' ) ) ) ), '2030-01-01 10:00:00', '2030-01-01 11:00:00', '2099-01-01', 100 ) ) );
+$d = Rules::dates( Rules::sanitize( array( 'rules' => array( array( 'type' => 'weekly', 'days' => array( 3 ), 'end' => array( 'type' => 'after', 'count' => 3 ) ) ) ) ), '2030-01-07 10:00:00', '2030-01-07 11:00:00', '2031-12-31' );
+evft_ok( 'dates: "after 3" counts the first event even off the pattern (Monday, then 2 Wednesdays)', array( '2030-01-09', '2030-01-16' ) === array_map( static function ( $x ) {
+	return substr( $x[0], 0, 10 );
+}, $d ) );
+evft_ok( 'words', 'Every 2 weeks on Tuesday and Thursday, 5 times' === Rules::describe( Rules::sanitize( array( 'rules' => array( array( 'type' => 'weekly', 'days' => array( 2, 4 ), 'interval' => 2, 'end' => array( 'type' => 'after', 'count' => 5 ) ) ) ) )['rules'][0], '2030-01-01 10:00:00' ) );
+
+// A weekly event made in the event form (the REST route).
+$rules = array( 'rules' => array( array( 'type' => 'weekly', 'end' => array( 'type' => 'after', 'count' => 4 ) ) ) );
+$res   = $post( '/admin/events', array( 'title' => 'Weekly Talk', 'status' => 'publish', 'categories' => array( $cid ), 'details' => $details( '2030-01-07', array( 'recurrence' => $rules, 'cost' => '10' ) ) ) );
+$root  = (int) $res->get_data()['id'];
+$made[] = $root;
+$occs  = Recurrence::occurrences( $root );
+$starts = array_map( static function ( $o ) {
+	return get_post_meta( $o, Ids::eventful( 'META_START' ), true );
+}, $occs );
+evft_ok( 'form: the first event and 3 more weekly dates', Recurrence::is_root( $root ) && array( '2030-01-14 10:00:00', '2030-01-21 10:00:00', '2030-01-28 10:00:00' ) === $starts, wp_json_encode( $starts ) );
+$o1 = $occs[0];
+evft_ok( 'dates copy the content: title, cost, category, status, parent, slug', 'Weekly Talk' === get_the_title( $o1 ) && '10' === get_post_meta( $o1, Ids::eventful( 'META_COST' ), true ) && array( $cid ) === wp_get_object_terms( $o1, Ids::eventful( 'CATEGORY' ), array( 'fields' => 'ids' ) ) && 'publish' === get_post_status( $o1 ) && $root === (int) get_post_field( 'post_parent', $o1 ) && 0 === strpos( get_post_field( 'post_name', $o1 ), get_post_field( 'post_name', $root ) . '-2030-01-14' ) );
+evft_ok( 'dates have UTC times and the end', '' !== get_post_meta( $o1, Ids::eventful( 'META_START_UTC' ), true ) && '2030-01-14 12:00:00' === get_post_meta( $o1, Ids::eventful( 'META_END' ), true ) );
+$det = Records::event_details( $o1 );
+evft_ok( 'details of a date: the series rules and info', 'weekly' === $det['recurrence']->rules[0]['type'] && $det['recurrence_info']->is_occurrence && $root === $det['recurrence_info']->root && 4 === $det['recurrence_info']->count );
+$row = ( new ReflectionMethod( 'ThemeAtelier\EventfulCore\Standalone\Admin\Rest\Records_Rest', 'event_row' ) );
+$row->setAccessible( true );
+evft_ok( 'Events list: "Recurring" badge', array( array( 'recurring', 'Recurring' ) ) === $row->invoke( null, get_post( $o1 ) )['badges'] );
+
+// Edit the first event: all dates follow (title, time, rules).
+$res = $post( "/admin/events/{$root}", array( 'title' => 'Weekly Talk Renamed', 'details' => $details( '2030-01-07', array( 'start_time' => '11:00', 'end_time' => '13:00', 'recurrence' => array( 'rules' => array( array( 'type' => 'weekly', 'end' => array( 'type' => 'after', 'count' => 3 ) ) ) ) ) ) ) );
+$occs = Recurrence::occurrences( $root );
+evft_ok( 'first event saved: renamed, new time on every date, one date fewer (same posts kept)', 2 === count( $occs ) && $o1 === $occs[0] && 'Weekly Talk Renamed' === get_the_title( $occs[1] ) && '2030-01-21 11:00:00' === get_post_meta( $occs[1], Ids::eventful( 'META_START' ), true ) && ! get_post( $starts && isset( $occs[2] ) ? $occs[2] : 0 ) );
+
+// "This event" on a date: it leaves the series and its day is excluded.
+$o2  = $occs[1];
+$res = $post( "/admin/events/{$o1}", array( 'title' => 'Special Edition', 'details' => array( 'recurrence_scope' => 'this' ) ) );
+evft_ok( '"this event": the date is a single event with its own title', ! Recurrence::is_occurrence( $o1 ) && 0 === (int) get_post_field( 'post_parent', $o1 ) && 'Special Edition' === get_the_title( $o1 ) && 'Weekly Talk Renamed' === get_the_title( $root ) );
+evft_ok( '"this event": its day is excluded, the series keeps its other date', array( array( 'type' => 'date', 'date' => '2030-01-14' ) ) === Recurrence::rules( $root )['exclusions'] && array( $o2 ) === Recurrence::occurrences( $root ) );
+$made[] = $o1;
+Series_Sync::update_all( $root );
+evft_ok( 'a later sync does not make the excluded date again', array( $o2 ) === Recurrence::occurrences( $root ) );
+
+// "All events" from a date.
+$res = $post( "/admin/events/{$o2}", array( 'title' => 'Weekly Talk Again', 'details' => array( 'start_date' => '2030-01-21', 'start_time' => '09:30', 'end_date' => '2030-01-21', 'end_time' => '10:30', 'recurrence_scope' => 'all' ) ) );
+evft_ok( '"all events" from a date: the first event takes its title and time', 'Weekly Talk Again' === get_the_title( $root ) && '2030-01-07 09:30:00' === get_post_meta( $root, Ids::eventful( 'META_START' ), true ) && '2030-01-21 09:30:00' === get_post_meta( $o2, Ids::eventful( 'META_START' ), true ) && '2030-01-21 10:30:00' === get_post_meta( $o2, Ids::eventful( 'META_END' ), true ) );
+
+// "This and following events": a split.
+$res   = $post( '/admin/events', array( 'title' => 'Daily Class', 'status' => 'publish', 'details' => $details( '2030-03-01', array( 'recurrence' => array( 'rules' => array( array( 'type' => 'daily', 'end' => array( 'type' => 'on', 'date' => '2030-03-06' ) ) ) ) ) ) ) );
+$daily = (int) $res->get_data()['id'];
+$made[] = $daily;
+$dd    = Recurrence::occurrences( $daily );
+$d4    = $dd[2]; // March 4.
+$res   = $post( "/admin/events/{$d4}", array( 'title' => 'Daily Class (new room)', 'details' => array( 'recurrence_scope' => 'upcoming', 'recurrence' => array( 'rules' => array( array( 'type' => 'daily', 'end' => array( 'type' => 'on', 'date' => '2030-03-08' ) ) ) ) ) ) );
+$old   = Recurrence::occurrences( $daily );
+$new   = Recurrence::occurrences( $d4 );
+$made[] = $d4;
+evft_ok( '"this and following": the old series ends the day before', '2030-03-03' === Recurrence::rules( $daily )['rules'][0]['end']['date'] && 2 === count( $old ) );
+evft_ok( '"this and following": a new series from this date, later dates kept and renamed, extended', Recurrence::is_root( $d4 ) && in_array( $dd[3], $new, true ) && 4 === count( $new ) && 'Daily Class (new room)' === get_the_title( $dd[3] ) && 'Daily Class' === get_the_title( $daily ), wp_json_encode( array( $new, $dd ) ) );
+
+// A split of "after N" keeps the total.
+$res   = $post( '/admin/events', array( 'title' => 'Five Mondays', 'status' => 'publish', 'details' => $details( '2030-06-03', array( 'recurrence' => array( 'rules' => array( array( 'type' => 'weekly', 'end' => array( 'type' => 'after', 'count' => 5 ) ) ) ) ) ) ) );
+$five  = (int) $res->get_data()['id'];
+$made[] = $five;
+$fo    = Recurrence::occurrences( $five );
+$made[] = $fo[2];
+$post( "/admin/events/{$fo[2]}", array( 'details' => array( 'recurrence_scope' => 'upcoming', 'recurrence' => Recurrence::rules( $five ) ) ) );
+evft_ok( '"this and following" on "after 5" at the 4th date: 3 + 2 dates, still 5', 2 === count( Recurrence::occurrences( $five ) ) && 1 === count( Recurrence::occurrences( $fo[2] ) ) && 2 === Recurrence::rules( $fo[2] )['rules'][0]['end']['count'] );
+
+// "This event" on the first event: the next date becomes the first.
+$res  = $post( "/admin/events/{$daily}", array( 'title' => 'Opening Class', 'details' => array( 'recurrence_scope' => 'this' ) ) );
+$next = $old[0];
+evft_ok( '"this event" on the first event: the next date leads the series', ! Recurrence::is_root( $daily ) && Recurrence::is_root( $next ) && array( $old[1] ) === Recurrence::occurrences( $next ) && 'Opening Class' === get_the_title( $daily ) );
+$made[] = $next;
+
+// Trash, restore, delete.
+wp_trash_post( $d4 );
+evft_ok( 'trashing the first event trashes its dates', 'trash' === get_post_status( $dd[3] ) );
+wp_untrash_post( $d4 );
+evft_ok( 'restoring it restores them', 'trash' !== get_post_status( $dd[3] ) && 4 === count( Recurrence::occurrences( $d4 ) ) );
+$one = Recurrence::occurrences( $d4 )[1];
+wp_trash_post( $one );
+evft_ok( 'trashing one date takes it out of the series', ! Recurrence::is_occurrence( $one ) && 3 === count( Recurrence::occurrences( $d4 ) ) && 1 === count( Recurrence::rules( $d4 )['exclusions'] ) );
+wp_delete_post( $one, true );
+$left = Recurrence::occurrences( $d4 );
+wp_delete_post( $d4, true );
+evft_ok( 'deleting the first event deletes its dates', ! array_filter( array_map( 'get_post', $left ) ) );
+
+// Unpublishing the first event unpublishes its dates.
+wp_update_post( array( 'ID' => $root, 'post_status' => 'draft' ) );
+evft_ok( 'status follows the first event', 'draft' === get_post_status( $o2 ) );
+
+// Removing the rules ends the series.
+$post( "/admin/events/{$root}", array( 'details' => array( 'recurrence' => array( 'rules' => array() ) ) ) );
+evft_ok( 'no rules: the other dates are deleted, the first stays', ! Recurrence::is_root( $root ) && ! get_post( $o2 ) && get_post( $root ) );
+
+// The window (Events → Recurring Events) and the scheduled rest.
+update_option( Settings::OPTION, array( Settings::PREFIX . 'recurrence_months_after' => 2 ) );
+Settings::flush();
+$res  = $post( '/admin/events', array( 'title' => 'Endless Daily', 'status' => 'publish', 'details' => $details( current_time( 'Y-m-d' ), array( 'recurrence' => array( 'rules' => array( array( 'type' => 'daily' ) ) ) ) ) ) );
+$endl = (int) $res->get_data()['id'];
+$made[] = $endl;
+$n    = count( Recurrence::occurrences( $endl ) );
+evft_ok( 'a never-ending daily event: dates for about 2 months, the rest scheduled', $n === Series_Sync::PER_RUN || ( $n >= 58 && $n <= 62 ), (string) $n );
+update_option( Settings::OPTION, array( Settings::PREFIX . 'recurrence_months_after' => 12 ) );
+Settings::flush();
+$st = Series_Sync::sync( $endl );
+evft_ok( 'a longer window: more dates in batches, a run scheduled for the rest', Series_Sync::PER_RUN === $st['created'] && $st['pending'] > 0 && wp_next_scheduled( Series_Sync::HOOK, array( $endl ) ) );
+wp_clear_scheduled_hook( Series_Sync::HOOK, array( $endl ) );
+// A shorter window again: dates already made stay (D-72).
+$n = count( Recurrence::occurrences( $endl ) );
+update_option( Settings::OPTION, array( Settings::PREFIX . 'recurrence_months_after' => 2 ) );
+Settings::flush();
+$st = Series_Sync::sync( $endl );
+evft_ok( 'a shorter window keeps the dates already made', 0 === $st['deleted'] && count( Recurrence::occurrences( $endl ) ) === $n, wp_json_encode( $st ) );
+$clean = Settings::sanitize( array( 'recurrence_months_after' => 500 ) );
+evft_ok( 'setting capped at 60 months', 60 === $clean['recurrence_months_after'] );
+$ids = array();
+$sections = ThemeAtelier\EventfulCore\Standalone\Admin\Settings_Section::sections();
+array_walk_recursive( $sections, static function ( $v, $k ) use ( &$ids ) {
+	if ( 'id' === $k && is_string( $v ) ) {
+		$ids[] = $v;
+	}
+} );
+evft_ok( 'Events → Recurring Events section', in_array( 'events_recurring', $ids, true ) );
+
+// Preview route.
+$res = $post( '/admin/recurrence/preview', array( 'start' => '2030-01-07 10:00', 'end' => '2030-01-07 12:00', 'recurrence' => array( 'rules' => array( array( 'type' => 'weekly', 'end' => array( 'type' => 'after', 'count' => 3 ) ) ) ) ) );
+$p   = $res->get_data();
+evft_ok( 'preview: words, count, first dates', 200 === $res->get_status() && array( 'Every week on Monday, 3 times' ) === $p['rules'] && 3 === $p['count'] && 3 === count( $p['first'] ), wp_json_encode( $p ) );
+wp_set_current_user( 0 );
+evft_ok( 'preview: not for visitors', 401 === $post( '/admin/recurrence/preview', array() )->get_status() );
+wp_set_current_user( get_user_by( 'login', 'evfsnap' )->ID );
+
+// The event page.
+ob_start();
+ThemeAtelier\EventfulPro\Calendar\Recurrence\Recurring::single( $endl );
+$h = ob_get_clean();
+evft_ok( 'event page: "Recurring event", the rule, five other dates and "more"', false !== strpos( $h, 'Recurring event' ) && false !== strpos( $h, 'Every day' ) && 5 === substr_count( $h, '<li>' ) && false !== strpos( $h, 'more dates' ) );
+
+// Clean up.
+foreach ( $made as $id ) {
+	foreach ( Recurrence::occurrences( $id, array( 'publish', 'future', 'draft', 'pending', 'private', 'trash' ) ) as $o ) {
+		wp_delete_post( $o, true );
+	}
+	wp_delete_post( $id, true );
+}
+wp_delete_term( $cid, Ids::eventful( 'CATEGORY' ) );
+false === $orig ? delete_option( Settings::OPTION ) : update_option( Settings::OPTION, $orig );
+Settings::flush();
+evft_done( 'recurring events' );

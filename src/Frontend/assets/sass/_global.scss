@@ -1,0 +1,87 @@
+.eventful * {
+  text-decoration: none !important;
+}
+
+#poststuff h2,
+h2.eventful__section_title {
+  color: var(--section_title_color);
+  font-family: var(--section_title_font_family);
+  font-weight: var(--section_title_font_weight);
+  font-size: var(--section_title_font_size);
+  text-align: var(--section_title_text_align);
+  text-transform: var(--section_title_text_transform);
+  line-height: var(--section_title_line_height);
+  letter-spacing: var(--section_title_letter_spacing);
+  margin: var(--section_title_margin);
+  font-style: var(--section_title_font_style);
+}
+#poststuff h2.eventful__section_title {
+  padding: 0;
+}
+
+#poststuff {
+  .eventful__item__content,
+  .eventful__item__content p {
+    font-size: var(--event_content_font_size);
+    line-height: var(--event_content_line_height);
+  }
+}
+
+@media only screen and (max-width: 981px) {
+  h2.eventful_section_title {
+    font-size: var(--section_title_tablet_font_size);
+    line-height: var(--section_title_tablet_line_height);
+  }
+}
+@media only screen and (max-width: 600px) {
+  h2.eventful_section_title {
+    font-size: var(----section_title_mobile_font_size);
+    line-height: var(--section_title_mobile_line_height);
+  }
+}
+
+/**
+ * Ajax Preloader.
+ */
+
+.eventful-ajax-preloader {
+  text-align: center;
+}
+
+/* Preloader */
+
+.eventful-preloader {
+  background-color: #fff;
+  background-image: url(../img/preloader.svg);
+  background-repeat: no-repeat;
+  background-position: center center;
+  position: absolute;
+  z-index: 9999;
+  width: 100%;
+  height: 100%;
+  visibility: visible;
+}
+
+.eventful-sr-only {
+  position: absolute !important;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* No events found (search and filters) */
+
+.eventful-no-events[role="status"]:not(:empty) {
+  padding: 24px 0;
+  text-align: center;
+}
+
+.eventful-is-empty .eventful,
+.eventful-is-empty .eventful__event_pagination {
+  display: none;
+}

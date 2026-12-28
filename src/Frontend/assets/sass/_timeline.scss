@@ -1,0 +1,767 @@
+// ─── Timeline Month/Year Separator ────────────────────────────────────────────
+
+.layout_timeline .timeline-month-separator {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  z-index: 3;
+  padding: 24px 0 8px;
+
+  span {
+    background-color: var(--date_badge_color, var(--non_featured, #000000));
+    color: #ffffff;
+    padding: 8px 22px;
+    border-radius: 20px;
+    font-size: 14px;
+    font-weight: 600;
+    letter-spacing: 0.5px;
+    line-height: 1.4;
+    display: inline-block;
+  }
+}
+
+// style_02 and style_03 use 2-column grid — separator must span full width
+.layout_timeline.style_02 .timeline-month-separator,
+.layout_timeline.style_03 .timeline-month-separator {
+  grid-column: 1 / -1;
+}
+
+// ─── Timeline Layout ──────────────────────────────────────────────────────────
+
+.layout_timeline {
+  position: relative;
+  // Vertical center line — full-height gray track
+  &::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 50%;
+    bottom: 0;
+    transform: translateX(-50%);
+    width: var(--timeline_line_thickness, 5px);
+    background-color: var(--timeline_track_color, #e0e0e0);
+    z-index: 0;
+    border-radius: 4px;
+  }
+
+  // Scroll-driven progress fill — height is updated by JS via --timeline-progress
+  &::after {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 50%;
+    width: var(--timeline_line_thickness, 5px);
+    height: var(--timeline-progress, 0%);
+  display: var(--timeline_fill_display, block);
+    transform: translateX(-50%);
+    background-color: var(--timeline_line_color, var(--non_featured, #000000));
+    z-index: 1;
+    transition: height 0.12s linear;
+    will-change: height;
+    border-radius: 4px;
+  }
+
+  .timeline_layout {
+    position: relative;
+    width: 100%;
+    display: flex;
+    padding-bottom: var(--margin_between_event, 30px);
+
+    // Horizontal connector: card edge → dot
+    &::before {
+      content: "";
+      position: absolute;
+      top: 30px;
+      height: 2px;
+      background-color: var(--event_dot_color, #e0e0e0);
+      z-index: 1;
+    }
+
+    // Dot marker on the center line
+    &::after {
+      content: "";
+      position: absolute;
+      top: 22px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 16px;
+      height: 16px;
+      border-radius: 50%;
+      background-color: var(--event_dot_color, var(--non_featured, #555555));
+      border: 3px solid #ffffff;
+      box-shadow: 0 0 0 2px var(--event_dot_color, var(--non_featured, #555555));
+      z-index: 2;
+    }
+
+    // Card on the LEFT side of the center line
+    &.timeline-left {
+      padding-right: calc(50% + 30px);
+
+      &::before {
+        right: calc(50% + 8px);
+        width: 22px;
+      }
+    }
+
+    // Card on the RIGHT side of the center line
+    &.timeline-right {
+      padding-left: calc(50% + 30px);
+
+      &::before {
+        left: calc(50% + 8px);
+        width: 22px;
+      }
+    }
+
+    .eventful__item {
+      width: 100%;
+    }
+  }
+
+  &.style_02 {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    .timeline_layout {
+      display: unset;
+      &.timeline-left {
+        padding-right: 30px;
+      }
+      &.timeline-right {
+        padding-left: 30px;
+      }
+      &::before {
+        right: 8px;
+      }
+      &::after {
+        left: 100%;
+      }
+      &.timeline-right {
+        margin-top: 80px;
+        &::before {
+          left: 8px;
+        }
+        &::after {
+          left: 0;
+        }
+      }
+    }
+  }
+  &.style_03 {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    .timeline_layout {
+      &.timeline-left {
+        padding-right: 30px;
+      }
+      &.timeline-right {
+        padding-left: 30px;
+      }
+      &::before {
+        right: 8px;
+      }
+      &::after {
+        left: 100%;
+      }
+      &.timeline-right {
+        &::before {
+          left: 8px;
+          top: auto;
+          bottom: 41px;
+        }
+        &::after {
+          left: 0;
+          top: auto;
+          bottom: 34px;
+        }
+      }
+    }
+  }
+  &.style_04 {
+    &::before {
+      left: 24px;
+      transform: none;
+    }
+    &::after {
+      left: 24px;
+      transform: none;
+    }
+    .timeline-month-separator {
+      justify-content: flex-start;
+    }
+    .timeline_layout {
+      padding-left: 60px !important;
+      padding-right: 0 !important;
+
+      &::before {
+        left: 35px !important;
+        right: auto !important;
+        width: 24px !important;
+        top: 33px !important;
+      }
+
+      &::after {
+        left: 16px;
+        transform: none;
+      }
+    }
+  }
+  &.style_05 {
+    &::before {
+      left: auto;
+      right: 24px;
+      transform: none;
+    }
+    &::after {
+      left: auto;
+      right: 24px;
+      transform: none;
+    }
+    .timeline-month-separator {
+      justify-content: flex-end;
+    }
+    .timeline_layout {
+      padding-left: 0px !important;
+      padding-right: 60px !important;
+
+      &::before {
+        left: auto !important;
+        right: 35px !important;
+        width: 24px !important;
+        top: 33px !important;
+      }
+
+      &::after {
+        left: auto;
+        right: 16px;
+        transform: none;
+      }
+    }
+  }
+
+  // ── Tablet: collapse to single left-aligned column ────────────────────────
+  @media screen and (max-width: 768px) {
+    &::before {
+      left: 24px;
+      transform: none;
+    }
+    &::after {
+      left: 24px;
+      transform: none;
+    }
+
+    .timeline_layout {
+      padding-left: 50px !important;
+      padding-right: 0 !important;
+
+      &::before {
+        left: 26px !important;
+        right: auto !important;
+        width: 24px !important;
+        top: 30px !important;
+      }
+
+      &::after {
+        left: 18px;
+        transform: none;
+      }
+    }
+  }
+}
+.horizontal_timeline {
+  // Swiper-driven horizontal progress fill. --timeline-progress-x is updated by
+  // the JS IIFE at the end of scripts.js whenever the swiper's progress changes.
+  .layout_timeline {
+    &::after {
+      content: "";
+      display: block;
+      position: absolute;
+      top: 50%;
+      left: 0;
+      bottom: auto;
+      transform: translateY(-50%);
+      width: var(--timeline-progress-x, 0%);
+      display: var(--timeline_fill_display, block);
+      height: var(--timeline_line_thickness, 5px);
+      border-radius: 4px;
+      background-color: var(
+        --timeline_line_color,
+        var(--non_featured, #000000)
+      );
+      z-index: 1;
+      pointer-events: none;
+      transition: width 0.3s ease;
+    }
+    &.style_04 {
+      &::after {
+        top: 16px;
+        transform: translateY(0);
+      }
+    }
+    &.style_05 {
+      &::after {
+        top: auto;
+        bottom: 15px;
+        transform: translateY(0);
+      }
+    }
+  }
+
+  .horizontal_timeline_prev,
+  .horizontal_timeline_next {
+    &::after {
+      display: none;
+    }
+    width: 33px;
+    height: 33px;
+    background-color: var(--timeline_navigation_color, #4f4f52);
+    color: #fff;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 50%;
+    font-size: 20px;
+    top: calc(50% + 5px);
+    &.swiper-button-disabled {
+      opacity: 0.9;
+    }
+  }
+  .horizontal_timeline_next {
+    right: 0;
+  }
+  .horizontal_timeline_prev {
+    left: 0;
+  }
+  // ── Horizontal Timeline ───────────────────────────────────────────────────
+  // Items alternate above (odd) and below (even) a horizontal center line.
+  // Mirrors the visual structure of the vertical timeline, rotated 90°.
+  .layout_timeline {
+    // Horizontal center line spanning the whole layout
+    padding: 2px;
+    position: relative;
+    &::before {
+      top: 50%;
+      left: 0;
+      right: 0;
+      bottom: auto;
+      transform: translateY(-50%);
+      width: 100%;
+      height: var(--timeline_line_thickness, 5px);
+      border-radius: 4px;
+      background-color: var(--timeline_track_color, #d6d6d6);
+      pointer-events: none;
+    }
+    .swiper-wrapper {
+      z-index: 2;
+    }
+    .timeline_layout {
+      display: grid !important;
+      grid-template-rows: 1fr 1fr;
+      align-items: stretch;
+      padding: 0 !important;
+      height: auto;
+      position: relative;
+
+      // Reset padding inherited from the vertical timeline's left/right rules
+      &.timeline-left,
+      &.timeline-right {
+        padding: 0 !important;
+      }
+
+      .eventful__item {
+        width: 100%;
+        max-width: 100%;
+      }
+
+      // Odd items: top half, anchored to bottom (closest to center line);
+      // column-reverse keeps the image nearest the line for visual flow.
+      &.timeline-left .eventful__item {
+        grid-row: 1;
+        align-self: end;
+        margin: 0 0 35px;
+      }
+
+      // Even items: bottom half, anchored to top (closest to center line)
+      &.timeline-right .eventful__item {
+        grid-row: 2;
+        align-self: start;
+        margin: 35px 0 0;
+      }
+
+      // Dot marker sitting exactly on the center line
+      &::after {
+        content: "";
+        position: absolute;
+        top: 50%;
+        left: 50%;
+        right: auto;
+        bottom: auto;
+        transform: translate(-50%, -50%);
+        width: 16px;
+        height: 16px;
+        border-radius: 50%;
+        background-color: var(--event_dot_color, var(--non_featured, #555555));
+        border: 3px solid #ffffff;
+        box-shadow: 0 0 0 2px
+          var(--event_dot_color, var(--non_featured, #555555));
+        z-index: 3;
+        margin: 0;
+      }
+
+      // Vertical connector between item edge and dot
+      &::before {
+        content: "";
+        position: absolute;
+        left: 50%;
+        right: auto;
+        transform: translateX(-50%);
+        width: 2px;
+        height: 22px;
+        background-color: var(--event_dot_color, #d6d6d6);
+        z-index: 2;
+      }
+
+      // Odd connector sits just above the dot
+      &.timeline-left::before {
+        bottom: calc(50% + 13px);
+        top: auto;
+      }
+
+      // Even connector sits just below the dot
+      &.timeline-right::before {
+        top: calc(50% + 13px);
+        bottom: auto;
+      }
+    }
+    &.style_04 {
+      margin-top: 30px;
+      .horizontal_timeline_prev,
+      .horizontal_timeline_next {
+        top: 22px;
+      }
+      &::before {
+        top: 16px;
+        transform: translateY(0);
+      }
+      .swiper-wrapper {
+        padding-top: 15px;
+      }
+      .timeline_layout {
+        display: unset !important;
+        grid-template-rows: 1fr;
+        &::before {
+          left: 50% !important;
+          right: auto !important;
+          width: 2px !important;
+          top: 13px !important;
+        }
+        &::after {
+          top: 0;
+        }
+        .eventful__item {
+          align-self: flex-start;
+          margin: 35px 0 0;
+        }
+      }
+    }
+    &.style_05 {
+      margin-top: 30px;
+      .horizontal_timeline_prev,
+      .horizontal_timeline_next {
+        top: auto;
+        bottom: 0;
+      }
+      &::before {
+        top: auto;
+        bottom: 15px;
+        transform: translateY(0);
+      }
+      .swiper-wrapper {
+        padding-bottom: 15px;
+      }
+      .timeline_layout {
+        display: grid !important;
+        grid-template-rows: 1fr;
+        &::before {
+          left: 50% !important;
+          right: auto !important;
+          width: 2px !important;
+          top: auto !important;
+          bottom: 13px !important;
+        }
+        &::after {
+          top: auto;
+          bottom: -22px;
+        }
+        .eventful__item {
+          align-self: flex-end;
+          margin: 0 0 35px;
+        }
+      }
+    }
+  }
+}
+
+// ─── Timeline Pre-Made Theme Shared Styles ────────────────────────────────────
+
+.timeline_layout .eventful__item {
+  &.timeline-theme-one,
+  &.timeline-theme-two,
+  &.timeline-theme-three {
+    overflow: hidden;
+    border-radius: var(--eventful_event_border_radius, 4px);
+
+    .event__image {
+      overflow: hidden;
+
+      img {
+        width: 100%;
+        height: auto;
+        object-fit: cover;
+        transition: transform 0.3s ease;
+        display: block;
+      }
+
+      a:hover img {
+        transform: scale(1.05);
+      }
+    }
+
+    .event__wrapper {
+      padding: 15px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .event__title {
+      h2,
+      a {
+        font-size: 18px;
+        line-height: 26px;
+        font-weight: 600;
+        color: #222222;
+        margin: 0;
+        text-decoration: none;
+        transition: color 0.3s;
+
+        &:hover {
+          color: var(--non_featured, #555555);
+        }
+      }
+    }
+
+    .event__meta {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 6px;
+      font-size: 13px;
+      color: #777777;
+
+      .event_category {
+        border: 1px solid var(--non_featured, #555555);
+        color: var(--non_featured, #555555);
+        padding: 2px 8px;
+        border-radius: 3px;
+        font-size: 12px;
+        line-height: 1.4;
+      }
+
+      .event_date {
+        display: flex;
+        align-items: center;
+        gap: 3px;
+        i {
+          margin-right: 2px;
+        }
+      }
+    }
+
+    .event__content {
+      font-size: 14px;
+      line-height: 1.6;
+      color: #666666;
+    }
+
+    .event__venue {
+      font-size: 13px;
+      color: #888888;
+      display: flex;
+      align-items: flex-start;
+      gap: 5px;
+      i {
+        margin-top: 2px;
+        flex-shrink: 0;
+      }
+    }
+
+    .event__buttons {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+
+      &.event_price_right_side,
+      &.event_price_left_side {
+        justify-content: space-between;
+      }
+
+      .event_price {
+        font-size: 14px;
+        font-weight: 700;
+        i {
+          margin-right: 3px;
+        }
+        a {
+          display: none;
+        }
+      }
+    }
+
+    .event__btn {
+      display: inline-block;
+      border: 1px solid var(--non_featured, #555555);
+      background: transparent;
+      color: #222222;
+      padding: 6px 15px;
+      font-size: 13px;
+      border-radius: 3px;
+      transition: all 0.3s;
+      text-decoration: none;
+
+      &:hover {
+        background-color: var(--non_featured, #555555);
+        color: #ffffff;
+      }
+    }
+
+    // Featured item overrides
+    &.eventful_featured {
+      .event__meta .event_category {
+        border-color: var(--featured, #222222);
+        color: var(--featured, #222222);
+      }
+
+      .event__title :is(h1, h2, h3, h4, h5, h6, p, div) a:hover,
+      .event__title a:hover {
+        color: var(--featured, #222222);
+      }
+
+      .event__btn {
+        border-color: var(--featured, #222222);
+
+        &:hover {
+          background-color: var(--featured, #222222);
+        }
+      }
+    }
+
+    // Content alignment
+    &.content_center .event__wrapper {
+      align-items: center;
+      text-align: center;
+
+      .event__meta,
+      .event__buttons {
+        justify-content: center;
+      }
+    }
+
+    &.content_right .event__wrapper {
+      align-items: flex-end;
+      text-align: right;
+
+      .event__meta,
+      .event__buttons {
+        justify-content: flex-end;
+      }
+    }
+  }
+
+  // ── Theme Two: horizontal card (image left, content right) ────────────────
+  &.timeline-theme-two {
+    display: flex;
+
+    .event__image {
+      width: 130px;
+      min-width: 130px;
+
+      img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+      }
+    }
+
+    .event__wrapper {
+      flex: 1;
+    }
+
+    @media screen and (max-width: 480px) {
+      flex-direction: column;
+
+      .event__image {
+        width: 100%;
+        min-width: auto;
+
+        img {
+          max-height: 180px;
+        }
+      }
+    }
+  }
+
+  // ── Theme Three: date badge + accent border ────────────────────────────────
+  &.timeline-theme-three {
+    display: flex;
+    flex-direction: column;
+
+    .timeline-date-badge {
+      display: inline-flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      background-color: var(--non_featured, #555555);
+      color: #ffffff;
+      padding: 10px 18px;
+      min-width: 72px;
+      align-self: flex-start;
+      border-radius: 4px 4px 0 0;
+      text-align: center;
+
+      .day {
+        font-size: 28px;
+        font-weight: 700;
+        line-height: 1;
+      }
+
+      .month {
+        font-size: 12px;
+        font-weight: 600;
+        text-transform: uppercase;
+        letter-spacing: 0.5px;
+      }
+
+      .year {
+        font-size: 11px;
+        opacity: 0.75;
+      }
+    }
+
+    .event__wrapper {
+      border-top: 3px solid var(--non_featured, #555555);
+    }
+
+    &.eventful_featured {
+      .timeline-date-badge {
+        background-color: var(--featured, #222222);
+      }
+
+      .event__wrapper {
+        border-top-color: var(--featured, #222222);
+      }
+    }
+  }
+}

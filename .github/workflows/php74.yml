@@ -1,0 +1,45 @@
+name: PHP 7.4 syntax and compatibility
+
+# The plugin supports PHP 7.4 (Requires PHP). Two checks on PHP 7.4:
+# 1. php -l on every shipped PHP file (tools/ and build/ are not shipped);
+# 2. PHPCompatibilityWP, testVersion 7.4-: functions, classes, syntax and
+#    parameter changes newer than PHP 7.4 (polyfills that WordPress ships
+#    are allowed by the WP ruleset).
+# Excluded sniff, with reason: NewTrimCharactersDefault. It reports that
+# PHP 8.6 adds the form feed to trim()'s default characters; that changes
+# nothing for PHP 7.4 and nothing for the strings Eventful trims.
+# Read-only: no secrets, no uploads, nothing published.
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  php74:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - uses: shivammathur/setup-php@v2
+        with:
+          php-version: '7.4'
+          coverage: none
+          tools: composer:v2
+      - name: php -l on shipped PHP files (PHP 7.4)
+        run: |
+          php -v | head -n 1
+          find . -name '*.php' -not -path './tools/*' -not -path './build/*' -not -path './node_modules/*' -not -path './.git/*' -print0 \
+            | xargs -0 -n 1 -P 4 php -l > "$RUNNER_TEMP/lint.txt" 2>&1 || { grep -v '^No syntax errors' "$RUNNER_TEMP/lint.txt"; exit 1; }
+          echo "$(grep -c '^No syntax errors' "$RUNNER_TEMP/lint.txt") files, no syntax errors"
+      - name: PHPCompatibilityWP, testVersion 7.4-
+        run: |
+          mkdir -p "$RUNNER_TEMP/phpcs" && cd "$RUNNER_TEMP/phpcs"
+          composer init -n --name=ci/phpcs >/dev/null
+          composer config minimum-stability alpha && composer config prefer-stable true
+          composer config allow-plugins.dealerdirect/phpcodesniffer-composer-installer true
+          composer require -n -q --dev phpcompatibility/php-compatibility:10.0.0-alpha3 phpcompatibility/phpcompatibility-wp:3.0.0-alpha3
+          cd "$GITHUB_WORKSPACE"
+          "$RUNNER_TEMP/phpcs/vendor/bin/phpcs" -p --standard=PHPCompatibilityWP --runtime-set testVersion 7.4- \
+            --exclude=PHPCompatibility.ParameterValues.NewTrimCharactersDefault \
+            --extensions=php --ignore='*/tools/*,*/build/*,*/node_modules/*' .

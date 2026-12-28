@@ -1,0 +1,58 @@
+name: TEC data unchanged (reduced checksum)
+
+# Required check (D-51): one fixture, real WP-CLI commands, The Events
+# Calendar's data checksummed before and after migrate run, mode return,
+# migrate run again and rollback. The full suite (tools/tests/migration.sh
+# all all, in the Free repo) stays the pre-release run (go-no-go-beta.md M5).
+# Read-only: no secrets, no uploads, nothing published.
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  tec-checksum:
+    runs-on: ubuntu-latest
+    env:
+      WP_VERSION: '7.1.5'
+      TEC_VERSION: '6.18.5'
+      WP_ROOT: ${{ github.workspace }}/wp
+    services:
+      mysql:
+        image: mysql:8.0
+        env:
+          MYSQL_ROOT_PASSWORD: root
+          MYSQL_DATABASE: wp
+        ports:
+          - 3306:3306
+        options: >-
+          --health-cmd="mysqladmin ping -h 127.0.0.1 -proot"
+          --health-interval=5s --health-timeout=5s --health-retries=30
+    steps:
+      - uses: shivammathur/setup-php@v2
+        with:
+          php-version: '8.2'
+          extensions: mysqli, gd
+          coverage: none
+          tools: none
+      - name: WP-CLI
+        run: curl -sSLo "$RUNNER_TEMP/wp-cli.phar" https://raw.githubusercontent.com/wp-cli/builds/gh-pages/phar/wp-cli.phar
+      - name: WordPress ${{ env.WP_VERSION }} and The Events Calendar ${{ env.TEC_VERSION }} (wordpress.org)
+        run: |
+          wp() { php "$RUNNER_TEMP/wp-cli.phar" --path="$WP_ROOT" "$@"; }
+          mkdir -p "$WP_ROOT"
+          wp core download --version="$WP_VERSION"
+          wp config create --dbname=wp --dbuser=root --dbpass=root --dbhost=127.0.0.1 --skip-check
+          wp core install --url=http://eventful.local --title=ci --admin_user=ci --admin_password=ci-$RANDOM$RANDOM --admin_email=ci@example.invalid --skip-email
+          mkdir -p "$WP_ROOT/wp-content/plugins"
+          wp plugin install the-events-calendar --version="$TEC_VERSION"
+      - uses: actions/checkout@v5
+        with:
+          path: wp/wp-content/plugins/eventful
+      - name: Checksum before and after migrate run, mode return, rollback
+        env:
+          EVF_PHP: php
+          EVF_DB_SOCKET: /nonexistent
+        run: EVF_WP="$RUNNER_TEMP/wp-cli.phar" EVF_WP_PATH="$WP_ROOT" bash "$WP_ROOT/wp-content/plugins/eventful/tools/tests/ci-tec-checksum.sh" free

@@ -1,0 +1,638 @@
+@import "tailwindcss" important;
+@import "tw-animate-css";
+/* Eventful Core's calendar screens use the same utilities. */
+@source "../../core/admin-src";
+
+@custom-variant dark (&:is(.dark *));
+
+/*
+ * Eventful Pro admin theme
+ * exactly (same hex values, same tokens), a monochrome graphite scheme:
+ * ink-black (#16181d) for primary/interactive, neutral greys for
+ * surfaces/text; colour is reserved for status only (destructive, etc.),
+ * handled per-component. Dark mode is unchanged — Darkify's own dark theme is
+ * the stock shadcn/ui oklch palette too, so there was nothing to port there.
+ */
+:root {
+  --radius: 0.625rem; /* 10px — inputs/buttons; cards use rounded-xl (12px) */
+
+  --background: #f4f5f7; /* app background */
+  --foreground: #1a1d21; /* primary heading / near-black text */
+
+  --card: #ffffff;
+  --card-foreground: #1a1d21;
+
+  --popover: #ffffff;
+  --popover-foreground: #1a1d21;
+
+  --primary: #16181d; /* ink — buttons, toggle ON, selected, focus */
+  --primary-foreground: #ffffff;
+
+  --secondary: #f1f2f4; /* chips / section chips */
+  --secondary-foreground: #1a1d21;
+
+  --muted: #f1f2f4; /* pill bg / inset fills */
+  --muted-foreground: #5f6674; /* muted body / secondary text (WCAG AA 4.5:1 on the grey surfaces) */
+
+  --accent: #eef0f2; /* hover fills */
+  --accent-foreground: #1a1d21;
+
+  --destructive: #c4271c;
+  --destructive-foreground: #ffffff;
+
+  --border: #e6e8eb; /* card border */
+  --input: #d5d9e0; /* control/input border */
+  --ring: #16181d; /* focus ring */
+
+  --chart-1: oklch(0.646 0.222 41.116);
+  --chart-2: oklch(0.6 0.118 184.704);
+  --chart-3: oklch(0.398 0.07 227.392);
+  --chart-4: oklch(0.828 0.189 84.429);
+  --chart-5: oklch(0.769 0.188 70.08);
+
+  --sidebar: #ffffff;
+  --sidebar-foreground: #1a1d21;
+  --sidebar-primary: #16181d;
+  --sidebar-primary-foreground: #ffffff;
+  --sidebar-accent: #f1f2f4; /* active-nav pill bg */
+  --sidebar-accent-foreground: #1a1d21;
+  --sidebar-border: #e6e8eb;
+  --sidebar-ring: #16181d;
+}
+
+.dark {
+  --background: oklch(0.145 0 0);
+  --foreground: oklch(0.985 0 0);
+
+  --card: oklch(0.205 0 0);
+  --card-foreground: oklch(0.985 0 0);
+
+  --popover: oklch(0.205 0 0);
+  --popover-foreground: oklch(0.985 0 0);
+
+  --primary: oklch(0.922 0 0);
+  --primary-foreground: oklch(0.205 0 0);
+
+  --secondary: oklch(0.269 0 0);
+  --secondary-foreground: oklch(0.985 0 0);
+
+  --muted: oklch(0.269 0 0);
+  --muted-foreground: oklch(0.708 0 0);
+
+  --accent: oklch(0.269 0 0);
+  --accent-foreground: oklch(0.985 0 0);
+
+  --destructive: oklch(0.704 0.191 22.216);
+  --destructive-foreground: oklch(0.985 0 0);
+
+  --border: oklch(1 0 0 / 10%);
+  --input: oklch(1 0 0 / 15%);
+  --ring: oklch(0.556 0 0);
+
+  --chart-1: oklch(0.488 0.243 264.376);
+  --chart-2: oklch(0.696 0.17 162.48);
+  --chart-3: oklch(0.769 0.188 70.08);
+  --chart-4: oklch(0.627 0.265 303.9);
+  --chart-5: oklch(0.645 0.246 16.439);
+
+  --sidebar: oklch(0.205 0 0);
+  --sidebar-foreground: oklch(0.985 0 0);
+  --sidebar-primary: oklch(0.488 0.243 264.376);
+  --sidebar-primary-foreground: oklch(0.985 0 0);
+  --sidebar-accent: oklch(0.269 0 0);
+  --sidebar-accent-foreground: oklch(0.985 0 0);
+  --sidebar-border: oklch(1 0 0 / 10%);
+  --sidebar-ring: oklch(0.556 0 0);
+}
+
+@theme inline {
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-chart-1: var(--chart-1);
+  --color-chart-2: var(--chart-2);
+  --color-chart-3: var(--chart-3);
+  --color-chart-4: var(--chart-4);
+  --color-chart-5: var(--chart-5);
+  --color-sidebar: var(--sidebar);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-ring: var(--sidebar-ring);
+}
+
+/*
+ * Scope a few base resets to the app root only, so we never fight the rest of
+ * wp-admin. Everything the React app renders lives under #eventful_admin_app.
+ */
+#eventful_admin_app {
+  color: var(--foreground);
+}
+
+/*
+ * wp-admin's common.css colors headings dark (#1d2327 / #3c434a) with selectors
+ * like `#wpbody-content h3`, which beat the app's inherited foreground and make
+ * unclassed headings nearly invisible in dark mode (e.g. the "Import Domain"
+ * title). Re-assert the theme foreground here. Tailwind utilities are imported
+ * `!important`, so any heading that sets its own `text-*` class still wins.
+ */
+#eventful_admin_app h1,
+#eventful_admin_app h2,
+#eventful_admin_app h3,
+#eventful_admin_app h4,
+#eventful_admin_app h5,
+#eventful_admin_app h6 {
+  color: var(--foreground);
+}
+
+#eventful_admin_app *,
+#eventful_admin_app *::before,
+#eventful_admin_app *::after {
+  border-color: var(--border);
+}
+
+/* Offers table sticky action column hover (carried over from the old styles). */
+#eventful_admin_app .action_cell {
+  background-color: var(--card);
+}
+#eventful_admin_app .data_table_row:hover .action_cell {
+  background-color: var(--accent);
+}
+
+/*
+ * wp-admin embedding fixes. This stylesheet is bundled into the admin JS, which
+ * is only enqueued on the Eventful page, so these overrides are scoped
+ * to our screen only.
+ *
+ * 1) Let the app fill the wp-admin content area (kill the default chrome gaps).
+ * 2) Sticky header positioned relative to avoid layout shifts.
+ */
+#wpcontent {
+  padding-left: 0 !important;
+}
+
+#wpbody-content {
+  padding-bottom: 0 !important;
+}
+
+/*
+ * Hide the WP admin footer ("Thank you for creating with WordPress" + version)
+ * entirely on our screen, matching Darkify's own admin screen rather than
+ * showing default wp-admin chrome below a full-height app.
+ */
+#wpfooter {
+  display: none;
+}
+
+/*
+ * Full-height app column. The WP admin footer (#wpfooter) is pinned to the
+ * bottom of #wpwrap (its positioned ancestor) but is hidden above, so this is
+ * only about the app itself always filling at least one full viewport below
+ * the admin bar — short pages don't end abruptly partway down the screen, and
+ * taller pages grow past it naturally. The fill is the app's own background (a
+ * flex column whose body grows via flex-1), so there's no two-tone "empty" gap.
+ */
+#wpwrap {
+  position: relative;
+}
+
+#eventful_admin_app {
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  min-height: calc(100vh - 32px); /* viewport minus the 32px admin bar */
+}
+
+@media (max-width: 782px) {
+  /* The admin bar is 46px tall on small screens. */
+  #eventful_admin_app {
+    min-height: calc(100vh - 46px);
+  }
+}
+
+/*
+ * The WP admin menu is deliberately left untouched here — no `position:
+ * fixed`, no scroll override. That was tried (twice) to stop a tall menu
+ * from dragging the page along when scrolled, and both versions broke the
+ * menu's native hover flyouts: any ancestor whose overflow isn't `visible`
+ * on both axes clips a `.wp-submenu` flyout to its box, since the flyout
+ * renders via `position: absolute; left: 160px` (admin-menu.css) — outside
+ * the menu's own 160px width. There is no CSS-only way to make the menu both
+ * independently scrollable AND keep every submenu's hover flyout working;
+ * correct native hover behaviour matters more than the menu staying in
+ * place during a scroll, so this plugin no longer touches it at all.
+ */
+
+/*
+ * Seamless chrome below the app. The app itself can be taller than the
+ * viewport (a long settings tab), and the content column paints WP's own
+ * grey behind it. Recolor it to the app's background so any such area reads
+ * as part of the page instead of an empty two-tone band. (Dark mode does the
+ * same further down via `.dark`.) Safe to keep global: this stylesheet only
+ * loads on our admin screens.
+ */
+#wpcontent,
+#wpbody,
+#wpbody-content {
+  background-color: var(--background);
+}
+
+/*
+ * Sticky header. On desktop the wp-admin bar is position:fixed (32px tall), so
+ * the header must stick BELOW it — otherwise it scrolls up under the admin bar
+ * and disappears. On <=782px the admin bar is position:absolute (it scrolls
+ * away), so the header sticks to the very top.
+ */
+#eventful_admin_app .ep-app-header {
+  position: sticky;
+  top: 32px;
+  z-index: 30;
+  background-color: var(--card);
+  border-bottom: 1px solid var(--border);
+}
+
+/*
+ * The Settings page's own shell (Settings.jsx). Pinned to exactly the space
+ * below the wp-admin bar (32px) and the app header (`.ep-app-header`, 56px /
+ * `h-14`) — `overflow: hidden` so the PAGE itself never scrolls. FluentCart's
+ * settings screen works the same way: the sidebar and the wp-admin bar never
+ * move, only the content pane's own scroll region does (see the `overflow-y-
+ * auto` wrapper around the field list in Settings.jsx). A `position: sticky`
+ * sidebar riding along a scrolling page — the previous approach here, and
+ * still how Darkify's own rail works — is a different mechanism than this;
+ * this one locks the whole shell's height instead and lets each pane manage
+ * its own overflow.
+ */
+#eventful_admin_app .ep-settings-shell {
+  height: calc(100vh - 88px); /* 32 (admin bar) + 56 (app header) */
+  overflow: hidden;
+}
+
+@media screen and (max-width: 782px) {
+  #eventful_admin_app .ep-settings-shell {
+    /* The admin bar is no longer fixed here, so only the app header (which
+       itself sticks to top: 0 in this range — see `.ep-app-header` below)
+       needs to be cleared. */
+    height: calc(100vh - 56px);
+  }
+}
+
+/*
+ * The WordPress admin menu, given its own scroll independent of everything
+ * else — otherwise a menu taller than the viewport is simply unreachable on
+ * these screens, because `.ep-settings-shell` above locks the page height
+ * and the document never scrolls.
+ *
+ * Gated behind `body.ep-adminmenu-fixed`, which AdminMenuScrollFix.jsx adds
+ * only when the menu genuinely overflows on desktop: an install whose menu
+ * already fits needs none of this, and WP core pins it there itself.
+ *
+ * The catch, and why two earlier attempts at this broke the menu: every
+ * submenu flyout is `position: absolute; left: 160px` (admin-menu.css), so it
+ * paints OUTSIDE this 160px box, and the moment the box scrolls it clips them
+ * — hover flyouts vanish. `position: fixed` alone cannot rescue them either,
+ * because WP opens them with `top: -1px` relative to their own row, which as a
+ * fixed offset would pin every flyout to the top of the screen. So the same
+ * JS re-anchors each flyout to real viewport coordinates on hover; the rule
+ * here only supplies the containment it needs.
+ */
+@media screen and (min-width: 783px) {
+  body.ep-adminmenu-fixed #adminmenuback {
+    position: fixed !important;
+    top: 0;
+    bottom: 0;
+    height: auto !important;
+  }
+
+  body.ep-adminmenu-fixed #adminmenuwrap {
+    position: fixed !important;
+    top: 32px; /* below the fixed 32px admin bar */
+    bottom: 0;
+    height: auto !important;
+    overflow-x: hidden;
+    overflow-y: auto;
+    /* Its own scrollbar would sit right against the plugin rail; the menu
+       still scrolls by wheel, trackpad, keyboard and touch. */
+    scrollbar-width: none;
+    -ms-overflow-style: none;
+  }
+
+  body.ep-adminmenu-fixed #adminmenuwrap::-webkit-scrollbar {
+    width: 0;
+    height: 0;
+  }
+
+  /* A flyout re-anchored by the JS above is taken out of the scrolling box,
+     so it must outrank the app chrome it now paints over. */
+  body.ep-adminmenu-fixed #adminmenu .wp-submenu[data-ep-flyout] {
+    z-index: 10000;
+  }
+}
+
+/*
+ * The settings/help content pane scrolls on its own (that is what keeps the
+ * rail and toolbar fixed), but it should not paint a second scrollbar beside
+ * the window's own — on any setup with always-visible scrollbars that reads
+ * as a stray gutter down the side of the page. The pane still scrolls by
+ * wheel, trackpad, keyboard and touch; only the scrollbar chrome is hidden.
+ */
+#eventful_admin_app .ep-scroll-hidden {
+  scrollbar-width: none; /* Firefox */
+  -ms-overflow-style: none; /* legacy Edge */
+}
+
+#eventful_admin_app .ep-scroll-hidden::-webkit-scrollbar {
+  width: 0;
+  height: 0;
+}
+
+@media screen and (max-width: 782px) {
+  #eventful_admin_app .ep-app-header {
+    top: 0;
+  }
+}
+
+/* Smooth page content transitions */
+#eventful_admin_app main {
+  transition: opacity 0.15s ease-out;
+}
+
+/*
+ * react-select controls: WordPress core forms.css forces `min-height: 40px` on
+ * every admin <input>, which inflates the select control. Keep these compact
+ * (30px) by neutralising that on the react-select input and tightening padding.
+ */
+#eventful_admin_app .ep-rs__control {
+  min-height: 30px;
+}
+#eventful_admin_app .ep-rs__value-container {
+  padding-top: 0;
+  padding-bottom: 0;
+}
+#eventful_admin_app .ep-rs__input-container {
+  margin: 0;
+  padding: 0;
+}
+#eventful_admin_app .ep-rs__input-container input {
+  min-height: 0 !important;
+  height: auto;
+}
+
+/*
+ * Same WordPress forms.css `min-height: 40px` inflates every shadcn <Input>
+ * past the design system's h-9 (36px), leaving text inputs taller than the
+ * equally-sized <button>/<Select> controls next to them (e.g. the search box
+ * beside the date-range picker in the Offers/Domains filters). Let the
+ * component's own Tailwind height win so all controls line up at 36px.
+ */
+#eventful_admin_app [data-slot="input"] {
+  min-height: 0;
+}
+
+/*
+ * Theme-aware form controls. WordPress core forms.css sets a hard
+ * `background-color: #fff` and `color: #2c3338` on every admin input/textarea/
+ * select with `input[type=...]` specificity, which beats Tailwind's
+ * `bg-transparent`/`text-foreground` classes — so in dark mode the fields stay
+ * white. Re-assert the theme variables here, scoped to the app root (#id wins
+ * the specificity battle), so the controls follow light/dark like everything
+ * else. Native checkbox/radio are excluded (they have their own styling).
+ */
+#eventful_admin_app input:not([type="checkbox"]):not([type="radio"]):not([type="range"]):not([type="color"]):not([type="file"]),
+#eventful_admin_app textarea,
+#eventful_admin_app select {
+  background-color: transparent;
+  color: var(--foreground);
+  border-color: var(--input);
+}
+
+#eventful_admin_app input::placeholder,
+#eventful_admin_app textarea::placeholder {
+  color: var(--muted-foreground);
+  opacity: 1;
+}
+
+/* Native <select> dropdown options render with OS colors; keep them readable. */
+#eventful_admin_app select option {
+  background-color: var(--popover);
+  color: var(--popover-foreground);
+}
+
+/*
+ * wp-admin adds a global box-shadow "focus ring" to a:focus / button:focus
+ * (common.css). That ring — not `outline` — is what shows through, so Tailwind's
+ * `focus:outline-none` alone can't remove it. Neutralize it here, scoped to the
+ * app. shadcn's own focus-visible rings are !important and still win where the
+ * components intend to show them.
+ */
+#eventful_admin_app a:focus,
+#eventful_admin_app button:focus {
+  box-shadow: none;
+  outline: none;
+}
+
+/*
+ * The same ring, in the one place the rule above cannot reach. Radix renders
+ * menus and popovers through a portal into <body>, outside the app root, so
+ * they are not covered by the `#eventful_admin_app` scope. A menu item is
+ * focused as you hover it, and any item rendered `asChild` around a link is an
+ * <a> — so wp-admin's a:focus ring painted what looked like a border around
+ * whichever row the pointer was on. Matched on the data-slot attributes the
+ * menu primitives already carry, which outweigh the bare `a:focus` they are
+ * overriding. The hover background itself is untouched.
+ */
+[data-slot="dropdown-menu-item"]:focus,
+[data-slot="dropdown-menu-item"] a:focus,
+[data-slot="dropdown-menu-content"] a:focus,
+[data-slot="popover-content"] a:focus,
+[data-slot="popover-content"] button:focus {
+  box-shadow: none;
+  outline: none;
+}
+
+/*
+ * Dark mode chrome. The `.dark` class is set on <html>, but the surrounding
+ * wp-admin chrome (body, content column, footer) keeps WordPress's light
+ * background — which shows around and below the app (e.g. the strip beneath the
+ * admin footer). This stylesheet only loads on our screens, so it's safe to
+ * recolor that chrome to the app background while dark mode is active. Light
+ * mode and other admin pages are untouched.
+ */
+.dark body.wp-admin,
+.dark #wpwrap,
+.dark #wpcontent,
+.dark #wpbody,
+.dark #wpbody-content,
+.dark #wpfooter {
+  background-color: var(--background);
+}
+
+.dark #wpfooter {
+  border-top-color: var(--border);
+}
+
+.dark #wpfooter,
+.dark #wpfooter p,
+.dark #wpfooter #footer-thankyou,
+.dark #wpfooter #footer-upgrade {
+  color: var(--muted-foreground);
+}
+
+.dark #wpfooter a {
+  color: var(--primary);
+}
+
+/*
+ * Mobile nav sheet. Radix portals it to <body>, where it's position:fixed with
+ * inset-y-0 (top:0). The wp-admin bar (#wpadminbar) is fixed on top of that, so
+ * the first menu items hide behind it. Offset the sheet below the admin bar
+ * using WordPress's own heights (32px desktop, 46px at ≤782px). This selector
+ * is intentionally global (not scoped to the app root) because the sheet lives
+ * outside it; safe since this stylesheet only loads on our admin screen.
+ */
+.ep-mobile-nav {
+  margin-top: 32px !important;
+  bottom: auto !important;
+  height: calc(100% - 32px) !important;
+}
+
+@media screen and (max-width: 782px) {
+  .ep-mobile-nav {
+    margin-top: 46px !important;
+    height: calc(100% - 46px) !important;
+  }
+}
+
+/* ── Responsive table ─────────────────────────────────────────────────────── */
+@media screen and (max-width: 640px) {
+  #eventful_admin_app table th,
+  #eventful_admin_app table td {
+    padding-inline: 12px;
+    padding-block: 10px;
+  }
+}
+
+@keyframes ep-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+a.tooltip_btn_primary {
+  background-color: var(--primary);
+  color: var(--primary-foreground) !important;
+  padding: 6px 12px;
+  border-radius: 4px;
+  font-size: 12px;
+  font-weight: 500;
+  border: 2px solid var(--primary) !important;
+  display: inline-block;
+  margin-top: 8px;
+}
+/* react-colorful is unstyled by default: give the saturation, hue and alpha
+   panes the proportions the design shows, and square off the seams so the
+   three read as one stacked control. */
+.ep-colorpicker.react-colorful {
+  width: 100%;
+  height: auto;
+  gap: 10px;
+}
+.ep-colorpicker .react-colorful__saturation {
+  height: 150px;
+  border-radius: 6px;
+  border-bottom: none;
+}
+.ep-colorpicker .react-colorful__hue,
+.ep-colorpicker .react-colorful__alpha {
+  height: 12px;
+  border-radius: 999px;
+}
+.ep-colorpicker .react-colorful__pointer {
+  width: 16px;
+  height: 16px;
+  border-width: 2px;
+}
+
+/*
+ * The editor's Publishing card, pinned while the form scrolls past it.
+ *
+ * Preview and Update are the two things reached for from anywhere in a long
+ * form, and both live in that card. Previously only Preview stayed reachable,
+ * as a button floating over the bottom-right corner — which covered whatever
+ * was beneath it and sat apart from every other action.
+ *
+ * Only from 1024px up: that is where the editor's sidebar becomes a column
+ * beside the form (below it, the cards reflow into a row underneath, with
+ * nothing to stick to). The column also needs `self-stretch` — the editor grid
+ * is `items-start`, and a sticky card in a box its own height never moves. The
+ * offset clears the wp-admin bar (32px) and the app header (56px,
+ * `.ep-app-header`), plus the 16px the page is padded by.
+ */
+@media screen and (min-width: 1024px) {
+  #eventful_admin_app .ep-editor-sticky {
+    position: sticky;
+    top: 104px;
+    /* The card now holds everything the sidebar used to spread over several
+       panels, so on a short window it can be taller than the space it is
+       pinned in. Capped to that space — 120px = the 104px offset above plus
+       16px of breathing room at the bottom — with the rows inside it doing the
+       scrolling. */
+    max-height: calc(100vh - 120px);
+    display: flex;
+    flex-direction: column;
+  }
+
+  /*
+   * Only the rows scroll; Move to Trash, Reset and Update stay on the card's
+   * bottom edge. Scrolling the whole card instead took its own footer with it,
+   * so on a short window Update sat below the cut with nothing to suggest it
+   * was there — the card simply looked truncated.
+   *
+   * `min-height: 0` on the chain between the card and the scrolling rows: a
+   * flex item's floor is its content, so without it the rows refuse to shrink
+   * and overflow the cap rather than scrolling within it.
+   */
+  #eventful_admin_app .ep-editor-sticky > * {
+    display: flex;
+    flex-direction: column;
+    min-height: 0;
+  }
+
+  #eventful_admin_app .ep-editor-sticky-scroll {
+    overflow-y: auto;
+    min-height: 0;
+  }
+}
+
+/* Under 783px wp-admin's bar stops being fixed, so there is no 32px to clear —
+   the same adjustment `.ep-app-header` makes. Kept for completeness: the rule
+   above does not apply at this width today. */
+@media screen and (max-width: 782px) {
+  #eventful_admin_app .ep-editor-sticky {
+    top: 72px;
+  }
+}

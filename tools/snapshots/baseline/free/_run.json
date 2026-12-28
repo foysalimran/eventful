@@ -1,0 +1,115 @@
+{
+    "edition": "free",
+    "eventful": "3.0.0",
+    "tec": "6.18.5",
+    "mode": "tec",
+    "provider": "pending",
+    "wp": "7.1.5",
+    "php": "8.2.29",
+    "variants": 100,
+    "cases": 11,
+    "skipped": {
+        "list_layout__pre-theme_style_list-theme-one": [
+            "theme_style_list"
+        ],
+        "list_layout__pre-theme_style_list-theme-two": [
+            "theme_style_list"
+        ],
+        "list_layout__pre-theme_style_list-theme-three": [
+            "theme_style_list"
+        ],
+        "list_layout__pre-theme_style_list-theme-four": [
+            "theme_style_list"
+        ],
+        "list_layout__pre-theme_style_list-theme-five": [
+            "theme_style_list"
+        ],
+        "table_layout__eventful_table_border_style-none": [
+            "eventful_table_border_style"
+        ],
+        "table_layout__eventful_table_border_style-horizontal": [
+            "eventful_table_border_style"
+        ],
+        "table_layout__eventful_table_border_style-full_grid": [
+            "eventful_table_border_style"
+        ],
+        "table_layout__eventful_table_border_style-outer_only": [
+            "eventful_table_border_style"
+        ],
+        "table_layout__table_responsive_mode-scroll": [
+            "table_responsive_mode"
+        ],
+        "table_layout__table_responsive_mode-stack": [
+            "table_responsive_mode"
+        ],
+        "table_layout__pre-theme_style_table-theme-one": [
+            "theme_style_table"
+        ],
+        "table_layout__pre-theme_style_table-theme-two": [
+            "theme_style_table"
+        ],
+        "table_layout__pre-theme_style_table-theme-three": [
+            "theme_style_table"
+        ],
+        "table_layout__pre-theme_style_table-theme-four": [
+            "theme_style_table"
+        ],
+        "accordion__accordion_mode-first-open": [
+            "accordion_mode"
+        ],
+        "accordion__accordion_mode-all-open": [
+            "accordion_mode"
+        ],
+        "accordion__accordion_mode-all-folded": [
+            "accordion_mode"
+        ],
+        "accordion__pre-theme_style_accordion-theme-one": [
+            "theme_style_accordion"
+        ],
+        "accordion__pre-theme_style_accordion-theme-two": [
+            "theme_style_accordion"
+        ],
+        "accordion__pre-theme_style_accordion-theme-three": [
+            "theme_style_accordion"
+        ],
+        "accordion__pre-theme_style_accordion-theme-four": [
+            "theme_style_accordion"
+        ],
+        "calendar__calendar_default_view-month": [
+            "calendar_default_view"
+        ],
+        "calendar__calendar_default_view-week": [
+            "calendar_default_view"
+        ],
+        "calendar__calendar_default_view-agenda": [
+            "calendar_default_view"
+        ],
+        "calendar__pre-theme_style_calendar-theme-one": [
+            "theme_style_calendar"
+        ],
+        "calendar__pre-theme_style_calendar-theme-two": [
+            "theme_style_calendar"
+        ],
+        "calendar__pre-theme_style_calendar-theme-three": [
+            "theme_style_calendar"
+        ],
+        "timeline__horizontal-style_01": [
+            "horizontal_timeline_style"
+        ],
+        "timeline__horizontal-style_04": [
+            "horizontal_timeline_style"
+        ],
+        "timeline__horizontal-style_05": [
+            "horizontal_timeline_style"
+        ],
+        "query__date-specific-date": [
+            "eventful_filter_by_event_start_end_date"
+        ],
+        "query__date-specific-year": [
+            "eventful_filter_by_event_start_end_date"
+        ],
+        "query__date-specific-period": [
+            "eventful_filter_by_event_start_end_date"
+        ]
+    }
+}

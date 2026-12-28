@@ -1,0 +1,43 @@
+.eventful-load-more {
+  text-align: var(--pagination_alignment);
+  font-size: 14px;
+  button {
+  margin-top: 20px;
+  box-shadow: none;
+  border: none;
+  border-radius: 2px;
+  padding: 10px 18px;
+  background: var(--load_more_background);
+  color: var(--load_more_text_color);
+  border: 1.5px solid var(--load_more_border_color);
+  font-size: 14px;
+  text-transform: uppercase;
+  font-weight: 500;
+  transition: all 0.3s;
+  &:hover {
+    color: var(--load_more_text_hcolor);
+    border-color: var(--load_more_border_hcolor);
+    background-color: var(--load_more_active_background);
+  }
+}
+}
+.eventful__carousel_wrapper .swiper-button-next::after,
+.eventful__carousel_wrapper .swiper-button-prev::after,
+.eventful__filter_bar
+  .eventful__filter_by.eventful__bar.fl_button
+  input,
+.eventful-hide,
+.eventful__order_by.eventful__bar.fl-btn input,
+.eventful__order.eventful__bar.fl-btn input,
+.eventful__event_pagination .page-numbers.eventful-hide,
+.eventful__event_pagination a.eventful-hide,
+.eventful__event_pagination a.eventful_next.active,
+.eventful__event_pagination a.eventful_prev.active,
+.eventful__item .eventful__item__content .read-more,
+.ta-container .bx-wrapper .bx-loading {
+  display: none !important;
+}
+.eventful_py_0 {
+  padding-top: 0 !important;
+  padding-bottom: 0 !important;
+}
