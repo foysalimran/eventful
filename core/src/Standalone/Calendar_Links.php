@@ -17,8 +17,10 @@ if ( ! defined( 'ABSPATH' ) ) {
 final class Calendar_Links {
 
 	/**
-	 * Google Calendar template URL. Times are the event's wall-clock times
-	 * with its time zone passed as `ctz`.
+	 * Google Calendar template URL. Times are sent in UTC, so they are right
+	 * for every visitor; `ctz` only says which zone Google shows them in, and
+	 * Google knows zone names, not offsets such as `+06:00`. An all-day event
+	 * has dates without times, the end being the day after the last one.
 	 *
 	 * @param int $id Event ID.
 	 * @return string
@@ -28,28 +30,37 @@ final class Calendar_Links {
 		if ( ! $post ) {
 			return '';
 		}
-		$start   = (string) get_post_meta( $id, Ids::eventful( 'META_START' ), true );
-		$end     = (string) get_post_meta( $id, Ids::eventful( 'META_END' ), true );
-		$fmt     = static function ( $local ) {
-			return '' === $local ? '' : gmdate( 'Ymd\THis', strtotime( $local . ' UTC' ) );
-		};
-		$details = str_replace( array( "\r\n", "\n", "\r" ), '', (string) $post->post_content );
-		$params  = array(
+		$tz    = Event_Writer::timezone( (string) get_post_meta( $id, Ids::eventful( 'META_TIMEZONE' ), true ) );
+		$start = (string) get_post_meta( $id, Ids::eventful( 'META_START' ), true );
+		$end   = (string) get_post_meta( $id, Ids::eventful( 'META_END' ), true );
+		$dates = '/';
+		$zone  = '';
+		if ( '' !== $start ) {
+			$from = new \DateTimeImmutable( $start, $tz );
+			$to   = '' === $end ? $from : new \DateTimeImmutable( $end, $tz );
+			if ( Event_Writer::truthy( get_post_meta( $id, Ids::eventful( 'META_ALL_DAY' ), true ) ) ) {
+				$dates = $from->format( 'Ymd' ) . '/' . $to->modify( '+1 day' )->format( 'Ymd' );
+			} else {
+				$utc   = new \DateTimeZone( 'UTC' );
+				$dates = $from->setTimezone( $utc )->format( 'Ymd\THis\Z' ) . '/' . $to->setTimezone( $utc )->format( 'Ymd\THis\Z' );
+				$zone  = 'UTC' === $tz->getName() || false !== strpos( $tz->getName(), '/' ) ? $tz->getName() : '';
+			}
+		}
+		$params = array(
 			'action'   => 'TEMPLATE',
-			'dates'    => $fmt( $start ) . '/' . $fmt( '' === $end ? $start : $end ),
-			'text'     => rawurlencode( wp_strip_all_tags( get_the_title( $id ) ) ),
-			'details'  => urlencode( $details ), // phpcs:ignore WordPress.PHP.DiscouragedPHPFunctions -- Google expects form encoding here.
+			'dates'    => $dates,
+			'text'     => rawurlencode( self::plain( get_the_title( $id ) ) ),
+			'details'  => rawurlencode( self::description( $post ) ),
 			'location' => self::location( $id ),
 			'trp'      => 'false',
-			'ctz'      => Event_Writer::timezone( (string) get_post_meta( $id, Ids::eventful( 'META_TIMEZONE' ), true ) )->getName(),
+			'ctz'      => $zone,
 			'sprop'    => 'website:' . home_url(),
 		);
-		if ( '' === $params['location'] ) {
-			unset( $params['location'] );
-		}
 		$pairs = array();
 		foreach ( $params as $k => $v ) {
-			$pairs[] = $k . '=' . $v;
+			if ( '' !== $v ) {
+				$pairs[] = $k . '=' . $v;
+			}
 		}
 		return 'https://www.google.com/calendar/event?' . implode( '&', $pairs );
 	}
@@ -69,11 +80,11 @@ final class Calendar_Links {
 			array(
 				'path'     => rawurlencode( '/calendar/action/compose' ),
 				'rru'      => 'addevent',
-				'subject'  => rawurlencode( wp_strip_all_tags( get_the_title( $id ) ) ),
+				'subject'  => rawurlencode( self::plain( get_the_title( $id ) ) ),
 				'startdt'  => rawurlencode( gmdate( 'Y-m-d\TH:i:s\Z', strtotime( $start . ' UTC' ) ) ),
 				'enddt'    => rawurlencode( gmdate( 'Y-m-d\TH:i:s\Z', strtotime( ( '' === $end ? $start : $end ) . ' UTC' ) ) ),
 				'allday'   => Event_Writer::truthy( get_post_meta( $id, Ids::eventful( 'META_ALL_DAY' ), true ) ) ? 'true' : 'false',
-				'body'     => rawurlencode( wp_trim_words( wp_strip_all_tags( (string) get_post_field( 'post_content', $id ) ), 50 ) ),
+				'body'     => rawurlencode( wp_trim_words( self::description( get_post( $id ) ), 50, '…' ) ),
 				'location' => self::location( $id ),
 			),
 			$base
@@ -91,6 +102,32 @@ final class Calendar_Links {
 	}
 
 	/**
+	 * Plain text from a display string (tags stripped, entities decoded).
+	 *
+	 * @param string $s Display text.
+	 * @return string
+	 */
+	private static function plain( $s ) {
+		return html_entity_decode( wp_strip_all_tags( (string) $s ), ENT_QUOTES | ENT_HTML5, 'UTF-8' );
+	}
+
+	/**
+	 * The event's text on one line, at most 1000 characters: a link holds only
+	 * so much, and esc_url() drops line breaks. Empty for a password-protected
+	 * event, as in the iCal feed.
+	 *
+	 * @param \WP_Post|null $post Event.
+	 * @return string
+	 */
+	private static function description( $post ) {
+		if ( ! $post || '' !== (string) $post->post_password ) {
+			return '';
+		}
+		$text = trim( (string) preg_replace( '/\s+/u', ' ', self::plain( strip_shortcodes( (string) $post->post_content ) ) ) );
+		return mb_strlen( $text ) > 1000 ? rtrim( mb_substr( $text, 0, 999 ) ) . '…' : $text;
+	}
+
+	/**
 	 * Location string: venue name and address parts, URL-encoded and joined
 	 * with ", ".
 	 *
@@ -104,7 +141,7 @@ final class Calendar_Links {
 		}
 		$parts = array_filter(
 			array(
-				get_the_title( $vid ),
+				self::plain( get_the_title( $vid ) ),
 				(string) get_post_meta( $vid, Ids::eventful( 'VENUE_ADDRESS' ), true ),
 				(string) get_post_meta( $vid, Ids::eventful( 'VENUE_CITY' ), true ),
 				(string) get_post_meta( $vid, Ids::eventful( 'VENUE_STATE_PROVINCE' ), true ),

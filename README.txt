@@ -5,7 +5,7 @@ Tags: event calendar, events calendar, events, event slider, the events calendar
 Requires at least: 5.7
 Tested up to: 7.2
 Requires PHP: 7.4
-Stable tag: 3.1.1
+Stable tag: 3.1.2
 License: GPLv2 or later
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
 
@@ -230,6 +230,12 @@ You can get support through the [WordPress.org support forum](https://wordpress.
 
 
 == Changelog ==
+= 3.1.2 - 29 December 2026 =
+* Fixed: The "Google Calendar" link of an event could open it at the wrong time, for example 6 hours early, when the event's time zone is a UTC offset such as UTC+0 or UTC+6. The link now sends the exact time.
+* Fixed: All-day events open in Google Calendar as all-day events.
+* Fixed: The Google and Outlook links of a password-protected event contained its description. They now leave it out, as the iCal feed does.
+* Improved: The Google link sends the title and description as plain text, without block editor code.
+
 = 3.1.1 - 29 December 2026 =
 * Fixed: On a site with the Trash switched off (EMPTY_TRASH_DAYS set to 0 in wp-config.php), WordPress deletes instead of trashing. The AI tool for the Trash deleted the items for good and still said they were in the Trash. It now refuses and changes nothing.
 * Fixed: On such a site, the event, venue, organizer and layout screens offered "Move to Trash" and said you could restore the item. They now offer "Delete permanently" and ask first.
