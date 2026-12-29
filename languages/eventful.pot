@@ -8390,7 +8390,7 @@ msgid "Connect AI apps to Eventful"
 msgstr ""
 
 #: src/Admin/assets/app/eventful-admin-app.js
-msgid "AI apps such as Claude, ChatGPT and Cursor can read and manage your events, venues, organizers and views through MCP (Model Context Protocol). They sign in as a WordPress user and can do only what that user may do."
+msgid "AI apps such as Claude and Cursor can read and manage your events, venues, organizers and views through MCP (Model Context Protocol). They sign in as a WordPress user and can do only what that user may do."
 msgstr ""
 
 #: src/Admin/assets/app/eventful-admin-app.js

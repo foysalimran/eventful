@@ -19,19 +19,19 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-if ( ! function_exists( 'eventful_core_register_0_2_0' ) ) {
+if ( ! function_exists( 'eventful_core_register_0_2_1' ) ) {
 	if ( ! class_exists( 'EventfulCore_Versions', false ) ) {
 		require_once __DIR__ . '/versions.php';
 	}
 
 	/**
-	 * Register this copy (0.2.0) with the shared version registry.
+	 * Register this copy (0.2.1) with the shared version registry.
 	 *
 	 * @return void
 	 */
-	function eventful_core_register_0_2_0() {
-		EventfulCore_Versions::register( '0.2.0', __DIR__ . '/load.php' );
+	function eventful_core_register_0_2_1() {
+		EventfulCore_Versions::register( '0.2.1', __DIR__ . '/load.php' );
 	}
 
-	eventful_core_register_0_2_0();
+	eventful_core_register_0_2_1();
 }
