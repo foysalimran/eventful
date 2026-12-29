@@ -143,6 +143,9 @@ class Assets
             'nonce'     => \wp_create_nonce('wp_rest'),
             'ajaxUrl'   => \admin_url('admin-ajax.php'),
             'adminUrl'  => \admin_url(),
+            // With the trash switched off WordPress deletes at once, so the
+            // layout screens offer "Delete permanently" instead of the trash.
+            'trashOff'  => ! EMPTY_TRASH_DAYS,
             'dirUrl'    => EVENTFUL_DIR_URL,
             'version'   => EVENTFUL_VERSION,
             'pageSlug'  => self::PAGE_SLUG,

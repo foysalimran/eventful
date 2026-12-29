@@ -332,6 +332,19 @@ final class Records_Rest {
 	}
 
 	/**
+	 * Whether an event is the first date of a recurring event.
+	 *
+	 * @param int   $id      Event.
+	 * @param array $details Its details; whatever keeps the dates together
+	 *                       (Eventful Pro) adds `recurrence_info`.
+	 * @return bool
+	 */
+	private static function is_first_date( $id, array $details ) {
+		$info = isset( $details['recurrence_info'] ) ? (array) $details['recurrence_info'] : array();
+		return ! empty( $info['in_series'] ) && (int) ( $info['root'] ?? 0 ) === (int) $id;
+	}
+
+	/**
 	 * One event row.
 	 *
 	 * @param \WP_Post $p Event.
@@ -359,6 +372,8 @@ final class Records_Rest {
 			'view_url'     => 'publish' === $p->post_status ? get_permalink( $p ) : get_preview_post_link( $p ),
 			'content_url'  => (string) get_edit_post_link( $p->ID, 'raw' ),
 			'badges'       => array(),
+			// The first date of a recurring event: deleting it deletes the others.
+			'first_date'   => self::is_first_date( $p->ID, $d ),
 		);
 		/**
 		 * An event's row in the Events list. Eventful Pro adds `badges`
@@ -616,6 +631,17 @@ final class Records_Rest {
 	}
 
 	/**
+	 * Refuses a move to the trash while the trash is switched off
+	 * (EMPTY_TRASH_DAYS 0): wp_trash_post() would delete for good. Same status
+	 * as WordPress's own REST API.
+	 *
+	 * @return \WP_Error
+	 */
+	private static function trash_off() {
+		return new \WP_Error( 'eventful_trash_off', __( 'The trash is switched off on this site, so nothing was moved. Reload the page to delete permanently instead.', 'eventful' ), array( 'status' => 501 ) );
+	}
+
+	/**
 	 * DELETE: trash, or delete for good.
 	 *
 	 * @param string $kind  Kind.
@@ -624,6 +650,9 @@ final class Records_Rest {
 	 * @return array|\WP_Error
 	 */
 	public static function delete( $kind, $id, $force ) {
+		if ( ! EMPTY_TRASH_DAYS && ! $force && 'trash' !== get_post_status( $id ) ) {
+			return self::trash_off();
+		}
 		$done = $force || 'trash' === get_post_status( $id ) ? wp_delete_post( $id, true ) : wp_trash_post( $id );
 		return $done ? array( 'deleted' => $force, 'id' => $id ) : new \WP_Error( 'eventful_delete_failed', __( 'It could not be deleted.', 'eventful' ), array( 'status' => 500 ) );
 	}
@@ -639,6 +668,9 @@ final class Records_Rest {
 		$action = sanitize_key( (string) $r->get_param( 'action' ) );
 		if ( ! in_array( $action, self::BULK, true ) ) {
 			return new \WP_Error( 'eventful_bad_action', __( 'Unknown action.', 'eventful' ), array( 'status' => 400 ) );
+		}
+		if ( 'trash' === $action && ! EMPTY_TRASH_DAYS ) {
+			return self::trash_off();
 		}
 		$done = 0;
 		foreach ( array_map( 'absint', (array) $r->get_param( 'ids' ) ) as $id ) {

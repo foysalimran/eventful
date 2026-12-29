@@ -1,14 +1,15 @@
 <?php
 /**
- * Eventful MCP trash-items on a site with the trash switched off
- * (EMPTY_TRASH_DAYS 0). There wp_trash_post() deletes for good, so the tool
- * must refuse, dry run included, and change nothing.
+ * Eventful on a site with the trash switched off (EMPTY_TRASH_DAYS 0). There
+ * wp_trash_post() deletes for good, so the MCP tool trash-items must refuse,
+ * dry run included, and the admin's REST routes must refuse a move to the
+ * trash and still delete when asked to delete.
  *
  * Run by mcp-write.sh inside the isolated evfsnap_ install (throwaway data),
  * with EMPTY_TRASH_DAYS defined as 0 before WordPress loads.
  */
 require dirname( __DIR__ ) . '/snapshots/lib.php';
-evfsnap_require_isolated( 'mcp-trash-off.php' );
+evfsnap_require_isolated( 'trash-off.php' );
 
 use ThemeAtelier\EventfulCore\Mcp\Helper;
 
@@ -53,7 +54,44 @@ foreach ( $all as $label => $input ) {
 foreach ( $items as $item ) {
 	clean_post_cache( $item['id'] );
 	$ok( "trash off: the {$item['type']} is still there", $item['id'] && in_array( get_post_status( $item['id'] ), array( 'publish', 'draft' ), true ), var_export( get_post_status( $item['id'] ), true ) );
-	wp_delete_post( $item['id'], true );
+}
+
+// The admin's own routes: layouts in both modes, the calendar's in Standalone.
+$rest = static function ( $method, $route, array $params = array() ) {
+	$req = new WP_REST_Request( $method, $route );
+	foreach ( $params as $k => $v ) {
+		$req->set_param( $k, $v );
+	}
+	return rest_do_request( $req )->get_status();
+};
+$tec  = 'tec' === getenv( 'EVF_MODE' );
+$ns   = 'pro' === getenv( 'EVF_EDITION' ) ? '/eventful-pro/v1' : '/eventful/v1';
+$base = array(
+	'event'     => '/eventful/v1/admin/events',
+	'venue'     => '/eventful/v1/admin/venues',
+	'organizer' => '/eventful/v1/admin/organizers',
+	'view'      => $ns . '/posts/layout',
+);
+foreach ( $items as $item ) {
+	$type = $item['type'];
+	$id   = $item['id'];
+	if ( $tec && 'view' !== $type ) {
+		wp_delete_post( $id, true );
+		continue;
+	}
+	$there = static function () use ( $id ) {
+		clean_post_cache( $id );
+		return in_array( get_post_status( $id ), array( 'publish', 'draft' ), true );
+	};
+	$code  = $rest( 'DELETE', "{$base[ $type ]}/$id" );
+	$ok( "trash off: the admin's move to the trash is refused, the $type stays", 501 === $code && $there(), (string) $code );
+	$code = $rest( 'POST', "{$base[ $type ]}/bulk", array( 'action' => 'trash', 'ids' => array( $id ) ) );
+	$ok( "trash off: the bulk move to the trash is refused, the $type stays", 501 === $code && $there(), (string) $code );
+	$code = 'venue' === $type
+		? $rest( 'POST', "{$base[ $type ]}/bulk", array( 'action' => 'delete', 'ids' => array( $id ) ) )
+		: $rest( 'DELETE', "{$base[ $type ]}/$id", array( 'force' => '1' ) );
+	clean_post_cache( $id );
+	$ok( "trash off: \"Delete permanently\" deletes the $type", 200 === $code && ! get_post( $id ), (string) $code );
 }
 
 echo $fail ? "FAILED: $fail\n" : "all ok\n";

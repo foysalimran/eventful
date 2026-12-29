@@ -6,7 +6,7 @@ msgstr ""
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2026-12-28 08:00+0000\n"
+"POT-Creation-Date: 2026-12-29 12:33+0000\n"
 "X-Poedit-Basepath: ..\n"
 "X-Poedit-KeywordsList: __;_e;_ex:1,2c;_n:1,2;_n_noop:1,2;_nx:1,2,4c;_nx_noop:1,2,3c;_x:1,2c;esc_attr__;esc_attr_e;esc_attr_x:1,2c;esc_html__;esc_html_e;esc_html_x:1,2c\n"
 "X-Poedit-SearchPath-0: .\n"
@@ -511,7 +511,7 @@ msgstr ""
 msgid "Event not found."
 msgstr ""
 
-#: core/src/Standalone/Rest.php:438, src/Admin/Rest/LayoutsRest.php:282, src/Admin/Rest/LayoutsRest.php:342, src/Admin/Rest/LayoutsRest.php:382, src/Admin/Rest/LayoutsRest.php:409, src/Admin/Rest/LayoutsRest.php:457, src/Admin/Rest/LayoutsRest.php:554, src/Admin/Rest/LayoutsRest.php:605, src/Admin/Views/ViewStore.php:177, src/Admin/Views/ViewStore.php:253, core/src/Standalone/Admin/Rest/Records_Rest.php:829
+#: core/src/Standalone/Rest.php:438, src/Admin/Rest/LayoutsRest.php:282, src/Admin/Rest/LayoutsRest.php:342, src/Admin/Rest/LayoutsRest.php:394, src/Admin/Rest/LayoutsRest.php:425, src/Admin/Rest/LayoutsRest.php:473, src/Admin/Rest/LayoutsRest.php:573, src/Admin/Rest/LayoutsRest.php:624, src/Admin/Views/ViewStore.php:177, src/Admin/Views/ViewStore.php:253, core/src/Standalone/Admin/Rest/Records_Rest.php:861
 msgid "Not found."
 msgstr ""
 
@@ -1289,11 +1289,15 @@ msgstr ""
 msgid "Set custom size"
 msgstr ""
 
-#: src/Admin/Rest/LayoutsRest.php:135, src/Admin/Rest/LayoutsRest.php:151, src/Admin/Rest/LayoutsRest.php:317, src/Admin/Rest/LayoutsRest.php:484
+#: src/Admin/Rest/LayoutsRest.php:135, src/Admin/Rest/LayoutsRest.php:151, src/Admin/Rest/LayoutsRest.php:317, src/Admin/Rest/LayoutsRest.php:500
 msgid "Unknown type."
 msgstr ""
 
-#: src/Admin/Rest/LayoutsRest.php:493, core/src/Standalone/Admin/Rest/Mode_Rest.php:365, core/src/Standalone/Admin/Rest/Records_Rest.php:641
+#: src/Admin/Rest/LayoutsRest.php:378, core/src/Standalone/Admin/Rest/Records_Rest.php:641
+msgid "The trash is switched off on this site, so nothing was moved. Reload the page to delete permanently instead."
+msgstr ""
+
+#: src/Admin/Rest/LayoutsRest.php:509, core/src/Standalone/Admin/Rest/Mode_Rest.php:365, core/src/Standalone/Admin/Rest/Records_Rest.php:670
 msgid "Unknown action."
 msgstr ""
 
@@ -1733,19 +1737,19 @@ msgstr ""
 msgid "Event status"
 msgstr ""
 
-#: core/src/Standalone/Admin/Editor.php:176, core/src/Standalone/Admin/Spa.php:307
+#: core/src/Standalone/Admin/Editor.php:176, core/src/Standalone/Admin/Spa.php:310
 #: src/Admin/assets/app/eventful-admin-app.js
 #: core/assets/admin/event-panel.js
 msgid "Scheduled"
 msgstr ""
 
-#: core/src/Standalone/Admin/Editor.php:177, core/src/Standalone/Admin/Spa.php:309, core/src/Standalone/Frontend/Format.php:77
+#: core/src/Standalone/Admin/Editor.php:177, core/src/Standalone/Admin/Spa.php:312, core/src/Standalone/Frontend/Format.php:77
 #: src/Admin/assets/app/eventful-admin-app.js
 #: core/assets/admin/event-panel.js
 msgid "Canceled"
 msgstr ""
 
-#: core/src/Standalone/Admin/Editor.php:178, core/src/Standalone/Admin/Spa.php:308, core/src/Standalone/Frontend/Format.php:80
+#: core/src/Standalone/Admin/Editor.php:178, core/src/Standalone/Admin/Spa.php:311, core/src/Standalone/Frontend/Format.php:80
 #: src/Admin/assets/app/eventful-admin-app.js
 #: core/assets/admin/event-panel.js
 msgid "Postponed"
@@ -5941,29 +5945,29 @@ msgstr ""
 msgid "Nothing was changed: the confirmation did not match."
 msgstr ""
 
-#: core/src/Standalone/Admin/Rest/Records_Rest.php:459, core/src/Standalone/Admin/Rest/Records_Rest.php:511
+#: core/src/Standalone/Admin/Rest/Records_Rest.php:474, core/src/Standalone/Admin/Rest/Records_Rest.php:526
 #: src/Admin/assets/app/eventful-admin-app.js
 msgid "Enter a title."
 msgstr ""
 
-#: core/src/Standalone/Admin/Rest/Records_Rest.php:628, core/src/Standalone/Admin/Rest/Records_Rest.php:859
+#: core/src/Standalone/Admin/Rest/Records_Rest.php:657, core/src/Standalone/Admin/Rest/Records_Rest.php:891
 msgid "It could not be deleted."
 msgstr ""
 
-#: core/src/Standalone/Admin/Rest/Records_Rest.php:751
+#: core/src/Standalone/Admin/Rest/Records_Rest.php:783
 msgid "Manual offsets"
 msgstr ""
 
-#: core/src/Standalone/Admin/Rest/Records_Rest.php:823
+#: core/src/Standalone/Admin/Rest/Records_Rest.php:855
 msgid "A category cannot be its own parent."
 msgstr ""
 
-#: core/src/Standalone/Admin/Rest/Records_Rest.php:837
+#: core/src/Standalone/Admin/Rest/Records_Rest.php:869
 #: src/Admin/assets/app/eventful-admin-app.js
 msgid "Enter a name."
 msgstr ""
 
-#: core/src/Standalone/Admin/Rest/Records_Rest.php:888
+#: core/src/Standalone/Admin/Rest/Records_Rest.php:920
 msgid "Event details (Eventful)."
 msgstr ""
 
@@ -7191,7 +7195,15 @@ msgid "Could not save this layout"
 msgstr ""
 
 #: src/Admin/assets/app/eventful-admin-app.js
+msgid "Layout deleted."
+msgstr ""
+
+#: src/Admin/assets/app/eventful-admin-app.js
 msgid "Layout moved to trash."
+msgstr ""
+
+#: src/Admin/assets/app/eventful-admin-app.js
+msgid "Could not delete this layout"
 msgstr ""
 
 #: src/Admin/assets/app/eventful-admin-app.js
@@ -7271,6 +7283,10 @@ msgid "To display this layout anywhere, paste this into a post, page, widget or 
 msgstr ""
 
 #: src/Admin/assets/app/eventful-admin-app.js
+msgid "Delete permanently"
+msgstr ""
+
+#: src/Admin/assets/app/eventful-admin-app.js
 msgid "Move to Trash"
 msgstr ""
 
@@ -7291,11 +7307,19 @@ msgid "Update"
 msgstr ""
 
 #: src/Admin/assets/app/eventful-admin-app.js
+msgid "Delete permanently?"
+msgstr ""
+
+#: src/Admin/assets/app/eventful-admin-app.js
 msgid "Move this layout to the trash?"
 msgstr ""
 
 #: src/Admin/assets/app/eventful-admin-app.js
 msgid "Move to trash"
+msgstr ""
+
+#: src/Admin/assets/app/eventful-admin-app.js
+msgid "Any page using its shortcode will stop showing events. This cannot be undone."
 msgstr ""
 
 #: src/Admin/assets/app/eventful-admin-app.js
@@ -7312,10 +7336,6 @@ msgstr ""
 
 #: src/Admin/assets/app/eventful-admin-app.js
 msgid "Restore"
-msgstr ""
-
-#: src/Admin/assets/app/eventful-admin-app.js
-msgid "Delete permanently"
 msgstr ""
 
 #: src/Admin/assets/app/eventful-admin-app.js
@@ -7447,10 +7467,6 @@ msgstr ""
 
 #: src/Admin/assets/app/eventful-admin-app.js
 msgid "This adds a set of ready-made example layouts, published and ready to preview. Your existing layouts are not changed, and the examples can be deleted like any other layout."
-msgstr ""
-
-#: src/Admin/assets/app/eventful-admin-app.js
-msgid "Delete permanently?"
 msgstr ""
 
 #. translators: %d: number of layouts being deleted.
@@ -7853,6 +7869,10 @@ msgid "The event was not saved"
 msgstr ""
 
 #: src/Admin/assets/app/eventful-admin-app.js
+msgid "Event deleted."
+msgstr ""
+
+#: src/Admin/assets/app/eventful-admin-app.js
 msgid "Event moved to the trash."
 msgstr ""
 
@@ -8149,13 +8169,6 @@ msgstr ""
 #: src/Admin/assets/app/eventful-admin-app.js
 msgid "Edit details"
 msgstr ""
-
-#. translators: %d: number of events.
-#: src/Admin/assets/app/eventful-admin-app.js
-msgid "%d event will be deleted for good, with its details. This cannot be undone."
-msgid_plural "%d events will be deleted for good, with their details. This cannot be undone."
-msgstr[0] ""
-msgstr[1] ""
 
 #: src/Admin/assets/app/eventful-admin-app.js
 msgid "Add Venue"
@@ -8617,6 +8630,17 @@ msgstr ""
 
 #: src/Admin/assets/app/eventful-admin-app.js
 msgid "The category is removed from its events. The events themselves are kept; its sub-categories move up one level."
+msgstr ""
+
+#. translators: %d: number of events.
+#: src/Admin/assets/app/eventful-admin-app.js
+msgid "%d event will be deleted for good, with its details. This cannot be undone."
+msgid_plural "%d events will be deleted for good, with their details. This cannot be undone."
+msgstr[0] ""
+msgstr[1] ""
+
+#: src/Admin/assets/app/eventful-admin-app.js
+msgid "Deleting the first date of a recurring event deletes its other dates too."
 msgstr ""
 
 #: src/Admin/assets/app/eventful-admin-app.js

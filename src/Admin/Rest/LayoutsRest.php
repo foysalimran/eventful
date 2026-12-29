@@ -367,6 +367,18 @@ class LayoutsRest extends AbstractRestController
     }
 
     /**
+     * Refuses a move to the trash while the trash is switched off
+     * (EMPTY_TRASH_DAYS 0): wp_trash_post() would delete for good. Same status
+     * as WordPress's own REST API.
+     *
+     * @return WP_REST_Response
+     */
+    private function trash_off(): WP_REST_Response
+    {
+        return new WP_REST_Response(['message' => \__('The trash is switched off on this site, so nothing was moved. Reload the page to delete permanently instead.', 'eventful')], 501);
+    }
+
+    /**
      * DELETE /posts/{type}/{id} — trash, or delete permanently with ?force=1.
      *
      * @param WP_REST_Request $request The request.
@@ -387,6 +399,10 @@ class LayoutsRest extends AbstractRestController
         if ($force || 'trash' === $post->post_status) {
             \wp_delete_post($id, true);
             return \rest_ensure_response(['deleted' => true, 'id' => $id]);
+        }
+
+        if (! EMPTY_TRASH_DAYS) {
+            return $this->trash_off();
         }
 
         \wp_trash_post($id);
@@ -491,6 +507,9 @@ class LayoutsRest extends AbstractRestController
 
         if (! \in_array($action, $allowed, true)) {
             return new WP_REST_Response(['message' => \__('Unknown action.', 'eventful')], 400);
+        }
+        if ('trash' === $action && ! EMPTY_TRASH_DAYS) {
+            return $this->trash_off();
         }
 
         $done = 0;

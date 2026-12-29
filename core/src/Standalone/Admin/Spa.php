@@ -297,6 +297,9 @@ final class Spa {
 			'canVenues'   => $standalone && self::can( 'venue' ),
 			'canOrgs'     => $standalone && self::can( 'organizer' ),
 			'calendarUrl' => $standalone ? Events::archive_url() : '',
+			// With the trash switched off WordPress deletes at once, so the
+			// screens offer "Delete permanently" instead of the trash.
+			'trashOff'    => ! EMPTY_TRASH_DAYS,
 			'adminUrl'    => admin_url(),
 			'postNewUrl'  => admin_url( 'post-new.php?post_type=' . Ids::eventful( 'EVENT' ) ),
 			'dateFormat'  => (string) get_option( 'date_format' ),

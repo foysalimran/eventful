@@ -187,6 +187,9 @@ evft_ok( 'two rules: Mondays and two Thursdays', array( '2030-09-02', '2030-09-0
 $post( "/admin/events/{$w[2]}", array( 'title' => 'Two rules, new room', 'details' => array( 'recurrence_scope' => 'upcoming' ) ) );
 evft_ok( 'two rules: a split keeps the same dates', $was === $days( array_merge( array( $w[0] ), Recurrence::occurrences( $w[0] ), array( $w[2] ), Recurrence::occurrences( $w[2] ) ) ), wp_json_encode( $days( Recurrence::occurrences( $w[2] ) ) ) );
 
+// The Events list marks the first date: deleting it deletes the others.
+evft_ok( 'list rows: first_date only on the first date', true === $row->invoke( null, get_post( $d4 ) )['first_date'] && false === $row->invoke( null, get_post( Recurrence::occurrences( $d4 )[0] ) )['first_date'] );
+
 // Trash, restore, delete.
 wp_trash_post( $d4 );
 evft_ok( 'trashing the first event trashes its dates', 'trash' === get_post_status( $dd[3] ) );
@@ -196,6 +199,13 @@ $one = Recurrence::occurrences( $d4 )[1];
 wp_trash_post( $one );
 evft_ok( 'trashing one date takes it out of the series', ! Recurrence::is_occurrence( $one ) && 3 === count( Recurrence::occurrences( $d4 ) ) && 1 === count( Recurrence::rules( $d4 )['exclusions'] ) );
 wp_delete_post( $one, true );
+$gone = Recurrence::occurrences( $d4 )[0];
+$day  = substr( (string) get_post_meta( $gone, Ids::eventful( 'META_START' ), true ), 0, 10 );
+wp_delete_post( $gone, true ); // Without the trash, as when it is switched off.
+Series_Sync::update_all( $d4 );
+evft_ok( 'deleting one date without the trash: it does not come back', ! get_post( $gone ) && 2 === count( Recurrence::occurrences( $d4 ) ) && ! array_filter( Recurrence::occurrences( $d4 ), static function ( $o ) use ( $day ) {
+	return substr( (string) get_post_meta( $o, Ids::eventful( 'META_START' ), true ), 0, 10 ) === $day;
+} ) );
 $left = Recurrence::occurrences( $d4 );
 wp_delete_post( $d4, true );
 evft_ok( 'deleting the first event deletes its dates', ! array_filter( array_map( 'get_post', $left ) ) );

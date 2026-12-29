@@ -5,7 +5,7 @@ Tags: event calendar, events calendar, events, event slider, the events calendar
 Requires at least: 5.7
 Tested up to: 7.2
 Requires PHP: 7.4
-Stable tag: 3.1.0
+Stable tag: 3.1.1
 License: GPLv2 or later
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
 
@@ -230,9 +230,14 @@ You can get support through the [WordPress.org support forum](https://wordpress.
 
 
 == Changelog ==
+= 3.1.1 - 29 December 2026 =
+* Fixed: On a site with the Trash switched off (EMPTY_TRASH_DAYS set to 0 in wp-config.php), WordPress deletes instead of trashing. The AI tool for the Trash deleted the items for good and still said they were in the Trash. It now refuses and changes nothing.
+* Fixed: On such a site, the event, venue, organizer and layout screens offered "Move to Trash" and said you could restore the item. They now offer "Delete permanently" and ask first.
+* Changed: Settings → AI & MCP no longer names ChatGPT, because Eventful has no setup for it.
+
 = 3.1.0 - 28 December 2026 =
 * Added: Manage your events from AI apps such as Claude and Cursor through MCP (Model Context Protocol). Needs WordPress 6.9 or later and the free MCP Adapter plugin; the app signs in with an Application Password and can only do what that user can do in the admin. Eventful's MCP server is at /wp-json/eventful/mcp.
-* Added: 12 read tools (site overview, events, venues, organizers, categories and tags, views and their fields, settings, diagnostics, and an event audit for missing venues, images, end dates or categories) and 8 write tools (create and edit events, venues, organizers, categories, tags and views, duplicate views, bulk-edit events, move items to the Trash). New events are saved as drafts unless a status is given. Bulk changes and Trash run as a dry run first and take up to 100 items; nothing is deleted permanently.
+* Added: 12 read tools (site overview, events, venues, organizers, categories and tags, views and their fields, settings, diagnostics, and an event audit for missing venues, images, categories or descriptions, and events that end before they start) and 8 write tools (create and edit events, venues, organizers, categories, tags and views, duplicate views, bulk-edit events, move items to the Trash). New events are saved as drafts unless a status is given. Bulk changes and Trash run as a dry run first and take up to 100 items; nothing is deleted permanently.
 * Added: Three ready-made MCP prompts: turn a pasted list into events, build a view and get its shortcode, and a calendar health check.
 * Added: Settings → AI & MCP: an on/off switch, what your site still needs (with a button to activate the MCP Adapter), the server address, copy-paste setup for Claude Code, Claude Desktop, Cursor and other apps, and the list of tools.
 * Fixed: A view restored from the Trash always came back as a draft. It now gets back the status it had before (published, private, pending, draft or scheduled).

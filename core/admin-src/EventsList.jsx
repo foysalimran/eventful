@@ -33,7 +33,7 @@ import { useToast } from "@/hooks/use-toast";
 import { cn } from "@/lib/utils";
 import { __, _n, sprintf } from "@/lib/i18n";
 
-import { api, cal, qs, useLoad, useLookups } from "./lib";
+import { api, cal, deleteEventsText, qs, useLoad, useLookups } from "./lib";
 import { eventsListActions } from "./extensions";
 import { Empty, ListSkeleton, NativeSelect, Page, PageHeader, Pager, SearchBox, Tabs, useDebounced } from "./parts";
 
@@ -154,7 +154,7 @@ export default function EventsList() {
             ["delete", __("Delete permanently", "eventful")],
           ]
         : [
-            ["trash", __("Move to Trash", "eventful")],
+            cal.trashOff ? ["delete", __("Delete permanently", "eventful")] : ["trash", __("Move to Trash", "eventful")],
             ["publish", __("Publish", "eventful")],
             ["draft", __("Set to draft", "eventful")],
           ],
@@ -434,8 +434,11 @@ export default function EventsList() {
                                 <DropdownMenuItem onClick={() => duplicate(item.id)}>
                                   <CopyPlus /> {__("Duplicate", "eventful")}
                                 </DropdownMenuItem>
-                                <DropdownMenuItem variant="destructive" onClick={() => bulk("trash", [item.id], true)}>
-                                  <Trash2 /> {__("Move to Trash", "eventful")}
+                                <DropdownMenuItem
+                                  variant="destructive"
+                                  onClick={() => (cal.trashOff ? setConfirm({ ids: [item.id] }) : bulk("trash", [item.id], true))}
+                                >
+                                  <Trash2 /> {cal.trashOff ? __("Delete permanently", "eventful") : __("Move to Trash", "eventful")}
                                 </DropdownMenuItem>
                               </>
                             )}
@@ -469,15 +472,9 @@ export default function EventsList() {
         }}
         title={__("Delete permanently?", "eventful")}
         confirmLabel={__("Delete permanently", "eventful")}
-        description={sprintf(
-          /* translators: %d: number of events. */
-          _n(
-            "%d event will be deleted for good, with its details. This cannot be undone.",
-            "%d events will be deleted for good, with their details. This cannot be undone.",
-            confirm?.ids?.length ?? 0,
-            "eventful",
-          ),
+        description={deleteEventsText(
           confirm?.ids?.length ?? 0,
+          items.some((i) => i.first_date && confirm?.ids?.includes(i.id)),
         )}
       />
     </Page>
