@@ -687,6 +687,9 @@ class EventfulLoopHtml
 		);
 		$eventful_event_border_radius_unit     = EventfulFunctions::eventful_metabox_value('unit', $_eventful_event_border_radius);
 		$eventful_event_border_radius_length   = EventfulFunctions::eventful_metabox_value('all', $_eventful_event_border_radius);
+		if ( ! in_array( $eventful_event_border_radius_unit, array( 'px', '%' ), true ) ) {
+			$eventful_event_border_radius_unit = 'px'; // Values saved without a unit (older or MCP-made views).
+		}
 		$eventful_event_border_radius = $eventful_event_border_radius_length > 0 ? $eventful_event_border_radius_length . $eventful_event_border_radius_unit : '0';
 
 		$eventful_event_border     = EventfulFunctions::eventful_metabox_value(

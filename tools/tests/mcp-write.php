@@ -254,6 +254,26 @@ $changed = array_keys( array_filter( $after, static function ( $v, $k ) use ( $s
 $ok( 'upsert-view: update changes only the key sent', ! is_wp_error( $r ) && array( 'eventful_event_limit' ) === $changed && 2 === (int) $after['eventful_event_limit'], implode( ',', $changed ) );
 $ok( 'upsert-view: unknown key refused', 'invalid_param' === $err( $run( 'eventful/upsert-view', array( 'view_id' => $view, 'options' => array( 'not_a_field' => 1 ) ) ) ) );
 $ok( 'upsert-view: unknown layout refused', 'invalid_param' === $err( $run( 'eventful/upsert-view', array( 'view_id' => $view, 'layout' => 'spiral' ) ) ) );
+// Sizes: a value without a unit gets the field's first unit, as in the view editor.
+$radius = static function ( $value ) use ( $run, $view ) {
+	return $run( 'eventful/upsert-view', array( 'view_id' => $view, 'options' => array( 'eventful_event_border_radius' => $value ) ) );
+};
+$saved_radius = static function () use ( $view ) {
+	$o = (array) get_post_meta( $view, 'eventful_view_options', true );
+	return (array) ( $o['eventful_event_border_radius'] ?? array() );
+};
+$r = $radius( array( 'all' => '16' ) );
+$ok( 'upsert-view: a size without a unit is saved with the first unit (px)', ! is_wp_error( $r ) && '16' === (string) ( $saved_radius()['all'] ?? '' ) && 'px' === ( $saved_radius()['unit'] ?? '' ), $short( $r ) );
+$ok( 'upsert-view: the saved size is rendered with its unit', false !== strpos( do_shortcode( sprintf( '[eventful id="%d"]', $view ) ), '--eventful_event_border_radius: 16px;' ) );
+$r = $radius( array( 'all' => '16', 'unit' => 'parsecs' ) );
+$ok( 'upsert-view: an unknown unit is refused, nothing saved', 'invalid_param' === $err( $r ) && 'px' === ( $saved_radius()['unit'] ?? '' ), $short( $r ) );
+$r = $radius( array( 'all' => '50', 'unit' => '%' ) );
+$ok( 'upsert-view: a unit that is sent is kept', ! is_wp_error( $r ) && '%' === ( $saved_radius()['unit'] ?? '' ), $short( $r ) );
+// A view saved without a unit before this check existed.
+$old_options = (array) get_post_meta( $view, 'eventful_view_options', true );
+$old_options['eventful_event_border_radius'] = array( 'all' => '12' );
+update_post_meta( $view, 'eventful_view_options', $old_options );
+$ok( 'an older view with a radius without a unit is rendered in px', false !== strpos( do_shortcode( sprintf( '[eventful id="%d"]', $view ) ), '--eventful_event_border_radius: 12px;' ) );
 $r = $run( 'eventful/upsert-view', array( 'view_id' => $view, 'layout' => 'table_layout' ) );
 if ( $ed['pro'] ) {
 	$ok( 'Pro: a Pro layout (table) is saved', ! is_wp_error( $r ) && 'table_layout' === $r['view']['layouts']['eventful_layout_preset'], $short( $r ) );
