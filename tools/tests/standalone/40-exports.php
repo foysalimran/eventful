@@ -68,7 +68,22 @@ evft_ok( 'category feed', array( $jazz ) === wp_list_pluck( Ical::events_for_vie
 
 // Calendar links.
 $g = Calendar_Links::google( $jazz );
-evft_ok( 'Google Calendar link', 0 === strpos( $g, 'https://www.google.com/calendar/event?action=TEMPLATE' ) && false !== strpos( $g, 'dates=20300501T190000/20300501T220000' ) && false !== strpos( $g, 'ctz=America/New_York' ), $g );
+evft_ok( 'Google Calendar link', 0 === strpos( $g, 'https://www.google.com/calendar/event?action=TEMPLATE' ) && false !== strpos( $g, 'dates=20300501T230000Z/20300502T020000Z' ) && false !== strpos( $g, 'ctz=America/New_York' ), $g );
+// Google ignores an offset as a time zone and then takes the visitor's own, so times are in UTC and only names are sent.
+foreach ( array( 'UTC+0' => '20300501T190000Z/20300501T220000Z', 'UTC+6' => '20300501T130000Z/20300501T160000Z', 'UTC-5.5' => '20300502T003000Z/20300502T033000Z', 'Asia/Kolkata' => '20300501T133000Z/20300501T163000Z' ) as $zone => $want ) {
+	$z = $mk( 'Zone', '2030-05-01 19:00:00', '2030-05-01 22:00:00', array( 'timezone' => $zone ) );
+	$g = Calendar_Links::google( $z );
+	evft_ok( "Google link, $zone: the right moment, a time zone only by name", false !== strpos( $g, "dates=$want&" ) && ( false !== strpos( $zone, '/' ) ? false !== strpos( $g, "ctz=$zone&" ) : false === strpos( $g, 'ctz=' ) ), $g );
+	wp_delete_post( $z, true );
+}
+$g = Calendar_Links::google( $fair );
+evft_ok( 'Google link, all-day event: dates without times, exclusive end', false !== strpos( $g, 'dates=20300503/20300505&' ) && false === strpos( $g, 'ctz=' ), $g );
+$blocks = $mk( 'Fish & Chips’ Night', '2030-05-01 19:00:00', '2030-05-01 22:00:00', array(), "<!-- wp:paragraph -->\n<p>First &amp; best.</p>\n<!-- /wp:paragraph -->\n\n<!-- wp:paragraph -->\n<p>Second [gallery] part.</p>\n<!-- /wp:paragraph -->\n<p>" . str_repeat( 'word ', 400 ) . '</p>' );
+parse_str( (string) wp_parse_url( Calendar_Links::google( $blocks ), PHP_URL_QUERY ), $q );
+evft_ok( 'Google link: plain title and details, no block code, at most 1000 characters', 'Fish & Chips’ Night' === $q['text'] && 0 === strpos( $q['details'], 'First & best. Second part. word' ) && mb_strlen( $q['details'] ) <= 1000, wp_json_encode( $q ) );
+wp_update_post( array( 'ID' => $blocks, 'post_password' => 'pw' ) );
+evft_ok( 'password-protected event: no text in the Google and Outlook links', false === strpos( Calendar_Links::google( $blocks ) . Calendar_Links::outlook( $blocks ), 'best' ) );
+wp_delete_post( $blocks, true );
 evft_ok( 'single iCal link', false !== strpos( Calendar_Links::ical( $jazz ), 'ical=1' ) );
 evft_ok( 'Outlook links', 0 === strpos( Calendar_Links::outlook( $jazz, 'office' ), 'https://outlook.office.com/' ) && 0 === strpos( Calendar_Links::outlook( $jazz, 'live' ), 'https://outlook.live.com/' ) );
 
