@@ -89,7 +89,7 @@ final class View_Write_Tools {
 			if ( is_wp_error( $checked ) ) {
 				return $checked;
 			}
-			$args[ $part ] = $values;
+			$args[ $part ] = self::fill_units( $views, $part, $values );
 		}
 		if ( $id && ! $args ) {
 			return Helper::error( 'invalid_param', 'Nothing to change: send title, status, layout, layouts or options.' );
@@ -205,6 +205,10 @@ final class View_Write_Tools {
 			if ( $free && ! empty( $field['pro_only'] ) ) {
 				return Helper::error( 'pro_required', "{$key} needs Eventful Pro; Eventful Free does not save it.", array( 'field' => $key ), array( $part ) );
 			}
+			$units = self::units( $field );
+			if ( $units && is_array( $value ) && isset( $value['unit'] ) && '' !== (string) $value['unit'] && ! in_array( (string) $value['unit'], $units, true ) ) {
+				return Helper::error( 'invalid_param', "\"{$value['unit']}\" is not a unit of {$key}.", array( 'field' => $key, 'allowed' => $units ), array( $part ) );
+			}
 			$type    = isset( $field['type'] ) ? (string) $field['type'] : '';
 			$choices = isset( $field['options'] ) ? self::choices( $field['options'] ) : array();
 			if ( ! $choices || ! in_array( $type, self::CHOICE_TYPES, true ) ) {
@@ -226,6 +230,37 @@ final class View_Write_Tools {
 			}
 		}
 		return true;
+	}
+
+	/**
+	 * The units a field offers (spacing, dimensions…), e.g. px and %.
+	 *
+	 * @param array $field Normalized field.
+	 * @return string[]
+	 */
+	private static function units( array $field ) {
+		return isset( $field['units'] ) && is_array( $field['units'] ) ? array_values( array_map( 'strval', $field['units'] ) ) : array();
+	}
+
+	/**
+	 * Give a value without a unit the field's first unit, as the view editor
+	 * does: a radius of {"all":"16"} is saved as 16px, not as a bare 16 that
+	 * the browser ignores.
+	 *
+	 * @param object $views  View provider.
+	 * @param string $part   layouts|options.
+	 * @param array  $values Checked values.
+	 * @return array
+	 */
+	private static function fill_units( $views, $part, array $values ) {
+		$fields = self::top_fields( $views->view_fields( $part ) );
+		foreach ( $values as $key => $value ) {
+			$units = isset( $fields[ $key ] ) ? self::units( $fields[ $key ] ) : array();
+			if ( $units && is_array( $value ) && ( ! isset( $value['unit'] ) || '' === (string) $value['unit'] ) ) {
+				$values[ $key ]['unit'] = $units[0];
+			}
+		}
+		return $values;
 	}
 
 	/**
