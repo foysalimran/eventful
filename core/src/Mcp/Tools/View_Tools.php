@@ -165,6 +165,7 @@ final class View_Tools {
 				'pro: true marks a field only Eventful Pro saves, and a choice ending in "(Pro)" needs Eventful Pro; Eventful Free ignores them.',
 				'depends_on lists conditions (field, operator, value) under which the editor shows a field; a hidden field keeps its value but has no effect.',
 				'children are stored nested under the parent field id.',
+				'units lists the units of a size; send one as unit, e.g. {"all":"16","unit":"px"}. Without a unit, the unit of the default is used, or else px.',
 			),
 		);
 	}
@@ -204,7 +205,7 @@ final class View_Tools {
 			if ( in_array( $type, self::DISPLAY_ONLY, true ) || ( empty( $f['id'] ) && ! $kids ) ) {
 				continue;
 			}
-			if ( empty( $f['id'] ) ) {
+			if ( self::is_wrapper( $f ) ) {
 				// A wrapper with no value of its own: its fields stand at this level.
 				foreach ( $kids as $kid ) {
 					$out[] = $kid;
@@ -234,6 +235,10 @@ final class View_Tools {
 					$row[ $k ] = $f[ $k ];
 				}
 			}
+			$units = self::units( $f );
+			if ( $units ) {
+				$row['units'] = $units;
+			}
 			if ( ! empty( $f['pro_only'] ) ) {
 				$row['pro'] = true;
 			}
@@ -246,6 +251,40 @@ final class View_Tools {
 			$out[] = $row;
 		}
 		return $out;
+	}
+
+	/**
+	 * Whether a field only groups other fields on the screen and has no value
+	 * of its own, so its fields are stored one level up. True for a group
+	 * without an id and for the editor's tab strips (section_tab), which have
+	 * an id in Eventful Pro but store nothing under it.
+	 *
+	 * @param array $f Normalized field.
+	 * @return bool
+	 */
+	public static function is_wrapper( array $f ) {
+		return empty( $f['id'] ) || ( isset( $f['type'] ) && 'section_tab' === $f['type'] );
+	}
+
+	/**
+	 * The units a size field accepts, e.g. px and %. Empty when the field has
+	 * none, or when the editor only shows labels such as "Words (Pro)", which
+	 * are not values a view can use.
+	 *
+	 * @param array $f Normalized field.
+	 * @return string[]
+	 */
+	public static function units( array $f ) {
+		if ( empty( $f['units'] ) ) {
+			return array();
+		}
+		$units = array_values( array_map( 'strval', array_filter( (array) $f['units'], 'is_scalar' ) ) );
+		foreach ( $units as $unit ) {
+			if ( false !== strpos( $unit, '(Pro)' ) ) {
+				return array();
+			}
+		}
+		return $units;
 	}
 
 	/**

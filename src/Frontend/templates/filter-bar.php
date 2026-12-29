@@ -31,7 +31,10 @@ if (is_array($advanced_filter)) {
 	$add_search_filter_post = isset($eventful_filter_by_keyword['add_search_filter_post']) ? $eventful_filter_by_keyword['add_search_filter_post'] : '';
 	$advance_filter_wrapper_margin = isset($options['advance_filter_wrapper_margin']) ? $options['advance_filter_wrapper_margin'] : '';
 	$margin_bottom = isset($advance_filter_wrapper_margin['bottom']) ? $advance_filter_wrapper_margin['bottom'] : '';
-	$margin_unit = isset($advance_filter_wrapper_margin['unit']) ? $advance_filter_wrapper_margin['unit'] : '';
+	$margin_unit = !empty($advance_filter_wrapper_margin['unit']) ? $advance_filter_wrapper_margin['unit'] : 'px';
+	if ('' === (string) $margin_bottom) {
+		$margin_unit = '';
+	}
 	$wrapper_margin = $margin_bottom . $margin_unit;
 
 	$eventful_filter_by_keyword = isset($options['eventful_filter_by_keyword']) ? $options['eventful_filter_by_keyword'] : '';

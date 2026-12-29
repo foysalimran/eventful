@@ -1,6 +1,6 @@
 {
     "read_only": true,
-    "core": "0.2.0",
+    "core": "0.2.3",
     "tec": {
         "installed": true,
         "active": false,
