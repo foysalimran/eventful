@@ -23,7 +23,7 @@ import { useToast } from "@/hooks/use-toast";
 import { cn } from "@/lib/utils";
 import { __, _n, sprintf } from "@/lib/i18n";
 
-import { api, linkedDefaults, qs, useLoad } from "./lib";
+import { api, cal, linkedDefaults, qs, useLoad } from "./lib";
 import { linkedPanelsFor } from "./extensions";
 import { Empty, Field, ListSkeleton, Page, PageHeader, Pager, SearchBox, Section, Tabs, Toggle, useDebounced } from "./parts";
 
@@ -200,8 +200,11 @@ export function LinkedList({ kind }) {
                                 </DropdownMenuItem>
                               </>
                             ) : (
-                              <DropdownMenuItem variant="destructive" onClick={() => bulk("trash", [it.id])}>
-                                <Trash2 /> {__("Move to Trash", "eventful")}
+                              <DropdownMenuItem
+                                variant="destructive"
+                                onClick={() => (cal.trashOff ? setConfirm(it) : bulk("trash", [it.id]))}
+                              >
+                                <Trash2 /> {cal.trashOff ? __("Delete permanently", "eventful") : __("Move to Trash", "eventful")}
                               </DropdownMenuItem>
                             )}
                           </DropdownMenuContent>

@@ -478,17 +478,19 @@ export default function ViewEditor() {
   const trash = async () => {
     setConfirmTrash(false);
     try {
-      const res = await fetch(apiUrl(ep.restUrl, `/posts/layout/${postId}`), {
+      const res = await fetch(apiUrl(ep.restUrl, `/posts/layout/${postId}${ep.trashOff ? "?force=1" : ""}`), {
         method: "DELETE",
         headers,
       });
       if (!res.ok) throw new Error();
       setDirty(false);
-      toast({ title: __("Layout moved to trash.", "eventful") });
+      toast({ title: ep.trashOff ? __("Layout deleted.", "eventful") : __("Layout moved to trash.", "eventful") });
       navigate("/views");
     } catch {
       toast({
-        title: __("Could not move this layout to the trash", "eventful"),
+        title: ep.trashOff
+          ? __("Could not delete this layout", "eventful")
+          : __("Could not move this layout to the trash", "eventful"),
         variant: "destructive",
       });
     }
@@ -963,7 +965,7 @@ export default function ViewEditor() {
                   onClick={() => setConfirmTrash(true)}
                   className="cursor-pointer bg-transparent p-0 text-sm font-medium text-destructive hover:underline"
                 >
-                  {__("Move to Trash", "eventful")}
+                  {ep.trashOff ? __("Delete permanently", "eventful") : __("Move to Trash", "eventful")}
                 </button>
               ) : (
                 <span />
@@ -998,12 +1000,13 @@ export default function ViewEditor() {
         open={confirmTrash}
         onOpenChange={setConfirmTrash}
         onConfirm={trash}
-        title={__("Move this layout to the trash?", "eventful")}
-        confirmLabel={__("Move to trash", "eventful")}
-        description={__(
-          "Any page using its shortcode will stop showing events. You can restore it from the Trash tab.",
-          "eventful",
-        )}
+        title={ep.trashOff ? __("Delete permanently?", "eventful") : __("Move this layout to the trash?", "eventful")}
+        confirmLabel={ep.trashOff ? __("Delete permanently", "eventful") : __("Move to trash", "eventful")}
+        description={
+          ep.trashOff
+            ? __("Any page using its shortcode will stop showing events. This cannot be undone.", "eventful")
+            : __("Any page using its shortcode will stop showing events. You can restore it from the Trash tab.", "eventful")
+        }
       />
     </div>
   );

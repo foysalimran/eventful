@@ -131,9 +131,9 @@ function RowActions({ item, isTrash, onDuplicate, onBulk, onDelete }) {
               </DropdownMenuItem>
               <DropdownMenuItem
                 variant="destructive"
-                onClick={() => onBulk("trash", [item.id])}
+                onClick={() => (ep.trashOff ? onDelete(item) : onBulk("trash", [item.id]))}
               >
-                <Trash2 /> {__("Move to Trash", "eventful")}
+                <Trash2 /> {ep.trashOff ? __("Delete permanently", "eventful") : __("Move to Trash", "eventful")}
               </DropdownMenuItem>
             </>
           )}
@@ -352,7 +352,7 @@ export default function ViewsList() {
         { value: "delete", label: __("Delete Permanently", "eventful") },
       ]
     : [
-        { value: "trash", label: __("Move To Trash", "eventful") },
+        ...(ep.trashOff ? [] : [{ value: "trash", label: __("Move To Trash", "eventful") }]),
         { value: "delete", label: __("Delete Permanently", "eventful") },
         { value: "publish", label: __("Publish", "eventful") },
         { value: "draft", label: __("Draft", "eventful") },

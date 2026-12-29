@@ -23,7 +23,7 @@ import RichTextEditor from "@/components/RichTextEditor";
 import { useToast } from "@/hooks/use-toast";
 import { __, sprintf } from "@/lib/i18n";
 
-import { api, cal, eventStatuses, linkedDetail, pickImage, today, useLookups } from "./lib";
+import { api, cal, deleteEventsText, eventStatuses, linkedDetail, pickImage, today, useLookups } from "./lib";
 import { Field, NativeSelect, Page, PageHeader, Section, Toggle } from "./parts";
 import TermPicker from "./TermPicker";
 import LinkedPicker from "./LinkedPicker";
@@ -342,9 +342,9 @@ export default function EventForm() {
 
   const trash = async () => {
     try {
-      await api(`/admin/events/${id}`, { method: "DELETE" });
+      await api(`/admin/events/${id}${cal.trashOff ? "?force=1" : ""}`, { method: "DELETE" });
       setSaved(JSON.stringify(form));
-      toast({ title: __("Event moved to the trash.", "eventful") });
+      toast({ title: cal.trashOff ? __("Event deleted.", "eventful") : __("Event moved to the trash.", "eventful") });
       navigate("/events");
     } catch (e) {
       toast({ title: __("Something went wrong", "eventful"), description: e.message, variant: "destructive" });
@@ -775,7 +775,7 @@ export default function EventForm() {
                   onClick={() => setTrashOpen(true)}
                   className="cursor-pointer bg-transparent p-0 text-sm font-medium text-destructive hover:underline"
                 >
-                  {__("Move to Trash", "eventful")}
+                  {cal.trashOff ? __("Delete permanently", "eventful") : __("Move to Trash", "eventful")}
                 </button>
               ) : (
                 <span />
@@ -876,9 +876,13 @@ export default function EventForm() {
           setTrashOpen(false);
           trash();
         }}
-        title={__("Move this event to the trash?", "eventful")}
-        confirmLabel={__("Move to Trash", "eventful")}
-        description={__("It leaves the calendar. You can restore it from the trash.", "eventful")}
+        title={cal.trashOff ? __("Delete permanently?", "eventful") : __("Move this event to the trash?", "eventful")}
+        confirmLabel={cal.trashOff ? __("Delete permanently", "eventful") : __("Move to Trash", "eventful")}
+        description={
+          cal.trashOff
+            ? deleteEventsText(1, Boolean(d.recurrence_info?.in_series) && Number(d.recurrence_info.root) === Number(id))
+            : __("It leaves the calendar. You can restore it from the trash.", "eventful")
+        }
       />
     </Page>
   );

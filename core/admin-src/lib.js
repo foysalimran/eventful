@@ -9,7 +9,7 @@
  */
 import { useCallback, useEffect, useRef, useState } from "react";
 import { apiUrl } from "@/lib/api";
-import { __ } from "@/lib/i18n";
+import { __, _n, sprintf } from "@/lib/i18n";
 import { safeJson } from "@/lib/utils";
 
 /** The app's own config (REST base, nonce). */
@@ -50,6 +50,28 @@ export async function api(path, { method = "GET", body } = {}) {
     throw err;
   }
   return json;
+}
+
+/**
+ * What the dialog says before events are deleted for good.
+ *
+ * @param {number}  n         Events.
+ * @param {boolean} firstDate One of them is the first date of a recurring event.
+ */
+export function deleteEventsText(n, firstDate) {
+  const text = sprintf(
+    /* translators: %d: number of events. */
+    _n(
+      "%d event will be deleted for good, with its details. This cannot be undone.",
+      "%d events will be deleted for good, with their details. This cannot be undone.",
+      n,
+      "eventful",
+    ),
+    n,
+  );
+  return firstDate
+    ? `${text} ${__("Deleting the first date of a recurring event deletes its other dates too.", "eventful")}`
+    : text;
 }
 
 /** A query string from an object (empty values left out). */

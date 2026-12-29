@@ -57,6 +57,9 @@ for ed in "${eds[@]}"; do
       fi
     fi
     EVF_EDITION=$ed EVF_MODE=$mode iso --skip-themes --user=evfsnap eval-file "$HERE/mcp-write.php" || status=1
+    # The same install with the trash switched off: trash-items and the admin's own
+    # "move to the trash" must refuse.
+    EVF_EDITION=$ed EVF_MODE=$mode iso --exec="define( 'EMPTY_TRASH_DAYS', 0 );" --skip-themes --user=evfsnap eval-file "$HERE/trash-off.php" || status=1
     wpcli --skip-plugins --skip-themes eval-file "$S/teardown.php" >/dev/null
   done
 done

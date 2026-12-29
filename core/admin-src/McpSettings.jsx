@@ -1,5 +1,5 @@
 /**
- * Settings → AI & MCP: lets AI apps (Claude, ChatGPT, Cursor…) work with
+ * Settings → AI & MCP: lets AI apps (Claude, Cursor…) work with
  * Eventful through MCP. Shows what MCP support needs (WordPress's Abilities
  * API, the MCP Adapter plugin, Application Passwords) and what is missing,
  * the on/off switch, the server address and ready-to-paste settings for AI
@@ -258,7 +258,7 @@ function McpPanel() {
       >
         <p className="m-0 text-sm text-muted-foreground">
           {__(
-            "AI apps such as Claude, ChatGPT and Cursor can read and manage your events, venues, organizers and views through MCP (Model Context Protocol). They sign in as a WordPress user and can do only what that user may do.",
+            "AI apps such as Claude and Cursor can read and manage your events, venues, organizers and views through MCP (Model Context Protocol). They sign in as a WordPress user and can do only what that user may do.",
             "eventful",
           )}
         </p>

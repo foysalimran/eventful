@@ -2,7 +2,9 @@
 /**
  * MCP tool trash-items: move events, venues, organizers or views to the
  * trash. Never deletes permanently; anything trashed can be restored from
- * the trash in the admin. dry_run is on unless the call turns it off.
+ * the trash in the admin. Refused when the site's trash is switched off,
+ * because WordPress would then delete. dry_run is on unless the call turns
+ * it off.
  *
  * @package ThemeAtelier\EventfulCore
  */
@@ -45,6 +47,16 @@ final class Trash_Tools {
 		}
 		if ( count( $items ) > self::MAX ) {
 			return Helper::error( 'invalid_param', sprintf( 'At most %d items per call.', self::MAX ), array( 'received' => count( $items ) ), array( 'items' ) );
+		}
+
+		// With the trash switched off (EMPTY_TRASH_DAYS 0), wp_trash_post()
+		// deletes for good, and this tool never does that.
+		if ( defined( 'EMPTY_TRASH_DAYS' ) && ! EMPTY_TRASH_DAYS ) {
+			return Helper::error(
+				'trash_disabled',
+				'The trash is switched off on this site (EMPTY_TRASH_DAYS is 0), so WordPress would delete these items for good. Nothing was changed.',
+				array( 'next' => 'To hide an event, venue, organizer or view, set its status to draft instead. Deleting for good is only possible in the WordPress admin.' )
+			);
 		}
 
 		$results = array();
