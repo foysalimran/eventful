@@ -89,7 +89,7 @@ final class View_Write_Tools {
 			if ( is_wp_error( $checked ) ) {
 				return $checked;
 			}
-			$args[ $part ] = $values;
+			$args[ $part ] = self::fill_units( $views, $part, $values );
 		}
 		if ( $id && ! $args ) {
 			return Helper::error( 'invalid_param', 'Nothing to change: send title, status, layout, layouts or options.' );
@@ -205,6 +205,11 @@ final class View_Write_Tools {
 			if ( $free && ! empty( $field['pro_only'] ) ) {
 				return Helper::error( 'pro_required', "{$key} needs Eventful Pro; Eventful Free does not save it.", array( 'field' => $key ), array( $part ) );
 			}
+			$units = View_Tools::units( $field );
+			$unit  = is_array( $value ) && isset( $value['unit'] ) ? $value['unit'] : '';
+			if ( $units && '' !== $unit && ! in_array( $unit, $units, true ) ) {
+				return Helper::error( 'invalid_param', ( is_scalar( $unit ) ? "\"{$unit}\"" : 'This' ) . " is not a unit of {$key}.", array( 'field' => $key, 'allowed' => $units ), array( $part ) );
+			}
 			$type    = isset( $field['type'] ) ? (string) $field['type'] : '';
 			$choices = isset( $field['options'] ) ? self::choices( $field['options'] ) : array();
 			if ( ! $choices || ! in_array( $type, self::CHOICE_TYPES, true ) ) {
@@ -216,6 +221,9 @@ final class View_Write_Tools {
 				}
 				$one = (string) $one;
 				if ( ! array_key_exists( $one, $choices ) ) {
+					if ( isset( $field['default'] ) && is_scalar( $field['default'] ) && (string) $field['default'] === $one ) {
+						continue; // The value of an untouched field, such as the start date in event_filter.
+					}
 					return Helper::error( 'invalid_param', "\"{$one}\" is not a choice of {$key}.", array( 'field' => $key, 'allowed' => array_keys( $choices ) ), array( $part ) );
 				}
 				if ( $free && $choices[ $one ] ) {
@@ -229,9 +237,39 @@ final class View_Write_Tools {
 	}
 
 	/**
-	 * The fields stored at the top level of a part, by id. A wrapper without
-	 * an id (a layout group) has no value of its own: its fields count as top
-	 * level, as in get-view-schema.
+	 * Give a size without a unit the unit it would have in the view editor: a
+	 * radius of {"all":"16"} is saved as 16px, not as a bare 16 that the
+	 * browser ignores. The unit of the field's default comes first, then px if
+	 * the field offers it (a popup height is in px, although vh is the first
+	 * unit in the list), then the first unit.
+	 *
+	 * @param object $views  View provider.
+	 * @param string $part   layouts|options.
+	 * @param array  $values Checked values.
+	 * @return array
+	 */
+	private static function fill_units( $views, $part, array $values ) {
+		$fields = self::top_fields( $views->view_fields( $part ) );
+		foreach ( $values as $key => $value ) {
+			if ( ! isset( $fields[ $key ] ) || ! is_array( $value ) || ( isset( $value['unit'] ) && '' !== $value['unit'] ) ) {
+				continue;
+			}
+			$field   = $fields[ $key ];
+			$units   = View_Tools::units( $field );
+			$default = isset( $field['default']['unit'] ) && is_string( $field['default']['unit'] ) ? $field['default']['unit'] : '';
+			if ( '' !== $default && ( $units ? in_array( $default, $units, true ) : empty( $field['units'] ) ) ) {
+				$values[ $key ]['unit'] = $default;
+			} elseif ( $units ) {
+				$values[ $key ]['unit'] = in_array( 'px', $units, true ) ? 'px' : $units[0];
+			}
+		}
+		return $values;
+	}
+
+	/**
+	 * The fields stored at the top level of a part, by id. A wrapper (a layout
+	 * group, or the tab strip of Display Options in Pro) has no value of its
+	 * own: its fields count as top level, as in get-view-schema.
 	 *
 	 * @param array $tabs Normalized tabs.
 	 * @return array<string,array>
@@ -243,7 +281,7 @@ final class View_Write_Tools {
 				if ( ! is_array( $f ) ) {
 					continue;
 				}
-				if ( ! empty( $f['id'] ) ) {
+				if ( ! View_Tools::is_wrapper( $f ) ) {
 					$out[ (string) $f['id'] ] = $f;
 					continue;
 				}

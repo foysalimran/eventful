@@ -5,7 +5,7 @@ Tags: event calendar, events calendar, events, event slider, the events calendar
 Requires at least: 5.7
 Tested up to: 7.2
 Requires PHP: 7.4
-Stable tag: 3.1.2
+Stable tag: 3.1.3
 License: GPLv2 or later
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
 
@@ -230,6 +230,12 @@ You can get support through the [WordPress.org support forum](https://wordpress.
 
 
 == Changelog ==
+= 3.1.3 - 29 December 2026 =
+* Fixed: A size an AI app saved without a unit, such as a border radius of 16, had no effect on the page. It is now saved and shown as 16px.
+* Fixed: The space below the filter bar had the same problem.
+* Improved: AI apps can see which units a size accepts, and a unit a setting does not have is refused instead of saved.
+* Note: A layout made by an AI app with the default border radius now shows the 10px rounded corners the layout editor shows. Layouts saved in the editor look the same as before.
+
 = 3.1.2 - 29 December 2026 =
 * Fixed: The "Google Calendar" link of an event could open it at the wrong time, for example 6 hours early, when the event's time zone is a UTC offset such as UTC+0 or UTC+6. The link now sends the exact time.
 * Fixed: All-day events open in Google Calendar as all-day events.

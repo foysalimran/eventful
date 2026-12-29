@@ -254,6 +254,75 @@ $changed = array_keys( array_filter( $after, static function ( $v, $k ) use ( $s
 $ok( 'upsert-view: update changes only the key sent', ! is_wp_error( $r ) && array( 'eventful_event_limit' ) === $changed && 2 === (int) $after['eventful_event_limit'], implode( ',', $changed ) );
 $ok( 'upsert-view: unknown key refused', 'invalid_param' === $err( $run( 'eventful/upsert-view', array( 'view_id' => $view, 'options' => array( 'not_a_field' => 1 ) ) ) ) );
 $ok( 'upsert-view: unknown layout refused', 'invalid_param' === $err( $run( 'eventful/upsert-view', array( 'view_id' => $view, 'layout' => 'spiral' ) ) ) );
+// Sizes: a value without a unit gets a unit, as in the view editor.
+$radius = static function ( $value ) use ( $run, $view ) {
+	return $run( 'eventful/upsert-view', array( 'view_id' => $view, 'options' => array( 'eventful_event_border_radius' => $value ) ) );
+};
+$saved_radius = static function () use ( $view ) {
+	$o = (array) get_post_meta( $view, 'eventful_view_options', true );
+	return (array) ( $o['eventful_event_border_radius'] ?? array() );
+};
+$r = $radius( array( 'all' => '16' ) );
+$ok( 'upsert-view: a size without a unit is saved in px', ! is_wp_error( $r ) && '16' === (string) ( $saved_radius()['all'] ?? '' ) && 'px' === ( $saved_radius()['unit'] ?? '' ), $short( $r ) );
+$ok( 'upsert-view: the saved size is rendered with its unit', false !== strpos( do_shortcode( sprintf( '[eventful id="%d"]', $view ) ), '--eventful_event_border_radius: 16px;' ) );
+$r = $radius( array( 'all' => '16', 'unit' => 'parsecs' ) );
+$ok( 'upsert-view: an unknown unit is refused, nothing saved', 'invalid_param' === $err( $r ) && 'px' === ( $saved_radius()['unit'] ?? '' ), $short( $r ) );
+$r = $radius( array( 'all' => '50', 'unit' => '%' ) );
+$ok( 'upsert-view: a unit that is sent is kept', ! is_wp_error( $r ) && '%' === ( $saved_radius()['unit'] ?? '' ), $short( $r ) );
+// A view saved without a unit before this check existed.
+$old_options = (array) get_post_meta( $view, 'eventful_view_options', true );
+$old_options['eventful_event_border_radius'] = array( 'all' => '12' );
+update_post_meta( $view, 'eventful_view_options', $old_options );
+$ok( 'an older view with a radius without a unit is rendered in px', false !== strpos( do_shortcode( sprintf( '[eventful id="%d"]', $view ) ), '--eventful_event_border_radius: 12px;' ) );
+// The unit of the field's default comes first, and the editor's
+// "Words (Pro)" labels in Free are not units: a limit of 5 stays 5 words there.
+$set = static function ( $key, $value ) use ( $run, $view ) {
+	$r = $run( 'eventful/upsert-view', array( 'view_id' => $view, 'options' => array( $key => $value ) ) );
+	$o = (array) get_post_meta( $view, 'eventful_view_options', true );
+	return is_wp_error( $r ) ? $r : ( $o[ $key ] ?? null );
+};
+$v = $set( 'advance_filter_wrapper_margin', array( 'bottom' => '30' ) );
+$ok( 'upsert-view: a size without a list of units gets the unit of its default (px)', array( 'bottom' => '30', 'unit' => 'px' ) === $v, $short( $v ) );
+$v = $set( 'template_content_length_type', array( 'all' => '5' ) );
+$ok( 'upsert-view: a text limit without a unit keeps its meaning (Free words, Pro lines)', ( $ed['pro'] ? array( 'all' => '5', 'unit' => 'lines' ) : array( 'all' => '5' ) ) === $v, $short( $v ) );
+$v = $set( 'template_content_length_type', array( 'all' => '5', 'unit' => 'words' ) );
+$ok( 'upsert-view: a text limit in words is accepted', array( 'all' => '5', 'unit' => 'words' ) === $v, $short( $v ) );
+if ( $ed['pro'] ) {
+	$v = $set( 'eventful_popup_height', array( 'all' => '600' ) );
+	$ok( 'Pro: a popup height without a unit is px, not vh', array( 'all' => '600', 'unit' => 'px' ) === $v, $short( $v ) );
+	$v = $set( 'eventful_popup_height', array( 'all' => '80', 'unit' => 'vh' ) );
+	$ok( 'Pro: a popup height in vh is kept', array( 'all' => '80', 'unit' => 'vh' ) === $v, $short( $v ) );
+}
+// Every value the editor stores can be sent, under the same key. In Pro the
+// fields of Display Options and Carousel Controls sit in tab strips with an id.
+foreach ( array( 'layouts', 'options' ) as $part ) {
+	$read   = $run( 'eventful/get-view', array( 'view_id' => $view, 'include_defaults' => true ) );
+	$stored = is_wp_error( $read ) ? array() : array_keys( (array) $read[ $part ] );
+	$tabs   = 'layouts' === $part ? array( '' ) : wp_list_pluck( $run( 'eventful/get-view-schema', array( 'part' => $part ) )['tabs'], 'id' );
+	$listed  = array();
+	$rows    = array();
+	$refused = array();
+	foreach ( $tabs as $tab ) {
+		$schema = $run( 'eventful/get-view-schema', array_filter( array( 'part' => $part, 'tab' => $tab ) ) );
+		foreach ( is_wp_error( $schema ) ? array() : $schema['tabs'] as $t ) {
+			$listed = array_merge( $listed, wp_list_pluck( $t['fields'], 'id' ) );
+			foreach ( $t['fields'] as $f ) {
+				if ( ! empty( $f['pro'] ) && ! $ed['pro'] ) {
+					$refused[] = $f['id']; // Free refuses Pro-only fields, whatever the value.
+				}
+				// The defaults also hold the fields of one repeater row; views store them in the rows.
+				$rows = array_merge( $rows, in_array( $f['type'], array( 'group', 'repeater' ), true ) ? wp_list_pluck( $f['children'] ?? array(), 'id' ) : array() );
+			}
+		}
+	}
+	$missing = array_values( array_diff( $stored, $listed, $rows ) );
+	$ok( "get-view-schema: lists every stored key of {$part} at the top level", $stored && ! $missing, implode( ',', $missing ) );
+	$dry = $run( 'eventful/upsert-view', array( 'view_id' => $view, $part => array_intersect_key( (array) $read[ $part ], array_flip( array_diff( $listed, $refused ) ) ), 'dry_run' => true ) );
+	$ok( "upsert-view: accepts every stored value of {$part}", ! is_wp_error( $dry ), $short( $dry ) );
+}
+$ok( 'upsert-view: the id of a tab strip is not a setting', 'invalid_param' === $err( $run( 'eventful/upsert-view', array( 'view_id' => $view, 'options' => array( 'display_options_tabs' => array( 'eventful_event_border_radius' => array( 'all' => '22' ) ) ) ) ) ) );
+$schema = $run( 'eventful/get-view-schema', array( 'part' => 'options', 'search' => 'eventful_event_border_radius' ) );
+$ok( 'get-view-schema: a size lists its units', array( 'px', '%' ) === ( $schema['tabs'][0]['fields'][0]['units'] ?? null ), $short( $schema ) );
 $r = $run( 'eventful/upsert-view', array( 'view_id' => $view, 'layout' => 'table_layout' ) );
 if ( $ed['pro'] ) {
 	$ok( 'Pro: a Pro layout (table) is saved', ! is_wp_error( $r ) && 'table_layout' === $r['view']['layouts']['eventful_layout_preset'], $short( $r ) );
